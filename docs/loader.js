@@ -30,6 +30,7 @@
 
   var MODULES = [
     'myprofile.js',             // Today tab: saved birth details, first thing shown
+    'today-score.js',           // Today tab: Tarabala + Chandrabala combined
     'home.js',                  // Today landing page (registers itself first)
     'ask.js',                   // Ask screen
     'choghadiya.js',            // Choghadiya, Hora, Panchak on the Panchang tab
