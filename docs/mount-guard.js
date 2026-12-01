@@ -33,6 +33,7 @@
     { section: 'panchang',   file: 'calendar-links.js',       host: 'calhost' },
     { section: 'panchang',   file: 'why-dates.js',            host: 'whyhost' },
     { section: 'panchang',   file: 'fullmoon.js',            host: 'fmhost' },
+    { section: 'panchang',   file: 'daylord.js',             host: 'daylordhost' },
 
     /* --- Horoscope --- */
     { section: 'horoscope',  file: 'weekly.js',               host: 'weeklyhost' },
@@ -49,6 +50,7 @@
 
     /* --- Matching --- */
     { section: 'match',      file: 'rajju.js',                host: 'rajjuhost' },
+    { section: 'muhurat',    file: 'muhurat-picker.js',      host: 'muhurathost2' },
     { section: 'match',      file: 'zodiac-compatibility.js', host: 'zodhost' },
 
     /* --- Numerology --- */
@@ -72,6 +74,7 @@
 
     /* --- Jyotish --- */
     { section: 'jyotish',    file: 'market-astrology.js',     host: 'markethost' },
+    { section: 'jyotish',    file: 'claims.js',              host: 'claimshost' },
     { section: 'jyotish',    file: 'glossary.js',             host: 'glosshost' },
 
     /* --- Ayurveda --- */

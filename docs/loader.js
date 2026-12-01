@@ -38,7 +38,9 @@
     'calendar-links.js',        // Panchang tab: subscribe to the festival calendar
     'why-dates.js',             // Panchang tab: why festivals fall on two dates
     'fullmoon.js',              // Panchang tab: the full moon by sign and by mulank
+    'daylord.js',               // Panchang tab: the day's ruler and where the Moon is
     'rajju.js',                 // Rajju and Vedha on the Matching screen
+    'muhurat-picker.js',        // Muhurat tab: next favourable days by activity
     'vastu.js',                 // Vastu reference tab
     'chakras.js',               // Chakras, kundalini, reiki, crystals (own tab)
     'meditation.js',            // Meditation timer and methods (Chakras tab)
@@ -52,6 +54,7 @@
     'chanakya.js',              // Shastra tab: Chanakya Niti on trust, speech and conduct
     'philosophy.js',            // Shastra tab: Osho, Stoics, Buddhists, Gibran on relationship
     'market-astrology.js',      // Jyotish tab: financial astrology as history, no timings
+    'claims.js',                // Jyotish tab: log predictions and see the hit rate
     'glossary.js',              // Jyotish tab: every term in one line
     'about-calc.js',            // How we calculate, privacy, credits (own tab)
     'weekly.js',                // This week's reading on the Horoscope tab
@@ -75,6 +78,7 @@
     'numerology-lenses.js',     // 6. Cheiro beside Bullinger
     'numbers-check.js',         // 7. LAST: check a mobile / vehicle / house number
 
+    'hindi.js',                 // Language toggle for the interface chrome
     'mount-guard.js'            // Very last: re-mounts anything a tab render wiped
   ];
 
