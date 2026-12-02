@@ -28,7 +28,7 @@
   'use strict';
 
   /* Always loaded, whatever tab you are on. */
-  var SHARED = ['hindi.js', 'search.js'];
+  var SHARED = ['hindi.js', 'search.js', 'sukhi-button.js'];
 
   /* tab id -> modules in display order */
   var TABS = {
@@ -43,7 +43,7 @@
     numerology: ['numerology-report.js', 'numerology-kit.js', 'relationship.js',
                  'cycles.js', 'number-compatibility.js', 'numerology-classical.js',
                  'numerology-lenses.js', 'numbers-check.js'],
-    shastra:    ['sukhi.js', 'sacred.js', 'forms.js', 'scriptures.js', 'vedas.js',
+    shastra:    ['sacred.js', 'forms.js', 'scriptures.js', 'vedas.js',
                  'kamasutra.js', 'chanakya.js', 'philosophy.js', 'love-friendship.js'],
     jyotish:    ['market-astrology.js', 'claims.js', 'glossary.js'],
     ayurveda:   ['ayurveda.js', 'garbha.js'],

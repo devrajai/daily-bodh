@@ -295,8 +295,8 @@
       '</div>';
   }
 
-  function render() {
-    var host = el('sukhihost');
+  function render(target) {
+    var host = target || el('sukhihost');
     if (!host) return;
 
     host.innerHTML =
@@ -352,6 +352,9 @@
     }, 250);
     window.addEventListener('hashchange', function () { setTimeout(attach, 200); });
   }
+
+  /* The floating button mounts this into its own panel. */
+  window.DBSukhi = { mount: render };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
