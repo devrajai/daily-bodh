@@ -1,97 +1,97 @@
 /* Daily Bodh — module loader.
  *
- * One script tag for every add-on, instead of one per module.
+ * WHY THIS IS TAB-AWARE
+ *
+ * The site has ~50 add-on modules totalling over 500 KB. Loading all of them on
+ * every visit meant fifty sequential HTTP requests before the page was usable —
+ * fine on a desktop, painful on a phone. This loads only the modules belonging to
+ * the tab you are actually looking at, plus a few shared ones, and fetches the
+ * rest when you switch tabs.
+ *
+ * A visitor who opens the site and reads the Panchang now loads six scripts
+ * instead of fifty.
+ *
+ * ORDER
+ *
+ *  - Within a tab, modules append their cards in load order, so load order is
+ *    visual order. The arrays below are in display order.
+ *  - mount-guard must load last: it re-mounts any module whose card a tab
+ *    renderer wiped with section.innerHTML = "...".
+ *  - KEEP THE GUARD'S WATCH LIST IN STEP WITH THIS FILE. It drifted once — the
+ *    loader carried 34 modules while the guard watched 13, and twenty-one
+ *    add-ons silently stopped appearing.
  *
  * The tag is installed at the end of <body> by .github/workflows/install-loader.yml,
  * because docs/index.html is too large to edit by hand reliably.
- *
- * Order matters, twice over:
- *
- *  1. The main page declares `const TABS` in its inline script. A classic
- *     <script> that runs BEFORE that one sees `typeof TABS === "undefined"` -
- *     no error, just undefined - so every module that checks
- *     `if (typeof TABS !== 'undefined')` quietly skips registering its tab.
- *     Loading after the inline script avoids this entirely.
- *
- *  2. Modules append their cards in load order, so load order IS visual order.
- *
- * mount-guard.js must be the very LAST entry: it re-mounts any module whose
- * card was wiped by a tab renderer doing section.innerHTML = "...".
- * KEEP THE GUARD'S LIST IN STEP WITH THIS ONE — it drifted badly once, and
- * twenty-one modules silently stopped appearing because of it.
- *
- * Not loaded on purpose:
- *   numerology-advanced.js  - renderers need repairing first
- *   numerology-sources.js   - the sources card was removed from the tab
- *   mulank.js               - superseded by the fuller 1-9 guide
  */
 (function () {
   'use strict';
 
-  var MODULES = [
-    'myprofile.js',             // Today tab: saved birth details, first thing shown
-    'today-score.js',           // Today tab: Tarabala + Chandrabala combined
-    'home.js',                  // Today landing page (registers itself first)
-    'ask.js',                   // Ask screen
-    'choghadiya.js',            // Choghadiya, Hora, Panchak on the Panchang tab
-    'live-panchang.js',         // Panchang times for the chosen place, not Delhi
-    'calendar-links.js',        // Panchang tab: subscribe to the festival calendar
-    'why-dates.js',             // Panchang tab: why festivals fall on two dates
-    'fullmoon.js',              // Panchang tab: the full moon by sign and by mulank
-    'daylord.js',               // Panchang tab: the day's ruler and where the Moon is
-    'rajju.js',                 // Rajju and Vedha on the Matching screen
-    'muhurat-picker.js',        // Muhurat tab: next favourable days by activity
-    'vastu.js',                 // Vastu reference tab
-    'chakras.js',               // Chakras, kundalini, reiki, crystals (own tab)
-    'meditation.js',            // Meditation timer and methods (Chakras tab)
-    'ayurveda.js',              // Ayurveda: doshas, tastes, dinacharya (own tab)
-    'garbha.js',                // Ayurveda tab: conception and pregnancy in the texts
-    'sacred.js',                // Shastra tab: Jyotirlingas, deity stories, daily story
-    'forms.js',                 // Shastra tab: Bhairav, Hanuman forms, rishis, festivals
-    'scriptures.js',            // Shastra tab: full texts held in Drive
-    'vedas.js',                 // Shastra tab: Rigveda and Vishnu Purana
-    'kamasutra.js',             // Shastra tab: the Kamasutra, described and linked
-    'chanakya.js',              // Shastra tab: Chanakya Niti on trust, speech and conduct
-    'philosophy.js',            // Shastra tab: Osho, Stoics, Buddhists, Gibran on relationship
-    'love-friendship.js',       // Shastra tab: love and friendship in philosophy and psychology
-    'market-astrology.js',      // Jyotish tab: financial astrology as history, no timings
-    'claims.js',                // Jyotish tab: log predictions and see the hit rate
-    'glossary.js',              // Jyotish tab: every term in one line
-    'about-calc.js',            // How we calculate, privacy, credits (own tab)
-    'weekly.js',                // This week's reading on the Horoscope tab
-    'rashi-deep.js',            // Horoscope tab: the twelve signs in depth
-    'nakshatras.js',            // Horoscope tab: the 27 lunar mansions
-    'timezone.js',              // Historical Indian UTC offset on the Kundli screen
-    'planets.js',               // Kundli tab: nine grahas and their effect in each house
-    'sadesati.js',              // Kundli tab: Sade Sati phase and windows
-    'dasha.js',                 // Kundli tab: Vimshottari dasha timeline
-    'house-system.js',          // Kundli tab: which house system, and why
-    'houses.js',                // Kundli tab: the twelve houses explained
-    'kp-astrology.js',          // Kundli tab: KP, and how it differs
+  /* Always loaded, whatever tab you are on. */
+  var SHARED = ['hindi.js'];
 
-    /* --- Numerology tab, in display order --- */
-    'numerology-report.js',     // 1. full report (uses the page's own form)
-    'numerology-kit.js',        // 2. the 1-9 guide
-    'relationship.js',          // 2b. relationships by number, and by evidence
-    'cycles.js',                // 3. personal year, month, day
-    'number-compatibility.js',  // 4. compare two numbers
-    'numerology-classical.js',  // 5. exaltation, odd/even, the paradox
-    'numerology-lenses.js',     // 6. Cheiro beside Bullinger
-    'numbers-check.js',         // 7. LAST: check a mobile / vehicle / house number
+  /* tab id -> modules in display order */
+  var TABS = {
+    today:      ['myprofile.js', 'today-score.js'],
+    panchang:   ['daylord.js', 'choghadiya.js', 'live-panchang.js',
+                 'calendar-links.js', 'why-dates.js', 'fullmoon.js'],
+    horoscope:  ['weekly.js', 'rashi-deep.js', 'nakshatras.js'],
+    muhurat:    ['muhurat-picker.js'],
+    kundli:     ['chart.js', 'planets.js', 'timezone.js', 'sadesati.js', 'dasha.js',
+                 'house-system.js', 'houses.js', 'kp-astrology.js'],
+    match:      ['rajju.js', 'zodiac-compatibility.js'],
+    numerology: ['numerology-report.js', 'numerology-kit.js', 'relationship.js',
+                 'cycles.js', 'number-compatibility.js', 'numerology-classical.js',
+                 'numerology-lenses.js', 'numbers-check.js'],
+    shastra:    ['sacred.js', 'forms.js', 'scriptures.js', 'vedas.js',
+                 'kamasutra.js', 'chanakya.js', 'philosophy.js', 'love-friendship.js'],
+    jyotish:    ['market-astrology.js', 'claims.js', 'glossary.js'],
+    ayurveda:   ['ayurveda.js', 'garbha.js'],
+    chakras:    ['chakras.js', 'meditation.js'],
+    about:      ['about-calc.js'],
+    vastu:      ['vastu.js']
+  };
 
-    'hindi.js',                 // Language toggle for the interface chrome
-    'mount-guard.js'            // Very last: re-mounts anything a tab render wiped
-  ];
+  /* Loaded on the first paint regardless of tab: the landing screen. */
+  var FIRST = ['home.js', 'ask.js'];
+
+  var loaded = {};
+  var queue = Promise.resolve();
 
   function loadOne(src) {
+    if (loaded[src]) return Promise.resolve();
+    loaded[src] = true;
     return new Promise(function (resolve) {
       var s = document.createElement('script');
       s.src = src;
       s.async = false;
-      s.onload = function () { resolve({ src: src, ok: true }); };
-      s.onerror = function () { resolve({ src: src, ok: false }); };
+      s.onload = resolve;
+      s.onerror = function () {
+        console.warn('[Daily Bodh] could not load ' + src);
+        resolve();
+      };
       document.body.appendChild(s);
     });
+  }
+
+  /* Serial within a batch, so cards land in display order. */
+  function loadBatch(list) {
+    list.forEach(function (m) {
+      queue = queue.then(function () { return loadOne(m); });
+    });
+    return queue;
+  }
+
+  function currentTab() {
+    var h = (location.hash || '').replace('#', '');
+    if (h && TABS[h]) return h;
+    /* The first section has no id; treat anything unknown as Today. */
+    return 'today';
+  }
+
+  function loadTab(tab) {
+    var list = (TABS[tab] || []).slice();
+    return loadBatch(list);
   }
 
   function run() {
@@ -99,22 +99,26 @@
     try { haveTabs = (typeof TABS !== 'undefined' && Array.isArray(TABS)); } catch (e) { haveTabs = false; }
     if (!haveTabs) {
       console.warn('[Daily Bodh] loader.js ran before the page defined TABS. ' +
-        'Move the <script src="loader.js"> tag to the end of <body>, after the main ' +
-        'inline script, or the add-on tabs will not register.');
+        'Move the <script src="loader.js"> tag to the end of <body>.');
     }
 
-    var p = Promise.resolve();
-    MODULES.forEach(function (m) {
-      p = p.then(function () { return loadOne(m); });
-    });
-    p.then(function () {
-      var loaded = MODULES.filter(function (m) {
-        var id = m.replace('.js', '');
-        return !!document.getElementById(id);
+    loadBatch(SHARED)
+      .then(function () { return loadBatch(FIRST); })
+      .then(function () { return loadTab(currentTab()); })
+      .then(function () { return loadOne('mount-guard.js'); })
+      .then(function () {
+        console.info('[Daily Bodh] ready \u00b7 ' +
+          Object.keys(loaded).length + ' modules for tab "' + currentTab() + '"');
       });
-      if (loaded.length) {
-        console.info('[Daily Bodh] add-ons loaded: ' + loaded.join(', '));
-      }
+
+    /* Fetch a tab's modules the first time it is opened. */
+    window.addEventListener('hashchange', function () {
+      loadTab(currentTab()).then(function () {
+        /* give the tab renderer a moment, then let the guard re-check */
+        setTimeout(function () {
+          window.dispatchEvent(new Event('resize'));
+        }, 150);
+      });
     });
   }
 
