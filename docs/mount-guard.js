@@ -64,6 +64,7 @@
     { section: 'numerology', file: 'numbers-check.js',        host: 'numcheckhost' },
 
     /* --- Shastra --- */
+    { section: 'shastra',    file: 'sukhi.js',                host: 'sukhihost' },
     { section: 'shastra',    file: 'sacred.js',               host: 'sacredhost' },
     { section: 'shastra',    file: 'forms.js',                host: 'formshost' },
     { section: 'shastra',    file: 'scriptures.js',           host: 'scripturehost' },
