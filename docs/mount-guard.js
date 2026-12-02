@@ -71,6 +71,7 @@
     { section: 'shastra',    file: 'kamasutra.js',            host: 'kamsutrahost' },
     { section: 'shastra',    file: 'chanakya.js',             host: 'chanakyahost' },
     { section: 'shastra',    file: 'philosophy.js',           host: 'philhost' },
+    { section: 'shastra',    file: 'love-friendship.js',     host: 'lovehost' },
 
     /* --- Jyotish --- */
     { section: 'jyotish',    file: 'market-astrology.js',     host: 'markethost' },

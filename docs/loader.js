@@ -53,6 +53,7 @@
     'kamasutra.js',             // Shastra tab: the Kamasutra, described and linked
     'chanakya.js',              // Shastra tab: Chanakya Niti on trust, speech and conduct
     'philosophy.js',            // Shastra tab: Osho, Stoics, Buddhists, Gibran on relationship
+    'love-friendship.js',       // Shastra tab: love and friendship in philosophy and psychology
     'market-astrology.js',      // Jyotish tab: financial astrology as history, no timings
     'claims.js',                // Jyotish tab: log predictions and see the hit rate
     'glossary.js',              // Jyotish tab: every term in one line
