@@ -16,7 +16,7 @@ name: Build calendars
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 3 * * 1'
+    - cron: '15 0 * * *'   # 05:45 IST daily
 
 permissions:
   contents: write
@@ -55,3 +55,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/index.html
           git diff --staged --quiet && echo "no change" || { git commit -m "Add search and social tags to the head [skip ci]"; git push; }
+
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write today's panchang into the page
+        run: python3 tools/prerender.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html
+          git diff --staged --quiet && echo "no change" || { git commit -m "Pre-render today's panchang [skip ci]"; git push; }

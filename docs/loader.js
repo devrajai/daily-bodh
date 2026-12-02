@@ -28,7 +28,7 @@
   'use strict';
 
   /* Always loaded, whatever tab you are on. */
-  var SHARED = ['hindi.js'];
+  var SHARED = ['hindi.js', 'search.js'];
 
   /* tab id -> modules in display order */
   var TABS = {
