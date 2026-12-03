@@ -1,0 +1,26 @@
+name: Generate numerology languages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gen-numerology.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gen_numerology_lang.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/numerology-lang.json
+          git diff --staged --quiet && echo "nothing new" || { git commit -m "Numerology: translated guide [skip ci]"; git pull --rebase; git push; }
