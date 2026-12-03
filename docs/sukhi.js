@@ -416,19 +416,31 @@
   function answer(theme) {
     if (!theme || theme.guard) return crisisCard();
     var isHi = LANG === 'hi';
+    var pick = function (v, base) {
+      // v[LANG] when the generator supplied it; otherwise English.
+      var k = (base === 'title') ? ('title' + (LANG === 'hi' ? 'Hi' : '')) : null;
+      return null;
+    };
+    var tr = function (obj, key) {
+      var k = key + (LANG === 'hi' ? 'Hi' : '');
+      if (LANG !== 'en' && obj[k]) return obj[k];
+      if (LANG !== 'en' && obj[LANG]) return obj[LANG];
+      return obj[key];
+    };
     var vs = theme.verses.map(function (v) {
       return '<div style="padding:10px 0;border-bottom:1px solid #eee">' +
         '<div class="muted" style="font-size:11.5px;text-transform:uppercase;letter-spacing:.04em">' +
         esc(v.ref) + '</div>' +
         '<div style="font-size:15px;margin-top:3px;font-family:Noto Sans Devanagari,Mangal,serif">' +
         esc(v.sa) + '</div>' +
-        '<div style="font-size:13.5px;margin-top:5px">' + esc(isHi ? v.hi : v.en) + '</div></div>';
+        '<div style="font-size:13.5px;margin-top:5px">' +
+        esc(LANG === 'en' ? v.en : (v[LANG] || v.en)) + '</div></div>';
     }).join('');
 
     return '<div class="card" style="margin-top:10px">' +
-      '<h3 style="margin-top:0">' + esc(isHi ? theme.titleHi : theme.title) + '</h3>' +
+      '<h3 style="margin-top:0">' + esc(tr(theme, 'title')) + '</h3>' +
       vs +
-      '<p style="font-size:13.5px;margin-top:10px">' + esc(isHi ? theme.sayHi : theme.say) + '</p>' +
+      '<p style="font-size:13.5px;margin-top:10px">' + esc(tr(theme, 'say')) + '</p>' +
       '<div class="warn">Sukhi matches what you wrote to a fixed set of themes and returns the verses ' +
       'the tradition holds for them. It is not an AI, it does not learn, and it is not a therapist. ' +
       'If this is more than a passing weight, a person you can talk to will do more than any verse.</div>' +
@@ -445,8 +457,12 @@
       'you cannot make. It will answer with what the Gita and the Upanishads say about that, in plain ' +
       'words, with the reference so you can check it.</p>' +
       '<div style="display:flex;gap:6px;margin-bottom:8px">' +
-      '<button class="chip" id="skEn" style="font-size:12px">English</button>' +
-      '<button class="chip" id="skHi" style="font-size:12px">हिंदी</button>' +
+      ['en|English', 'hi|हिंदी', 'ta|தமிழ்', 'bn|বাংলা',
+       'mr|मराठी', 'te|తెలుగు']
+        .map(function (x) {
+          var p = x.split('|');
+          return '<button class="chip sklang" data-l="' + p[0] + '" style="font-size:12px">' + p[1] + '</button>';
+        }).join('') +
       '</div>' +
       '<textarea id="skIn" rows="4" placeholder="You can write in English or Hindi…"></textarea>' +
       '<div style="margin-top:10px"><button class="chip" id="skGo">Ask</button></div>' +
@@ -457,13 +473,14 @@
 
     function setLang(l) {
       LANG = l;
-      el('skEn').style.fontWeight = l === 'en' ? '700' : '400';
-      el('skHi').style.fontWeight = l === 'hi' ? '700' : '400';
+      Array.prototype.forEach.call(host.querySelectorAll('.sklang'), function (b) {
+        b.style.fontWeight = b.getAttribute('data-l') === l ? '700' : '400';
+      });
     }
     setLang('en');
-
-    el('skEn').onclick = function () { setLang('en'); };
-    el('skHi').onclick = function () { setLang('hi'); };
+    Array.prototype.forEach.call(host.querySelectorAll('.sklang'), function (b) {
+      b.onclick = function () { setLang(b.getAttribute('data-l')); };
+    });
     el('skGo').onclick = function () {
       var v = (el('skIn').value || '').trim();
       if (!v) { el('skIn').focus(); return; }

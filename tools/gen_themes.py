@@ -45,7 +45,7 @@ TOPICS = [
 SCHEMA = """Return ONLY valid JSON, no markdown fence, no commentary. Shape:
 {"themes":[{"id":"lowercase_no_spaces","kw":["phrase","phrase","phrase","phrase","phrase"],
 "title":"short English title","titleHi":"same title in Hindi Devanagari",
-"verses":[{"ref":"Gita 2.47","sa":"the Sanskrit line in Devanagari","en":"plain English meaning, one sentence","hi":"same meaning in Hindi Devanagari"},{"ref":"...","sa":"...","en":"...","hi":"..."}],
+"verses":[{"ref":"Gita 2.47","sa":"the Sanskrit line in Devanagari","en":"plain English meaning, one sentence","hi":"same meaning in Hindi Devanagari","ta":"same meaning in Tamil script","bn":"same meaning in Bengali script","mr":"same meaning in Marathi Devanagari","te":"same meaning in Telugu script"},{"ref":"...","sa":"...","en":"...","hi":"...","ta":"...","bn":"...","mr":"...","te":"..."}],
 "say":"2-3 sentences of plain, warm, non-preachy reflection. No emoji. No lists.","sayHi":"same reflection in Hindi Devanagari"}]}"""
 
 
@@ -84,7 +84,8 @@ def valid(t, existing):
     if not isinstance(vs, list) or len(vs) != 2:
         return False
     for v in vs:
-        if not all(isinstance(v.get(k), str) and len(v[k]) > 3 for k in ("ref", "sa", "en", "hi")):
+        if not all(isinstance(v.get(k), str) and len(v[k]) > 3
+                   for k in ("ref", "sa", "en", "hi", "ta", "bn", "mr", "te")):
             return False
         # must cite a real source, not an invented one
         if not re.search(r"(Gita|Upanishad|Upanisad)", v["ref"], re.I):
@@ -117,9 +118,17 @@ def main():
         if tid in existing:
             continue
         print(f"  generating {tid} ...")
+        used = sorted({v["ref"].replace("Bhagavad ", "")
+                       for t in rows for v in t.get("verses", [])})
+        avoid = ""
+        if used:
+            avoid = ("Do NOT reuse any of these verse references, they are already used: "
+                     + "; ".join(used) + ". Choose from different chapters. ")
         prompt = (f"Write 1 theme for a Vedic scripture companion app, about: {desc}.\n"
                   f"Use id '{tid}'. Cite two real verses from the Bhagavad Gita or a named "
-                  f"Upanishad - they must genuinely exist and genuinely relate. Never invent a verse.\n"
+                  f"Upanishad - they must genuinely exist and genuinely relate. Never invent a verse. "
+                  + avoid +
+                  f"Vary across the 18 chapters and include at least one Upanishad across the batch.\n"
                   f"{SCHEMA}")
         d = call(prompt)
         if not d:
@@ -131,6 +140,23 @@ def main():
                 print(f"    + {tid}")
             else:
                 print(f"    - {tid} rejected by validation")
+
+    # Repetition guard: Gita 2.47 is the model's favourite answer. Cap any one verse at 2 uses.
+    from collections import Counter
+    counts = Counter(v["ref"].replace("Bhagavad ", "") for t in rows for v in t["verses"])
+    if counts:
+        over = [r for r, c in counts.items() if c > 2]
+        if over:
+            print("  over-used verses, dropping their newest themes:", over)
+            keep, seen = [], Counter()
+            for t in rows:
+                refs = [v["ref"].replace("Bhagavad ", "") for v in t["verses"]]
+                if any(seen[r] >= 2 for r in refs):
+                    continue
+                for r in refs:
+                    seen[r] += 1
+                keep.append(t)
+            rows = keep
 
     os.makedirs("docs/data", exist_ok=True)
     json.dump({"generated": len(rows), "themes": rows}, open(OUT, "w", encoding="utf-8"),
