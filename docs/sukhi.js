@@ -363,6 +363,26 @@
 
   var LANG = 'en';
 
+  /* Themes generated offline by tools/gen_themes.py and committed as static data.
+     Merged in if present; if the file is missing or malformed the hand-written set
+     above still works exactly as before. No network call, no API key, no cost. */
+  (function () {
+    try {
+      fetch('data/sukhi-extra.json').then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (d) {
+        if (!d || !Array.isArray(d.themes)) return;
+        var have = {};
+        THEMES.forEach(function (t) { have[t.id] = 1; });
+        d.themes.forEach(function (t) {
+          if (!t || !t.id || have[t.id]) return;
+          if (!t.kw || !t.verses || t.verses.length !== 2) return;
+          THEMES.push(t); have[t.id] = 1;
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+
   function detectTheme(text) {
     var t = ' ' + text.toLowerCase() + ' ';
     for (var i = 0; i < CRISIS.length; i++) {

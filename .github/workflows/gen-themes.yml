@@ -1,0 +1,29 @@
+name: Generate Sukhi themes
+
+# Uses the free Gemini tier to generate scripture-grounded themes, then commits them as
+# static data. The site reads the JSON and needs no API at runtime, so this content keeps
+# working even if Gemini becomes paid.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gen_themes.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/sukhi-extra.json
+          git diff --staged --quiet && echo "nothing new" || { git commit -m "Sukhi: generated themes [skip ci]"; git push; }
