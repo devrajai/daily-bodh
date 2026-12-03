@@ -14,7 +14,7 @@ KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
 SRC = "docs/data/numerology-guide.json"
 OUT = "docs/data/numerology-lang.json"
-LANGS = {"ta": "Tamil", "bn": "Bengali", "mr": "Marathi", "te": "Telugu"}
+LANGS = {"ta": "Tamil", "bn": "Bengali", "mr": "Marathi", "te": "Telugu", "gu": "Gujarati", "sa": "Sanskrit"}
 
 # Fields worth translating. mantra is Sanskrit - leave it alone.
 FIELDS = ["colours", "pros", "cons", "career", "love", "money", "health", "remedies"]
