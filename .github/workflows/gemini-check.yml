@@ -28,4 +28,12 @@ jobs:
             echo
             echo "::error::Gemini rejected the key - see the response above"
           fi
-
+      - name: List models
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          code=$(curl -s -o /tmp/m.json -w "%{http_code}" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200")
+          echo "models HTTP $code"
+          jq -r '.models[]? | .name' /tmp/m.json 2>/dev/null | grep -i flash | head -20
