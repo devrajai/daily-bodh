@@ -238,6 +238,126 @@
       ],
       say: 'The image is of changing clothes, not of losing a self. Everything you are grieving the loss of was a garment in this reading — worn, then set down. That does not make the loss small; it makes it survivable.',
       sayHi: 'तस्वीर वस्त्र बदलने का है, अपने आप को खोने का नहीं। जिसका दुख है वह वस्त्र था — पहना गया, फिर रख दिया गया। इससे नुकसान छोटा नहीं होता — सहनीय होता है।'
+    },
+    {
+      id: 'family',
+      kw: ['parents', 'family', 'mother', 'father', 'mummy', 'papa', 'ghar wale',
+           'pressure from home', 'marriage pressure', 'shaadi', 'expectations',
+           'they want me to', 'family wants'],
+      title: 'When your family wants a different life',
+      titleHi: 'जब परिवार कुछ और चाहता है',
+      verses: [
+        { ref: 'Gita 3.35',
+          sa: 'श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्',
+          en: 'Better your own path, badly done, than someone else\u2019s done well. A life lived to meet another\u2019s expectation is still not your life.',
+          hi: 'अपना धर्म अधूरा करना भी बेहतर है दूसरे का धर्म अच्छी तरह करने से। किसी और की अपेक्षा पूरी करने में बिताया जीवन तुम्हारा जीवन नहीं है।' },
+        { ref: 'Taittiriya Upanishad 1.11',
+          sa: 'मातृदेवो भव । पितृदेवो भव ।',
+          en: 'Treat your mother and father as divine. The same text does not say obey them in everything \u2014 respect and agreement are different things.',
+          hi: 'माता और पिता को देवता मानो। वही ग्रंथ यह नहीं कहता कि हर बात में उनकी आज्ञा मानो \u2014 सम्मान और सहमति अलग चीज़ें हैं।' }
+      ],
+      say: 'Both verses are needed together. One gives you the right to your own path; the other tells you not to win that right by contempt. You can refuse a decision and still honour the people who made it. What corrodes families is not disagreement \u2014 it is the silent verdict that they were fools for caring.',
+      sayHi: 'दोनों श्लोक साथ चाहिए। एक तुम्हें अपने रास्ते का अधिकार देता है, दूसरा कहता है कि यह अधिकार उन्हें नीचा दिखाकर मत जीतो। तुम निर्णय मना कर सकते हो और फिर भी उनका सम्मान रख सकते हो।'
+    },
+    {
+      id: 'failure',
+      kw: ['exam', 'exams', 'failed exam', 'failed my exam', 'failed the exam',
+           'exam result', 'did not clear', 'failed again', 'marks', 'result', 'results', 'backlog',
+           'jobless', 'no job', 'rejected', 'interview', 'placement', 'career fail',
+           'did not get', 'competition exam', 'upsc', 'neet', 'jee'],
+      title: 'When the result was not what you worked for',
+      titleHi: 'जब नतीजा वैसा नहीं आया जैसा चाहा था',
+      verses: [
+        { ref: 'Gita 2.48',
+          sa: 'सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते',
+          en: 'Be even in success and failure. This evenness itself is called yoga.',
+          hi: 'सिद्धि और असिद्धि में सम रहो। यही समता योग कहलाती है।' },
+        { ref: 'Gita 18.14',
+          sa: 'अधिष्ठानं तथा कर्ता करणं च पृथग्विधम्',
+          en: 'Every action has five causes \u2014 the body, the doer, the instruments, the effort, and what is beyond anyone. Effort is one of five, not the only one.',
+          hi: 'हर कर्म के पाँच कारण हैं \u2014 शरीर, कर्ता, साधन, प्रयास, और जो किसी के वश में नहीं। प्रयास पाँच में से एक है, अकेला नहीं।' }
+      ],
+      say: 'The second verse is the one that helps after a bad result. You did the effort \u2014 that was one of five causes, and the other four were never yours to control. That is not a consolation prize; it is an accurate account of what happened. What you can still change is what you do next, and that is a fifth of the picture that remains entirely in your hands.',
+      sayHi: 'दूसरा श्लोक बुरे नतीजे के बाद काम आता है। प्रयास तुमने किया \u2014 वह पाँच कारणों में से एक था, बाकी चार तुम्हारे वश में कभी थे ही नहीं। यह दिलासा नहीं, सही हिसाब है।'
+    },
+    {
+      id: 'social',
+      kw: ['instagram', 'insta', 'social media', 'scrolling', 'feed', 'reels',
+           'everyone is doing better', 'their life', 'posts', 'followers'],
+      title: 'When everyone online seems to be ahead',
+      titleHi: 'जब ऑनलाइन सब आगे निकलते लगें',
+      verses: [
+        { ref: 'Gita 2.69',
+          sa: 'या निशा सर्वभूतानां तस्यां जागर्ति संयमी',
+          en: 'What is night for everyone else, the disciplined person stays awake to \u2014 and what everyone chases, they let pass.',
+          hi: 'जो सबके लिए रात है, उसमें संयमी जागता है \u2014 और जिसके पीछे सब दौड़ते हैं, वह उसे जाने देता है।' },
+        { ref: 'Isha Upanishad 1',
+          sa: 'ईशावास्यमिदं सर्वं यत्किञ्च जगत्यां जगत्',
+          en: 'All this \u2014 whatever moves in this world \u2014 is already inhabited. Nothing you are scrolling past is more real than where you are sitting.',
+          hi: 'यह सब \u2014 जो कुछ इस जगत में चलता है \u2014 पहले से भरा हुआ है। जो तुम स्क्रॉल कर रहे हो, वह तुम्हारी जगह से ज़्यादा सच्चा नहीं है।' }
+      ],
+      say: 'A feed is a highlight reel with the boring parts deleted and the failures never posted. You are comparing your whole day to their edited minute. The verse does not ask you to stop looking \u2014 it asks you to notice what you are awake to, and whether the thing you are chasing is even yours to want.',
+      sayHi: 'फ़ीड एक हाइलाइट रील है जिसमें ऊबाऊ हिस्से काट दिए गए और असफलताएँ कभी पोस्ट नहीं हुईं। तुम अपना पूरा दिन उनके काटे हुए एक मिनट से नाप रहे हो।'
+    },
+    {
+      id: 'guilt',
+      kw: ['guilt', 'guilty', 'ashamed', 'shame', 'regret', 'i did something wrong',
+           'my fault', 'i hurt', 'i ruined', 'cannot forgive myself', 'galti'],
+      title: 'When you cannot forgive yourself',
+      titleHi: 'जब अपने आप को माफ़ नहीं कर पाते',
+      verses: [
+        { ref: 'Gita 4.36',
+          sa: 'अपि चेदसि पापेभ्यः सर्वेभ्यः पापकृत्तमः',
+          en: 'Even if you were the worst of all wrongdoers, the raft of knowledge carries you across.',
+          hi: 'अगर तुम सबसे बड़े पापी भी हो, ज्ञान की नाव तुम्हें पार लगा देती है।' },
+        { ref: 'Gita 18.66',
+          sa: 'सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज',
+          en: 'Let go of every rule you are using to condemn yourself, and take refuge. I will free you from all of it.',
+          hi: 'उन सब नियमों को छोड़ दो जिनसे तुम अपने आप को दोष दे रहे हो, और शरण में आओ। मैं तुम्हें सबसे मुक्त कर दूँगा।' }
+      ],
+      say: 'Guilt has a use: it is the signal that you did something you would not choose again. It stops being useful the moment it turns into a sentence you serve forever. The Gita is unusually blunt here \u2014 even the worst record is not final. Repair where you can, then stop treating the past as a verdict on the present.',
+      sayHi: 'ग्लानि का एक काम है: यह बताती है कि तुमने कुछ किया जो दोबारा नहीं चुनोगे। वह उस पल बेकार हो जाती है जब वह उम्र भर की सज़ा बन जाए।'
+    },
+    {
+      id: 'grief',
+      kw: ['died', 'death', 'passed away', 'funeral', 'lost my', 'no more',
+           'my father died', 'my mother died', 'he died', 'she died', 'died last',
+           'passed last', 'no longer with us',
+           'gone forever', 'cremation', 'expired', 'he is no more', 'she is no more'],
+      title: 'When someone has died',
+      titleHi: 'जब कोई चल बसा हो',
+      verses: [
+        { ref: 'Gita 2.27',
+          sa: 'जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च',
+          en: 'Death is certain for what is born, and birth is certain for what has died. This is not a comfort \u2014 it is what has always been true.',
+          hi: 'जन्म लेने वाले की मृत्यु निश्चित है, और मरने वाले का जन्म निश्चित है। यह दिलासा नहीं \u2014 यह सदा से सच है।' },
+        { ref: 'Gita 2.13',
+          sa: 'देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा',
+          en: 'As the one within passes through childhood, youth and old age in this body, so it passes into another. What you loved was not the body alone.',
+          hi: 'जैसे इस देह में जीवात्मा बचपन, जवानी और बुढ़ापे से गुज़रती है, वैसे ही वह दूसरी देह में जाती है। जिससे तुमने प्रेम किया वह सिर्फ़ देह नहीं थी।' }
+      ],
+      say: 'The Gita does not tell you not to grieve \u2014 Arjuna grieves for eighteen chapters and is never scolded for it. What it refuses is the idea that the person was only the body you could touch. Grief is the price of having loved something real, and no verse is meant to make that price smaller.',
+      sayHi: 'गीता यह नहीं कहती कि शोक मत करो \u2014 अर्जुन अठारह अध्याय तक शोक करता है और उसे कभी डाँटा नहीं जाता। वह सिर्फ़ इस बात से इनकार करती है कि व्यक्ति केवल वही देह था जिसे छुआ जा सकता था।'
+    },
+    {
+      id: 'stayleave',
+      kw: ['should i stay', 'should i leave', 'stay or leave', 'whether to break',
+           'leave him', 'leave her', 'walk away', 'give it another chance',
+           'one more chance', 'should i end', 'is it worth staying'],
+      title: 'Should I stay or leave',
+      titleHi: 'रुकूँ या जाऊँ',
+      verses: [
+        { ref: 'Gita 2.38',
+          sa: 'सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ',
+          en: 'Treat pleasure and pain, gain and loss, victory and defeat the same \u2014 then act.',
+          hi: 'सुख-दुख, लाभ-हानि, जय-पराजय को समान मानकर फिर कर्म करो।' },
+        { ref: 'Gita 18.63',
+          sa: 'यथेच्छसि तथा कुरु',
+          en: 'Reflect on this fully, then do as you choose.',
+          hi: 'इस पर पूरा विचार करो, फिर जैसा चाहो वैसा करो।' }
+      ],
+      say: 'The instruction is to decide from evenness, not from fear of either outcome. Ask which choice you would make if you were not afraid of being alone \u2014 and which you would make if you were not afraid of the argument. If the two answers differ, the decision is being made by fear, not by you. No verse will make it for you; the Gita hands it back deliberately.',
+      sayHi: 'निर्णय समता से करो, किसी भी नतीजे के डर से नहीं। पूछो \u2014 अगर अकेले रहने का डर न होता तो क्या चुनते, और अगर झगड़े का डर न होता तो क्या चुनते। अगर दोनों जवाब अलग हैं, तो फ़ैसला डर ले रहा है, तुम नहीं।'
     }
   ];
 
