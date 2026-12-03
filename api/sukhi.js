@@ -9,8 +9,10 @@
  * Vercel: set GEMINI_API_KEY in Project Settings -> Environment Variables.
  */
 
-const MODEL = 'gemini-3.8-flash';
-const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+/* Tried in order. A 503 on one model is usually transient overload, not a bad request,
+   so falling through gets an answer instead of an error card. */
+const MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
+const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 /* Simple per-instance limiter. Serverless instances are short-lived, so this is best-effort -
    it stops a single client hammering one warm instance, not a determined attacker. */
@@ -76,31 +78,38 @@ module.exports = async function handler(req, res) {
     ? `Answer in Hindi (Devanagari).\n\n${message}`
     : message;
 
+  const payload = {
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0.7, maxOutputTokens: 400, topP: 0.9 }
+  };
+
+  let lastErr = null;
   try {
-    const r = await fetch(`${ENDPOINT}?key=${key}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 400, topP: 0.9 }
-      })
-    });
+    for (const model of MODELS) {
+      const r = await fetch(`${BASE}/${model}:generateContent?key=${key}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
 
-    if (!r.ok) {
-      const t = await r.text();
-      res.status(502).json({ error: 'upstream', status: r.status, detail: t.slice(0, 300) });
+      if (r.status === 503 || r.status === 429 || r.status === 404) {
+        lastErr = { status: r.status, model };
+        continue;                       // overloaded, rate-limited, or retired - try the next
+      }
+      if (!r.ok) {
+        const t = await r.text();
+        res.status(502).json({ error: 'upstream', status: r.status, detail: t.slice(0, 300) });
+        return;
+      }
+
+      const d = await r.json();
+      const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('\n').trim();
+      if (!text) { lastErr = { status: 'empty', model }; continue; }
+      res.status(200).json({ reply: text, model });
       return;
     }
-
-    const d = await r.json();
-    const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('\n').trim();
-
-    if (!text) {
-      res.status(502).json({ error: 'empty_reply' });
-      return;
-    }
-    res.status(200).json({ reply: text });
+    res.status(503).json({ error: 'all_models_busy', detail: lastErr });
   } catch (e) {
     res.status(502).json({ error: 'fetch_failed', detail: String(e).slice(0, 200) });
   }
