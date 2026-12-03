@@ -28,7 +28,7 @@
   'use strict';
 
   /* Always loaded, whatever tab you are on. */
-  var SHARED = ['format.js', 'hindi.js', 'search.js', 'sukhi-button.js'];
+  var SHARED = ['format.js', 'hindi.js', 'search.js', 'sukhi-button.js', 'rashifal-lang.js'];
 
   /* tab id -> modules in display order */
   var TABS = {
