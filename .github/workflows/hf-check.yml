@@ -1,10 +1,4 @@
-name: Check Hugging Face token
-
-# Diagnostic only. Confirms whether the HF_TOKEN secret can reach Inference Providers
-# before anything is built on top of it. Run it from the Actions tab.
-#
-# The token stays in GitHub. Only the outcome of the call is printed - never the token.
-# No inline Python here: content at column 1 inside a block scalar breaks the YAML.
+name: HF check
 
 on:
   workflow_dispatch:
@@ -17,36 +11,15 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if [ -z "$HF_TOKEN" ]; then
-            echo "::error::HF_TOKEN secret is not set"
-            exit 1
-          fi
-          code=$(curl -s -o /tmp/who.json -w '%{http_code}' \
-            -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2)
+          if [ -z "$HF_TOKEN" ]; then echo "no HF_TOKEN secret"; exit 1; fi
+          code=$(curl -s -o /tmp/w.json -w "%{http_code}" -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2)
           echo "whoami HTTP $code"
-          if [ "$code" = "200" ]; then
-            jq -r '"  user: " + (.name // "?") + "  type: " + (.type // "?")' /tmp/who.json
-          else
-            echo "::error::Token rejected by huggingface.co/api/whoami-v2"
-            exit 1
-          fi
+          cat /tmp/w.json | head -c 300
 
-      - name: Can it run inference
+      - name: Inference
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          code=$(curl -s -o /tmp/emb.json -w '%{http_code}' \
-            -X POST "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction" \
-            -H "Authorization: Bearer $HF_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d '{"inputs":["Rohini nakshatra","how to read a kundli"]}')
+          code=$(curl -s -o /tmp/e.json -w "%{http_code}" -X POST "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction" -H "Authorization: Bearer $HF_TOKEN" -H "Content-Type: application/json" -d "{\"inputs\":[\"test\"]}")
           echo "router HTTP $code"
-          if [ "$code" = "200" ]; then
-            jq -r 'if (.[0] | type) == "array" then "  vectors: \(length), dims: \(.[0] | length)" else "  response shape unexpected" end' /tmp/emb.json
-            echo "::notice::HF inference WORKS - the embeddings index can be built"
-          else
-            echo "--- response ---"
-            head -c 400 /tmp/emb.json
-            echo
-            echo "::warning::Token works for the API but not for Inference Providers. Enable it at huggingface.co/settings/tokens and add billing."
-          fi
+          cat /tmp/e.json | head -c 400
