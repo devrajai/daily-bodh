@@ -26,15 +26,19 @@
     ['ta', '\u0ba4\u0bae\u0bbf\u0bb4\u0bcd'],
     ['bn', '\u09ac\u09be\u0982\u09b2\u09be'],
     ['mr', '\u092e\u0930\u093e\u0920\u0940'],
-    ['te', '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41']
+    ['te', '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41'],
+    ['gu', '\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0'],
+    ['sa', '\u0938\u0902\u0938\u094d\u0915\u0943\u0924\u092e\u094d']
   ];
 
   var DEV = 'Noto Sans Devanagari, Mangal, sans-serif';
   var TAM = 'Noto Sans Tamil, Latha, sans-serif';
   var BEN = 'Noto Sans Bengali, Vrinda, sans-serif';
   var TEL = 'Noto Sans Telugu, Gautami, sans-serif';
+  var GUJ = 'Noto Sans Gujarati, Shruti, sans-serif';
   function fontFor(l) {
-    return l === 'ta' ? TAM : l === 'bn' ? BEN : l === 'te' ? TEL : l === 'hi' || l === 'mr' ? DEV : '';
+    return l === 'ta' ? TAM : l === 'bn' ? BEN : l === 'te' ? TEL : l === 'gu' ? GUJ
+      : (l === 'hi' || l === 'mr' || l === 'sa') ? DEV : '';
   }
 
   function el(id) { return document.getElementById(id); }
