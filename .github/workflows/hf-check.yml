@@ -1,0 +1,59 @@
+name: Check Hugging Face token
+
+# Diagnostic only. Confirms whether the HF_TOKEN secret can reach Inference Providers
+# before anything is built on top of it. Run it from the Actions tab.
+#
+# The token stays in GitHub. Only the outcome of the call is printed - never the token.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Who am I
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::HF_TOKEN secret is not set"
+            exit 1
+          fi
+          code=$(curl -s -o /tmp/who.json -w '%{http_code}' \
+            -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2)
+          echo "whoami HTTP $code"
+          if [ "$code" = "200" ]; then
+            python3 -c "import json;d=json.load(open('/tmp/who.json'));print('  user:',d.get('name'));print('  type:',d.get('type'))"
+          else
+            echo "::error::Token rejected by huggingface.co/api/whoami-v2"
+            exit 1
+          fi
+
+      - name: Can it run inference
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          # The router is the current Inference Providers endpoint. The old
+          # api-inference.huggingface.co is deprecated and returns 502.
+          code=$(curl -s -o /tmp/emb.json -w '%{http_code}' \
+            -X POST "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction" \
+            -H "Authorization: Bearer $HF_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"inputs":["Rohini nakshatra","how to read a kundli"]}')
+          echo "router HTTP $code"
+          if [ "$code" = "200" ]; then
+            python3 -c "
+import json
+d=json.load(open('/tmp/emb.json'))
+v=d[0] if isinstance(d,list) and d and isinstance(d[0],list) else d
+print('  embeddings returned:', len(v) if isinstance(v,list) else 'shape unknown')
+print('  first 4 values:', [round(x,4) for x in v[:4]] if isinstance(v,list) else v)
+print('::notice::HF inference WORKS - the embeddings index can be built')
+"
+          else
+            echo "--- response ---"
+            head -c 400 /tmp/emb.json
+            echo
+            echo "::warning::Token works for the API but not for Inference Providers. Enable it at huggingface.co/settings/tokens and add billing."
+          fi
