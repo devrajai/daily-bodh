@@ -4,6 +4,7 @@ name: Check Hugging Face token
 # before anything is built on top of it. Run it from the Actions tab.
 #
 # The token stays in GitHub. Only the outcome of the call is printed - never the token.
+# No inline Python here: content at column 1 inside a block scalar breaks the YAML.
 
 on:
   workflow_dispatch:
@@ -24,7 +25,7 @@ jobs:
             -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2)
           echo "whoami HTTP $code"
           if [ "$code" = "200" ]; then
-            python3 -c "import json;d=json.load(open('/tmp/who.json'));print('  user:',d.get('name'));print('  type:',d.get('type'))"
+            jq -r '"  user: " + (.name // "?") + "  type: " + (.type // "?")' /tmp/who.json
           else
             echo "::error::Token rejected by huggingface.co/api/whoami-v2"
             exit 1
@@ -34,8 +35,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          # The router is the current Inference Providers endpoint. The old
-          # api-inference.huggingface.co is deprecated and returns 502.
           code=$(curl -s -o /tmp/emb.json -w '%{http_code}' \
             -X POST "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction" \
             -H "Authorization: Bearer $HF_TOKEN" \
@@ -43,14 +42,8 @@ jobs:
             -d '{"inputs":["Rohini nakshatra","how to read a kundli"]}')
           echo "router HTTP $code"
           if [ "$code" = "200" ]; then
-            python3 -c "
-import json
-d=json.load(open('/tmp/emb.json'))
-v=d[0] if isinstance(d,list) and d and isinstance(d[0],list) else d
-print('  embeddings returned:', len(v) if isinstance(v,list) else 'shape unknown')
-print('  first 4 values:', [round(x,4) for x in v[:4]] if isinstance(v,list) else v)
-print('::notice::HF inference WORKS - the embeddings index can be built')
-"
+            jq -r 'if (.[0] | type) == "array" then "  vectors: \(length), dims: \(.[0] | length)" else "  response shape unexpected" end' /tmp/emb.json
+            echo "::notice::HF inference WORKS - the embeddings index can be built"
           else
             echo "--- response ---"
             head -c 400 /tmp/emb.json
