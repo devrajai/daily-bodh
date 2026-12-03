@@ -2,6 +2,9 @@ name: HF check
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hf-check.yml'
 
 jobs:
   check:
