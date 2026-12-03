@@ -9,7 +9,7 @@
  * Vercel: set GEMINI_API_KEY in Project Settings -> Environment Variables.
  */
 
-const MODEL = 'gemini-2.0-flash';
+const MODEL = 'gemini-3.8-flash';
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 /* Simple per-instance limiter. Serverless instances are short-lived, so this is best-effort -
