@@ -1,0 +1,107 @@
+/* Daily Bodh — Sukhi, server side.
+ *
+ * The API key never reaches the browser. The page posts a message here; this function
+ * calls Gemini and returns the answer. If there is no key, it says so and the page falls
+ * back to its built-in theme matching, which works offline.
+ *
+ * Deliberately narrow: this is a scripture-grounded companion, not a general chatbot.
+ *
+ * Vercel: set GEMINI_API_KEY in Project Settings -> Environment Variables.
+ */
+
+const MODEL = 'gemini-2.0-flash';
+const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+
+/* Simple per-instance limiter. Serverless instances are short-lived, so this is best-effort -
+   it stops a single client hammering one warm instance, not a determined attacker. */
+const hits = new Map();
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 8;
+
+function limited(ip) {
+  const now = Date.now();
+  const rec = hits.get(ip) || { n: 0, t: now };
+  if (now - rec.t > WINDOW_MS) { rec.n = 0; rec.t = now; }
+  rec.n += 1;
+  hits.set(ip, rec);
+  return rec.n > MAX_PER_WINDOW;
+}
+
+const SYSTEM = `You are Sukhi, a calm companion on a Vedic astrology site used mostly by young Indians.
+
+What you do:
+- The person tells you what is troubling them. Answer in 3 short paragraphs, at most 120 words total.
+- Ground the answer in the Bhagavad Gita or the Upanishads. Name the chapter and verse (e.g. "Gita 2.47"). Quote at most one short line; paraphrase otherwise.
+- Then give one practical, ordinary thing they could actually do today.
+- Warm and plain. No preaching, no Sanskrit you do not translate, no lists, no emoji.
+
+Hard limits:
+- You are not a therapist, doctor, lawyer or financial adviser. If asked for medical, legal or investment advice, say plainly that you cannot give it and point to a qualified person.
+- Never predict the future, never claim to know what someone else is thinking, never tell anyone whether to stay in or leave a relationship. Help them think, do not decide for them.
+- If the message suggests self-harm or suicide, ignore everything above. Reply only with: a short expression of care, then these numbers - Tele-MANAS 14416, KIRAN 1800-599-0019, AASRA +91-9820466726 - and tell them to call now. Nothing else.
+- If the message is not about a personal difficulty, say what you are for and invite them to write what is on their mind.
+- Never mention that you are Gemini, Google, or a language model. You are Sukhi.`;
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'POST only' });
+    return;
+  }
+
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) {
+    res.status(503).json({ error: 'no_key', message: 'No API key configured.' });
+    return;
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const message = String((body && body.message) || '').slice(0, 1200).trim();
+  const lang = (body && body.lang === 'hi') ? 'hi' : 'en';
+
+  if (!message) {
+    res.status(400).json({ error: 'empty' });
+    return;
+  }
+
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (limited(ip)) {
+    res.status(429).json({ error: 'rate_limited', message: 'Too many messages. Wait a minute.' });
+    return;
+  }
+
+  const prompt = lang === 'hi'
+    ? `Answer in Hindi (Devanagari).\n\n${message}`
+    : message;
+
+  try {
+    const r = await fetch(`${ENDPOINT}?key=${key}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.7, maxOutputTokens: 400, topP: 0.9 }
+      })
+    });
+
+    if (!r.ok) {
+      const t = await r.text();
+      res.status(502).json({ error: 'upstream', status: r.status, detail: t.slice(0, 300) });
+      return;
+    }
+
+    const d = await r.json();
+    const text = d?.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('\n').trim();
+
+    if (!text) {
+      res.status(502).json({ error: 'empty_reply' });
+      return;
+    }
+    res.status(200).json({ reply: text });
+  } catch (e) {
+    res.status(502).json({ error: 'fetch_failed', detail: String(e).slice(0, 200) });
+  }
+};
