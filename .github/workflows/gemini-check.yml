@@ -28,3 +28,4 @@ jobs:
             echo
             echo "::error::Gemini rejected the key - see the response above"
           fi
+
