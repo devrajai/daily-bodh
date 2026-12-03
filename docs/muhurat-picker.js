@@ -80,9 +80,7 @@
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
   }
   function fmtDate(s) {
-    var p = s.split('-');
-    var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return (+p[2]) + ' ' + mo[(+p[1]) - 1] + ' ' + p[0];
+    return window.DB ? DB.fmtDate(s) : s;
   }
   function mins(t) {
     if (!t || t.indexOf(':') < 0) return null;
@@ -154,7 +152,7 @@
         '<div class="muted" style="font-size:12.5px;margin-top:2px">Nakshatra: ' +
         esc(NAMES[x.day.n - 1]) + '</div>' +
         (w ? '<div style="margin-top:5px;font-size:13px"><strong>Clean window:</strong> ' +
-          hhmm(w[0]) + '\u2013' + hhmm(w[1]) + '</div>' : '') +
+          (window.DB ? DB.fmtTime(hhmm(w[0])) + ' \u2013 ' + DB.fmtTime(hhmm(w[1])) : hhmm(w[0]) + '\u2013' + hhmm(w[1])) + '</div>' : '') +
         '<div class="muted" style="font-size:12.5px;margin-top:4px">' +
         x.reasons.map(esc).join(' \u00b7 ') + '</div></div>';
     }).join('') : '<p class="muted">No strongly favourable day in the next six weeks for this. ' +

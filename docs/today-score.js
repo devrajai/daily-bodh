@@ -167,10 +167,10 @@
     if (rahuNow) {
       score -= 1;
       parts.push({ h: 'Rahu Kaal \u00b7 active now', v: '\u22121',
-        p: 'It is ' + esc(today.r) + ' right now. Traditionally avoided for beginnings.' });
+        p: 'It is ' + esc(window.DB ? DB.fmtWindow(today.r) : today.r) + ' right now. Traditionally avoided for beginnings.' });
     } else {
       parts.push({ h: 'Rahu Kaal', v: '0',
-        p: 'Today\u2019s window is ' + esc(today.r) + '. It is not active at this moment.' });
+        p: 'Today\u2019s window is ' + esc(window.DB ? DB.fmtWindow(today.r) : today.r) + '. It is not active at this moment.' });
     }
 
     var b = band(score);
@@ -186,7 +186,7 @@
 
     host.innerHTML =
       '<div class="card"><h3>Is today good for me?</h3>' +
-      '<p class="muted">' + now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear() +
+      '<p class="muted">' + (window.DB ? DB.fmtDate(now) : '') +
       ' \u00b7 Moon in ' + esc(nakName) + '</p>' +
       '<div style="text-align:center;padding:10px 0">' +
       '<div style="font-size:26px;color:var(--accent);letter-spacing:3px">' + stars(b.n) + '</div>' +
