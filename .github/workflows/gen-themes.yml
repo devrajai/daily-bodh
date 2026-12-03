@@ -6,6 +6,9 @@ name: Generate Sukhi themes
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gen-themes.yml'
   schedule:
     - cron: '0 4 * * 1'
 
