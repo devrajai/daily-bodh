@@ -26,6 +26,66 @@
     });
   }
 
+  /* -------------------------------------------------------------- greeting */
+  /* Always Indian Standard Time, whatever the phone is set to. A visitor in Dubai or
+     London should still be greeted by the Indian clock, because this is an Indian site
+     and the panchang it sits beside is IST. */
+  function istNow() {
+    var d = new Date();
+    return new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  }
+  function greetingKey() {
+    var h = istNow().getHours();
+    if (h >= 4 && h < 12) return 'morning';
+    if (h >= 12 && h < 17) return 'afternoon';
+    if (h >= 17 && h < 21) return 'evening';
+    return 'night';
+  }
+
+  var GREET = {
+    morning:   { en: 'Good morning', hi: '\u0938\u0941\u092a\u094d\u0930\u092d\u093e\u0924',
+                 ta: '\u0b95\u0bbe\u0bb2\u0bc8 \u0bb5\u0923\u0915\u094d\u0915\u092e\u094d',
+                 bn: '\u09b6\u09c1\u09ad \u09b8\u0995\u09be\u09b2',
+                 mr: '\u0936\u0941\u092d \u092a\u094d\u0930\u0939\u093e\u0930',
+                 te: '\u0c36\u0c41\u0c2d\u0c4b\u0c26\u0c2f\u0c02',
+                 gu: '\u0ab8\u0ac1\u0aaa\u0acd\u0ab0\u0aad\u0abe\u0aa4',
+                 sa: '\u0938\u0941\u092a\u094d\u0930\u092d\u093e\u0924\u092e\u094d' },
+    afternoon: { en: 'Good afternoon', hi: '\u0928\u092e\u0938\u094d\u0915\u093e\u0930',
+                 ta: '\u0bae\u0ba4\u0bbf\u0baf \u0bb5\u0923\u0915\u094d\u0915\u092e\u094d',
+                 bn: '\u09b6\u09c1\u09ad \u0985\u09aa\u09b0\u09be\u09b9\u09cd\u09a8',
+                 mr: '\u0936\u0941\u092d \u0926\u0941\u092a\u093e\u0930',
+                 te: '\u0c36\u0c41\u0c2d \u0c2e\u0c27\u0c4d\u0c2f\u0c3e\u0c39\u0c4d\u0c28\u0c02',
+                 gu: '\u0ab6\u0ac1\u0aad \u0aac\u0aaa\u0acb\u0ab0',
+                 sa: '\u0928\u092e\u0938\u094d\u0924\u0947' },
+    evening:   { en: 'Good evening', hi: '\u0936\u0941\u092d \u0938\u093e\u092f\u0902',
+                 ta: '\u0bae\u0bbe\u0bb2\u0bc8 \u0bb5\u0923\u0915\u094d\u0915\u092e\u094d',
+                 bn: '\u09b6\u09c1\u09ad \u09b8\u09a8\u09cd\u09a7\u09cd\u09af\u09be',
+                 mr: '\u0936\u0941\u092d \u0938\u093e\u092f\u0902\u0915\u093e\u0933',
+                 te: '\u0c36\u0c41\u0c2d \u0c38\u0c3e\u0c2f\u0c02\u0c24\u0c4d\u0c30\u0c02',
+                 gu: '\u0ab6\u0ac1\u0aad \u0ab8\u0abe\u0aaf\u0a82\u0a95\u0abe\u0ab3',
+                 sa: '\u0936\u0941\u092d \u0938\u093e\u092f\u0902' },
+    night:     { en: 'Good night', hi: '\u0936\u0941\u092d \u0930\u093e\u0924\u094d\u0930\u093f',
+                 ta: '\u0b87\u0ba9\u0bbf\u0baf \u0b87\u0bb0\u0bb5\u0bc1',
+                 bn: '\u09b6\u09c1\u09ad \u09b0\u09be\u09a4',
+                 mr: '\u0936\u0941\u092d \u0930\u093e\u0924\u094d\u0930\u0940',
+                 te: '\u0c36\u0c41\u0c2d \u0c30\u0c3e\u0c24\u0c4d\u0c30\u0c3f',
+                 gu: '\u0ab6\u0ac1\u0aad \u0ab0\u0abe\u0aa4',
+                 sa: '\u0936\u0941\u092d\u0930\u093e\u0924\u094d\u0930\u093f\u0903' }
+  };
+
+  /* A message that is only a greeting - no problem stated yet. */
+  var BARE = /^(hi+|hello+|hey+|hii+|namaste|namaskar|namaskaram|vanakkam|salaam|good (morning|afternoon|evening|night)|gm|hlo|hlw)[\s!.?]*$/i;
+
+  function isBareGreeting(text) {
+    return BARE.test(String(text).trim());
+  }
+
+  function greetingLine() {
+    var k = greetingKey();
+    var g = GREET[k];
+    return (LANG !== 'en' && g[LANG]) ? g[LANG] : g.en;
+  }
+
   /* ---------------------------------------------------------------- crisis */
   /* Checked first, and it overrides everything else. */
   var CRISIS = [
@@ -488,6 +548,20 @@
 
       // Crisis is checked HERE, on the device, before anything is sent anywhere. If it
       // matches, the helplines show immediately and no message leaves the phone.
+      // A greeting on its own is not a problem to read. Answer it in kind, using the
+      // Indian clock, and invite the real question. Nothing is sent anywhere.
+      if (isBareGreeting(v)) {
+        out.innerHTML =
+          '<div class="card"><div style="font-size:16px;font-weight:700;margin-bottom:6px">' +
+          esc(greetingLine()) + '</div>' +
+          '<p class="muted" style="font-size:13.5px">' +
+          'What\u2019s on your mind today? Write whatever is troubling you \u2014 a relationship, ' +
+          'a fear, a decision you cannot make \u2014 and I will answer from the Gita and the ' +
+          'Upanishads.</p></div>';
+        out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
       var theme = detectTheme(v);
       if (theme && theme.guard) {
         out.innerHTML = crisisCard();
