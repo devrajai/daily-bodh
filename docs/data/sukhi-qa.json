@@ -1,0 +1,421 @@
+{
+ "note": "Conversational answers taken from a third-party vault, kept as static data. Markdown stripped so the renderer shows plain text. Each entry is matched by keyword and answered only when the match is specific.",
+ "greetings": {
+  "morning": "Suprabhat & Namaste{userName}! Welcome to Daily Bodh. It is a fresh morning—may Surya Dev bring clarity and vitality to your day. {personalContext} How can Sukhi AI guide you today?",
+  "afternoon": "Namaste & Good Afternoon{userName}! Welcome to Daily Bodh. {personalContext} Whether you want to explore your Kundli, running Dasha, Mulank-Bhagyank, or 2027 forecast, I am right here. What is on your mind?",
+  "evening": "Shubh Sandhya & Namaste{userName}! Welcome to Daily Bodh. As evening settles in, it is a wonderful time for reflection. {personalContext} Ask me anything about your planets, Dasha, Numerology, or Lal Kitab remedies.",
+  "night": "Shubh Ratri & Namaste{userName}! Welcome to Daily Bodh. Seeking cosmic clarity late tonight? {personalContext} Ask me about your Mahadasha, Mulank, Bhagyank, love compatibility, or 2027 horoscope."
+ },
+ "pairs": [
+  {
+   "id": "identity_who_are_you",
+   "cat": "General & Identity",
+   "kw": [
+    "who are you",
+    "what is sukhi ai",
+    "what can you do",
+    "help me",
+    "introduce yourself",
+    "about you"
+   ],
+   "q": "Who are you and how can you help me?",
+   "a": "I am Sukhi AI, your personal Vedic Jyotish, Numerology, Lal Kitab, Panchang, and Palmistry companion on Daily Bodh. I run directly in your browser without sending your private birth details to any external server. You can ask me about:\n- Vedic Astrology & History: Origins of Jyotish, Nakshatras, Yogas, and Doshas.\n- Vimshottari Mahadasha & Antardasha: Effects and remedies for Ketu, Shani, Rahu, Guru, Shukra, Surya, Chandra, Mangal, and Budha.\n- Numerology: Your Mulank (Driver 1–9), Bhagyank (Destiny 1–9), Lo Shu Grid, and Name vibrations.\n- 2027 Varshphal & Love Roadmap: Monthly High/Low periods, marriage timing, Sade Sati, and Lal Kitab precautions."
+  },
+  {
+   "id": "how_are_you",
+   "cat": "General & Identity",
+   "kw": [
+    "how are you",
+    "kaise ho",
+    "kem cho",
+    "whats up",
+    "how is it going"
+   ],
+   "q": "How are you doing today?",
+   "a": "I am aligned with the cosmos and ready to help you! {personalContext} Tell me—would you like to check your current Mahadasha effects, explore your Mulank and Bhagyank, or look at your 2027 Moon Sign forecast?"
+  },
+  {
+   "id": "astrology_definition",
+   "cat": "History & Definitions",
+   "kw": [
+    "what is astrology",
+    "define astrology",
+    "meaning of jyotish",
+    "what is jyotish",
+    "jyotish definition"
+   ],
+   "q": "What is Vedic Astrology (Jyotish)?",
+   "a": "Jyotish comes from the Sanskrit words *Jyoti* (Light) and *Isha* (Lord/Science), literally meaning 'The Science of Celestial Light.' Known as the 'Eye of the Vedas' (*Vedanga*), Vedic astrology maps the exact astronomical positions of the Sun, Moon, planets, and Rahu-Ketu at the moment and place of your birth. Rather than fatalism, Jyotish acts as a cosmic weather forecast—showing your innate strengths, karmic lessons (*Prarabdha*), and timing cycles (*Dasha* and *Gochara*) so you can make wiser decisions."
+  },
+  {
+   "id": "astrology_history",
+   "cat": "History & Definitions",
+   "kw": [
+    "history of astrology",
+    "origin of astrology",
+    "who invented jyotish",
+    "parashara",
+    "vedanga jyotisha",
+    "ancient astrology"
+   ],
+   "q": "What is the history and origin of Vedic Astrology?",
+   "a": "Vedic Astrology has an unbroken lineage spanning over 5,000 years:\n1. Vedic Era & Vedanga Jyotisha (~1400–1200 BCE): Compiled by Sage Lagadha to calculate solstices, lunar months (*Tithis*), and the 27 *Nakshatras*.\n2. Classical Era (Sage Parashara & Jaimini): Maharishi Parashara authored the foundational Brihat Parashara Hora Shastra (BPHS), establishing the 12 houses, planetary dignities, Yogas, and the 120-year *Vimshottari Dasha* system.\n3. Astronomical Golden Age (500–1150 CE): Scholars like Aryabhata, Varahamihira (*Brihat Samhita* & *Brihat Jataka*), and Bhaskaracharya refined planetary longitudes, eclipses, and horary (*Prashna*) math.\n4. Modern Era: Standardized around the Lahiri (Chitrapaksha) Ayanamsa, keeping Indian astrology anchored to the observable sidereal constellations."
+  },
+  {
+   "id": "vedic_vs_western",
+   "cat": "History & Definitions",
+   "kw": [
+    "vedic vs western",
+    "difference between indian and western astrology",
+    "sidereal vs tropical",
+    "why is my moon sign different",
+    "sun sign vs moon sign"
+   ],
+   "q": "What is the difference between Vedic Astrology and Western Astrology?",
+   "a": "The two primary differences are the Zodiac Reference Frame and the Core Anchor Point:\n1. Sidereal (*Nirayana*) vs. Tropical (*Sayana*): Western astrology fixes $0^\\circ$ Aries to the Spring Equinox, which drifts by ~$1^\\circ$ every 72 years due to Earth's axial precession. Vedic astrology applies the Lahiri Ayanamsa (~$24^\\circ$ shift in 2026–2027) so signs match actual star constellations in the sky.\n2. Moon Sign (*Janma Rashi*) vs. Sun Sign: Western astrology focuses on your Sun Sign (birth month), whereas Vedic astrology prioritizes your Ascendant (*Lagna*) and Moon Sign (*Chandra Rashi*), because the Moon governs your mind, emotions, and triggers your Vimshottari Dasha timeline."
+  },
+  {
+   "id": "numerology_definition_history",
+   "cat": "History & Definitions",
+   "kw": [
+    "what is numerology",
+    "history of numerology",
+    "ank jyotish",
+    "pythagoras",
+    "chaldean numerology"
+   ],
+   "q": "What is Numerology and what is its history?",
+   "a": "Numerology (*Ank Jyotish*) is the study of the vibrational resonance between numbers, letters, and human destiny. Its roots span three ancient civilizations:\n- Chaldean (Babylonian) System: Originating in ancient Mesopotamia, it assigns numbers 1 to 8 based on sound vibration and keeps 9 sacred, preserving compound numbers (10 to 52).\n- Pythagorean (Western) System: Developed by the Greek mathematician Pythagoras (~570–495 BCE), who taught that 'all things are numbers,' mapping A–Z sequentially across 1 to 9.\n- Vedic Ank Shastra & Lo Shu: Indian tradition links numbers 1–9 directly to the Navagrahas (1=Sun, 2=Moon, 3=Jupiter, 4=Rahu, 5=Mercury, 6=Venus, 7=Ketu, 8=Saturn, 9=Mars), while ancient Chinese Taoism contributed the 3×3 Lo Shu Magic Square."
+  },
+  {
+   "id": "lalkitab_definition",
+   "cat": "History & Definitions",
+   "kw": [
+    "what is lal kitab",
+    "lal kitab history",
+    "red book astrology",
+    "pakka ghar",
+    "rin in lal kitab"
+   ],
+   "q": "What is Lal Kitab and how is it different from Vedic Astrology?",
+   "a": "Lal Kitab (literally 'The Red Book') is a unique branch of Indian astrology compiled in Urdu/Persian verses between 1939 and 1952 by Pandit Roop Chand Joshi of Punjab. Unlike Parashari astrology where houses rotate with your Ascendant, Lal Kitab treats Aries permanently as House 1 (*Kalpurush Kundli*), blends palmistry (*Samudrika Shastra*) with horoscope houses, identifies ancestral karmic debts (*Pitra, Matra, Stri Rin*), and prescribes simple, zero-cost, daylight-only remedies (*Totke/Upay*) using everyday household items instead of expensive gemstones."
+  },
+  {
+   "id": "panchang_definition",
+   "cat": "History & Definitions",
+   "kw": [
+    "what is panchang",
+    "five limbs of panchang",
+    "tithi nakshatra yoga karana",
+    "what is muhurat"
+   ],
+   "q": "What is Panchang and what are its five elements?",
+   "a": "Panchang (from *Pancha* = five, *Anga* = limbs) is the Vedic astronomical almanac used to measure time quality and select auspicious windows (*Muhurat*). Its five limbs are:\n1. Vaar: The weekday ruled by its planetary lord (Sunday = Sun through Saturday = Saturn).\n2. Tithi: The lunar day, calculated from every $12^\\circ$ separation between the Moon and the Sun (15 in *Shukla Paksha*, 15 in *Krishna Paksha*).\n3. Nakshatra: The Moon's exact constellation among the 27 lunar mansions ($13^\\circ 20'$ each).\n4. Yoga: The combined longitudinal sum of the Sun and Moon divided into 27 segments.\n5. Karana: Half of a Tithi ($6^\\circ$ lunar-solar arc), governing action and execution."
+  },
+  {
+   "id": "dasha_definition",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "what is dasha",
+    "what is mahadasha",
+    "antardasha meaning",
+    "vimshottari dasha",
+    "how dasha works"
+   ],
+   "q": "What are Mahadasha and Antardasha in Vedic Astrology?",
+   "a": "Your birth chart (Kundli) is like a static map of seeds planted at birth, while Vimshottari Dasha (a 120-year planetary clock calculated from your birth Moon's Nakshatra) is the timer that decides which seeds sprout and when:\n- Mahadasha (Major Period): The primary planetary ruler governing a multi-year chapter of your life (ranging from 6 years for Sun to 20 years for Venus).\n- Antardasha (Sub-Period / Bhukti): A sub-planet operating inside the Mahadasha, coloring the specific events (career, marriage, travel, health) of that year.\n- Pratyantardasha: The micro-period pinpointing exact months and weeks.\n{personalContext}"
+  },
+  {
+   "id": "mahadasha_ketu",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "ketu mahadasha",
+    "ketu dasha",
+    "ketu period",
+    "effects of ketu mahadasha",
+    "ketu antardasha",
+    "ketu remedies"
+   ],
+   "q": "What happens during Ketu Mahadasha (7 Years) and how do I handle it?",
+   "a": "Ketu Mahadasha lasts 7 years and is a period of karmic purification, spiritual awakening, and detachment. Ketu is the headless South Node—it strips away superficial illusions, fake friendships, and ego-driven attachments so you discover your true inner purpose.\n- What You Experience: Sudden shifts in career direction, feeling misunderstood or solitary even in a crowd, deep interest in research, coding, occult sciences, or spirituality, and unexpected relocations.\n- Golden Rule: Do not cling to things or people leaving your life during Ketu Dasha; Ketu removes what is misaligned to make room for your upcoming 20-year Venus (Shukra) Mahadasha.\n- Safe Remedies: Worship Lord Ganesha, feed street dogs, donate multi-colored blankets, and chant *'Om Kem Ketave Namah'*."
+  },
+  {
+   "id": "mahadasha_shukra",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "shukra mahadasha",
+    "venus mahadasha",
+    "venus dasha",
+    "shukra dasha",
+    "when venus dasha starts",
+    "venus remedies"
+   ],
+   "q": "What happens during Shukra (Venus) Mahadasha (20 Years)?",
+   "a": "Shukra (Venus) Mahadasha is the longest planetary cycle (20 years) and traditionally ushers in romance, marriage, luxury, artistic expression, vehicles, property, and material prosperity—especially if Venus is well-placed or Yogakaraka in your chart.\n- What You Experience: Major upgrades in lifestyle and income, blossoming love relationships or marriage (especially in *Venus–Venus* or *Venus–Jupiter* sub-periods), social popularity, and creative fulfillment.\n- Caution: Avoid over-indulgence, vanity spending, or taking relationships for granted. If Venus acts as a *Badhaka* for your Lagna (such as Taurus, Leo, Scorpio, or Aquarius Ascendants), perform Friday *Shukra Vidhi* or donate white sweets/curd to keep blessings smooth."
+  },
+  {
+   "id": "mahadasha_shani",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "shani mahadasha",
+    "saturn mahadasha",
+    "saturn dasha",
+    "shani dasha",
+    "sani mahadasha",
+    "shani remedies"
+   ],
+   "q": "What happens during Shani (Saturn) Mahadasha (19 Years)?",
+   "a": "Shani (Saturn) Mahadasha lasts 19 years and is the grand teacher of discipline, karma, endurance, and structural permanence. Saturn never denies rewards—it delays them until your character and work ethic are strong enough to sustain them.\n- What You Experience: Heavy responsibilities, slow but rock-solid career elevation, testing of patience in relationships, and removal of shortcuts. What you build under Shani lasts a lifetime.\n- Safe Remedies: Maintain strict honesty, respect elders and blue-collar workers, light a sesame/mustard oil lamp under a Peepal tree on Saturdays, and chant *'Om Sham Shanaischaraya Namah'*."
+  },
+  {
+   "id": "mahadasha_rahu",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "rahu mahadasha",
+    "rahu dasha",
+    "rahu period",
+    "rahu antardasha",
+    "effects of rahu",
+    "rahu remedies"
+   ],
+   "q": "What happens during Rahu Mahadasha (18 Years)?",
+   "a": "Rahu Mahadasha lasts 18 years and acts like a cosmic amplifier of worldly ambition, innovation, foreign connections, technology, fame, and sudden breakthroughs.\n- What You Experience: Intense hunger for rapid growth, unconventional career leaps, foreign travel, sudden financial windfalls—paired with mental restlessness, overthinking, or illusions if ungrounded.\n- Golden Rule: Stay ethical and verify all legal contracts; Rahu rewards innovation and courage, but punishes deceit.\n- Safe Remedies: Keep your home free of broken electronics/clutter, worship Goddess Durga or Lord Shiva, and chant *'Om Rang Rahave Namah'*."
+  },
+  {
+   "id": "mahadasha_guru",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "guru mahadasha",
+    "jupiter mahadasha",
+    "brihaspati mahadasha",
+    "guru dasha",
+    "jupiter dasha",
+    "guru remedies"
+   ],
+   "q": "What happens during Guru (Jupiter) Mahadasha (16 Years)?",
+   "a": "Guru (Jupiter) Mahadasha lasts 16 years and represents wisdom, wealth expansion, higher education, children, marriage, mentorship, and divine grace.\n- What You Experience: Protection during crises, promotions into advisory or leadership roles, financial stability, childbirth, pilgrimages, and moral growth.\n- Caution: Watch weight gain, liver/sugar balance, and over-optimism.\n- Safe Remedies: Respect teachers and parents, apply a saffron (*kesar*) or turmeric tilak on Thursdays, donate yellow chana dal/bananas, and chant *'Om Brim Brihaspataye Namah'*."
+  },
+  {
+   "id": "mahadasha_surya",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "surya mahadasha",
+    "sun mahadasha",
+    "sun dasha",
+    "surya dasha",
+    "sun remedies"
+   ],
+   "q": "What happens during Surya (Sun) Mahadasha (6 Years)?",
+   "a": "Surya (Sun) Mahadasha lasts 6 years and activates authority, leadership, government favor, self-confidence, visibility, and paternal karma.\n- What You Experience: Stepping into the spotlight, career promotions, stronger willpower, and clearer life purpose. If Sun is afflicted or conjunct Ketu/Saturn, watch ego clashes with bosses or father.\n- Safe Remedies: Offer water (*Arghya*) to the rising Sun in a copper vessel, recite *Aditya Hridaya Stotra*, and keep promises."
+  },
+  {
+   "id": "mahadasha_chandra",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "chandra mahadasha",
+    "moon mahadasha",
+    "moon dasha",
+    "chandra dasha",
+    "moon remedies"
+   ],
+   "q": "What happens during Chandra (Moon) Mahadasha (10 Years)?",
+   "a": "Chandra (Moon) Mahadasha lasts 10 years and heightens intuition, emotional sensitivity, public connection, maternal bonds, travel, and liquid cash flow.\n- What You Experience: Deep emotional maturation, artistic inspiration, home/property changes, and heightened empathy. If Moon is weak or rules the 6th/8th/12th house for your Lagna, mood swings or anxiety can surface.\n- Safe Remedies: Respect and serve your Mother, drink water from a silver glass, offer milk/water to Shiva Lingam on Mondays, and chant *'Om Chandraya Namah'*."
+  },
+  {
+   "id": "mahadasha_mangal",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "mangal mahadasha",
+    "mars mahadasha",
+    "mars dasha",
+    "mangal dasha",
+    "mars remedies"
+   ],
+   "q": "What happens during Mangal (Mars) Mahadasha (7 Years)?",
+   "a": "Mangal (Mars) Mahadasha lasts 7 years and unleashes courage, physical vitality, land/property acquisition, engineering/technical drive, and decisive action.\n- What You Experience: High energy to defeat competitors, buy real estate, or launch bold ventures. The shadow side is short temper, impatience, or heated arguments in relationships.\n- Safe Remedies: Recite *Hanuman Chalisa*, offer sindoor/jasmine oil to Lord Hanuman on Tuesdays, donate red masoor dal, and practice slow breathing when angry."
+  },
+  {
+   "id": "mahadasha_budha",
+   "cat": "Dasha & Mahadasha",
+   "kw": [
+    "budha mahadasha",
+    "mercury mahadasha",
+    "mercury dasha",
+    "budha dasha",
+    "mercury remedies"
+   ],
+   "q": "What happens during Budha (Mercury) Mahadasha (17 Years)?",
+   "a": "Budha (Mercury) Mahadasha lasts 17 years and governs intellect, business acumen, communication, software/data analytics, writing, finance, and networking.\n- What You Experience: Rapid skill acquisition, commercial deals, thriving friendships, and analytical clarity. Watch nervous overstimulation or scattered focus.\n- Safe Remedies: Feed green fodder to cows or green moong dal on Wednesdays, worship Lord Vishnu or Ganesha, and chant *'Om Budhaya Namah'*."
+  },
+  {
+   "id": "numerology_mulank_bhagyank_intro",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "what is mulank",
+    "what is bhagyank",
+    "difference between mulank and bhagyank",
+    "driver and conductor number",
+    "how to calculate mulank",
+    "how to calculate bhagyank"
+   ],
+   "q": "What are Mulank (Driver) and Bhagyank (Conductor) in Numerology?",
+   "a": "In Vedic & Lo Shu Numerology, your date of birth gives two master steering numbers:\n1. Mulank (Driver / Psychic Number): Calculated by reducing only the day of your birth ($1\\text{–}31$) to a single digit ($1\\text{–}9$). For example, born on the 13th $\\rightarrow 1 + 3 = \\mathbf{4}$. Mulank governs your innate personality, habits, and how you act from ages 1 to 35.\n2. Bhagyank (Conductor / Destiny Number): Calculated by adding every digit of your full Date of Birth ($DD + MM + YYYY$) and reducing to $1\\text{–}9$. For example, 13-12-2002 $\\rightarrow 1+3+1+2+2+0+0+2 = 11 \\rightarrow 1+1 = \\mathbf{2}$. Bhagyank governs your life path, career destiny, and opportunities after age 35.\n{personalContext}"
+  },
+  {
+   "id": "mulank_1",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 1",
+    "number 1",
+    "driver 1",
+    "bhagyank 1",
+    "born on 1 10 19 28"
+   ],
+   "q": "Tell me about Mulank 1 / Bhagyank 1 (Ruled by Sun)",
+   "a": "Number 1 (Sun / Surya) — Born on 1, 10, 19, or 28:\n- Strengths: Born leaders, original thinkers, fiercely independent, high integrity, courageous pioneers.\n- Shadow / Cons: Stubbornness, ego clashes, impatience with slower teammates.\n- Best Careers: CEO/Founder, Government Administration, Politics, Surgery, Independent Consulting.\n- Allies & Enemies: Best friends with 1, 2, 3, 5, 9; high friction with 8 (Saturn).\n- Lucky Colors: Gold, Saffron, Warm Yellow (Avoid pure black/dark navy)."
+  },
+  {
+   "id": "mulank_2",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 2",
+    "number 2",
+    "driver 2",
+    "bhagyank 2",
+    "born on 2 11 20 29"
+   ],
+   "q": "Tell me about Mulank 2 / Bhagyank 2 (Ruled by Moon)",
+   "a": "Number 2 (Moon / Chandra) — Born on 2, 11, 20, or 29:\n- Strengths: Deeply empathetic, intuitive, diplomatic peacemakers, artistic, emotionally perceptive.\n- Shadow / Cons: Overthinking, mood fluctuations, self-doubt, people-pleasing.\n- Best Careers: Psychology, Counseling, Hospitality, Design, HR, Creative Writing, Public Relations.\n- Allies & Enemies: Best friends with 1, 2, 4, 7; friction with 8 & 9.\n- Lucky Colors: Pearl White, Cream, Pastel Silver (Avoid dark red/black)."
+  },
+  {
+   "id": "mulank_3",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 3",
+    "number 3",
+    "driver 3",
+    "bhagyank 3",
+    "born on 3 12 21 30"
+   ],
+   "q": "Tell me about Mulank 3 / Bhagyank 3 (Ruled by Jupiter)",
+   "a": "Number 3 (Jupiter / Guru) — Born on 3, 12, 21, or 30:\n- Strengths: Wisdom, eloquence, optimism, teaching ability, strong moral compass, creative expansion.\n- Shadow / Cons: Preachiness, scattering energy across too many projects, occasional extravagance.\n- Best Careers: Education, Law, Finance Advisory, Media/Speaking, Management, Spiritual Guidance.\n- Allies & Enemies: Best friends with 1, 3, 5, 6, 9; friction with 6 (in commercial partnerships) and 8.\n- Lucky Colors: Yellow, Saffron, Lavender."
+  },
+  {
+   "id": "mulank_4",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 4",
+    "number 4",
+    "driver 4",
+    "bhagyank 4",
+    "born on 4 13 22 31"
+   ],
+   "q": "Tell me about Mulank 4 / Bhagyank 4 (Ruled by Rahu)",
+   "a": "Number 4 (Rahu) — Born on 4, 13, 22, or 31:\n- Strengths: Unconventional genius, sharp analytical mind, disciplined system-builders, fearless reformers who spot hidden patterns.\n- Shadow / Cons: Over-skepticism, sudden ups and downs, feeling misunderstood, rigidity under stress.\n- Best Careers: Software Engineering, AI/Data Science, Architecture, Research, Investigative Media, Law.\n- Allies & Enemies: Best friends with 1, 2, 6, 7; intense karmic tests with 4, 8, 9.\n- Lucky Colors: Electric Blue, Khaki, Light Grey (Avoid dark red/black)."
+  },
+  {
+   "id": "mulank_5",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 5",
+    "number 5",
+    "driver 5",
+    "bhagyank 5",
+    "born on 5 14 23"
+   ],
+   "q": "Tell me about Mulank 5 / Bhagyank 5 (Ruled by Mercury)",
+   "a": "Number 5 (Mercury / Budha) — Born on 5, 14, or 23:\n- Strengths: Master communicators, adaptable, commercially savvy, quick-witted, youthful energy, natural networkers.\n- Shadow / Cons: Restlessness, boredom with routine, impulsive commitments.\n- Best Careers: Trading/Finance, Marketing, Sales, Digital Media, Travel, Entrepreneurship.\n- Allies & Enemies: Compatible with almost all numbers—especially 1, 3, 5, 6.\n- Lucky Colors: Emerald Green, Turquoise, Off-White."
+  },
+  {
+   "id": "mulank_6",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 6",
+    "number 6",
+    "driver 6",
+    "bhagyank 6",
+    "born on 6 15 24"
+   ],
+   "q": "Tell me about Mulank 6 / Bhagyank 6 (Ruled by Venus)",
+   "a": "Number 6 (Venus / Shukra) — Born on 6, 15, or 24:\n- Strengths: Magnetic charm, aesthetic taste, nurturing family devotion, financial abundance, artistic mastery.\n- Shadow / Cons: Luxury overspending, perfectionism in love, emotional attachment.\n- Best Careers: Luxury Brands, Architecture/Interiors, Film/Music, Fashion, Real Estate, Wealth Management.\n- Allies & Enemies: Best friends with 4, 5, 6, 7, 8; friction with 3.\n- Lucky Colors: Royal Blue, Bright White, Pastel Pink."
+  },
+  {
+   "id": "mulank_7",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 7",
+    "number 7",
+    "driver 7",
+    "bhagyank 7",
+    "born on 7 16 25"
+   ],
+   "q": "Tell me about Mulank 7 / Bhagyank 7 (Ruled by Ketu)",
+   "a": "Number 7 (Ketu) — Born on 7, 16, or 25:\n- Strengths: Deep philosophical insight, spiritual intuition, investigative precision, healing presence.\n- Shadow / Cons: Emotional detachment, over-analysis, isolation, trusting the wrong people.\n- Best Careers: Research, Occult/Astrology, Medicine, Cybersecurity, Philosophy, Writing.\n- Allies & Enemies: Best friends with 1, 2, 4, 6; friction with 8 & 9.\n- Lucky Colors: Light Green, Smoky White, Pale Yellow."
+  },
+  {
+   "id": "mulank_8",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 8",
+    "number 8",
+    "driver 8",
+    "bhagyank 8",
+    "born on 8 17 26"
+   ],
+   "q": "Tell me about Mulank 8 / Bhagyank 8 (Ruled by Saturn)",
+   "a": "Number 8 (Saturn / Shani) — Born on 8, 17, or 26:\n- Strengths: Unstoppable resilience, executive authority, karmic justice, mastery over large-scale wealth and institutions after age 35.\n- Shadow / Cons: Early life struggles/delays, workaholism, emotional guardedness.\n- Best Careers: Infrastructure, Manufacturing, Judiciary, Corporate Leadership, Real Estate, Banking.\n- Allies & Enemies: Best friends with 3, 5, 6; clashes with 1, 2, 4, 8.\n- Lucky Colors: Navy Blue, Teal, Charcoal Grey."
+  },
+  {
+   "id": "mulank_9",
+   "cat": "Numerology (Mulank & Bhagyank)",
+   "kw": [
+    "mulank 9",
+    "number 9",
+    "driver 9",
+    "bhagyank 9",
+    "born on 9 18 27"
+   ],
+   "q": "Tell me about Mulank 9 / Bhagyank 9 (Ruled by Mars)",
+   "a": "Number 9 (Mars / Mangal) — Born on 9, 18, or 27:\n- Strengths: Fearless humanitarian warriors, protective, passionate, high stamina, inspiring leaders.\n- Shadow / Cons: Quick temper, impulsiveness, fighting battles that aren't theirs.\n- Best Careers: Defense/Police, Sports, Surgery, Engineering, Social Activism, Entrepreneurship.\n- Allies & Enemies: Best friends with 1, 3, 5, 9; friction with 2, 4, 7.\n- Lucky Colors: Crimson Red, Coral Orange, Maroon."
+  },
+  {
+   "id": "sade_sati_explained",
+   "cat": "Astrology Concepts & Timing",
+   "kw": [
+    "what is sade sati",
+    "sade sati meaning",
+    "shani sade sati",
+    "is sade sati bad",
+    "sade sati 2027"
+   ],
+   "q": "What is Shani Sade Sati and is it always negative?",
+   "a": "Shani Sade Sati is the 7.5-year transit of Saturn across the 12th, 1st, and 2nd houses from your natal Moon Sign (*Janma Rashi*), divided into three 2.5-year phases:\n1. Rising Phase (12th from Moon): Rising expenses, relocation, sleep changes, and letting go of dead weight.\n2. Peak Phase (Over Natal Moon / Janma Shani): Deepest personal restructuring, emotional maturity, and career discipline.\n3. Setting Phase (2nd from Moon): Financial recovery, family consolidation, and harvesting earned rewards.\n\nIs it always bad? No! If Saturn is a Yogakaraka or strong in your chart (such as Taurus, Libra, Capricorn, or Aquarius Lagnas), Sade Sati often delivers your highest career promotions and real estate gains once you put in honest effort."
+  },
+  {
+   "id": "marriage_timing_love",
+   "cat": "Love & Marriage",
+   "kw": [
+    "when will i get married",
+    "marriage timing",
+    "love life prediction",
+    "7th house marriage",
+    "navamsha d9"
+   ],
+   "q": "How does Vedic Astrology predict marriage timing and spouse traits?",
+   "a": "Vedic Jyotish evaluates marriage through three synchronized lenses:\n1. The 7th House & 7th Lord (D1): Reveals the nature of partnership and how you meet your spouse (e.g., 7th lord in 10th points to meeting through work or professional circles).\n2. Venus (*Shukra*) & Jupiter (*Guru*): Venus governs romance and harmony (primary karaka for men), while Jupiter governs wisdom and husbandly support (primary karaka for women).\n3. Navamsha Chart (D9): The fruit of the tree—verifies long-term marital durability.\n4. Timing Trigger: Marriage typically manifests when your running Mahadasha or Antardasha connects to the 7th lord, Venus, or Lagna lord, AND Double Transit (Jupiter + Saturn) aspects your 7th house or 7th lord."
+  },
+  {
+   "id": "forecast_2027_overview",
+   "cat": "2027 Varshphal",
+   "kw": [
+    "2027 horoscope",
+    "2027 forecast",
+    "2027 astrology",
+    "best signs in 2027",
+    "2027 varshphal"
+   ],
+   "q": "What are the biggest astrological shifts and best Moon signs in 2027?",
+   "a": "In 2027 (Lahiri Sidereal), the sky undergoes five major turning points:\n- 25 Jan – 26 Jun 2027: Jupiter retrogrades into Exalted Cancer, bringing emotional healing, family blessings, and wisdom.\n- 3 Jun – 20 Oct 2027: Saturn enters Aries, temporarily shifting Sade Sati onto Aries/Taurus/Pisces while giving temporary relief to Aquarius, Leo, and Sagittarius.\n- 26 Jun – 26 Nov 2027: Jupiter enters Leo, boosting confidence and leadership.\n- 20 Oct 2027: Saturn returns to Pisces until Feb 2028.\n- 26 Nov 2027: Jupiter enters Virgo.\n\nTop-Ranked Moon Signs of 2027: #1 Taurus (4.5/5), #2 Scorpio (4.5/5), #3 Gemini (4/5), and #4 Libra (3.5/5). Open the 2027 Varshphal tab on Daily Bodh to view your sign's month-by-month High/Avg/Low calendar!"
+  }
+ ]
+}

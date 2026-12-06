@@ -423,6 +423,35 @@
 
   var LANG = 'en';
 
+  /* Conversational answers, matched by keyword before theme detection. These are more
+     specific than a theme: "who are you" or "ketu mahadasha" want that answer, not a verse.
+     Loaded as static data, so it works offline and costs nothing. */
+  var QA = [];
+  function loadQA() {
+    fetch('data/sukhi-qa.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      if (d && Array.isArray(d.pairs)) QA = d.pairs;
+    }).catch(function () {});
+  }
+
+  /* A pair is used only when its match is decisive: at least one keyword appears and the
+     longest matching keyword is 6+ characters. Otherwise a vague query like "money" would
+     hijack a real problem. */
+  function matchQA(text) {
+    var t = ' ' + String(text).toLowerCase() + ' ';
+    var best = null, bestLen = 0;
+    QA.forEach(function (p) {
+      p.kw.forEach(function (k) {
+        if (k.length >= 6 && t.indexOf(k) >= 0 && k.length > bestLen) {
+          best = p; bestLen = k.length;
+        }
+      });
+    });
+    return best;
+  }
+
+
   /* Themes generated offline by tools/gen_themes.py and committed as static data.
      Merged in if present; if the file is missing or malformed the hand-written set
      above still works exactly as before. No network call, no API key, no cost. */
@@ -562,6 +591,18 @@
         return;
       }
 
+      // A specific question gets its specific answer before anything else.
+      var qa = matchQA(v);
+      if (qa) {
+        out.innerHTML =
+          '<div class="card"><div style="font-size:13.5px;line-height:1.75;white-space:pre-wrap">' +
+          esc(qa.a) + '</div>' +
+          '<div class="warn" style="margin-top:10px">Answered from this site\u2019s own notes. ' +
+          'Not a prediction, and not a substitute for a person qualified to help.</div></div>';
+        out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
       var theme = detectTheme(v);
       if (theme && theme.guard) {
         out.innerHTML = crisisCard();
@@ -608,6 +649,7 @@
   }
 
   function boot() {
+    loadQA();
     var tries = 0;
     var iv = setInterval(function () {
       if (el('shastra') || el('jyotish')) { attach(); clearInterval(iv); }
