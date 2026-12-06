@@ -122,9 +122,18 @@
     });
   }
 
+  /* Offline support. Registered after the page is usable so it never delays the first paint. */
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', run);
+    window.addEventListener('load', registerSW);
   } else {
     run();
+    registerSW();
   }
 })();
