@@ -189,11 +189,14 @@
   var PROVIDERS = {
     gemini: {
       label: 'Google Gemini (free tier)',
-      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
       call: async function (key, prompt) {
-        var r = await fetch(this.url + '?key=' + encodeURIComponent(key), {
+        // The key goes in a HEADER, not the URL. A key in a query string is written to
+        // every proxy log, CDN log and browser history entry it passes through, and can
+        // leak onward in a Referer. The header is the documented way to send it.
+        var r = await fetch(this.url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({ contents: [{ parts: [{ text: SYSTEM + '\n\nQuestion: ' + prompt }] }] })
         });
         if (!r.ok) throw new Error('Gemini returned HTTP ' + r.status);
