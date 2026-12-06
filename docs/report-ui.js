@@ -97,7 +97,7 @@
         var now = new Date();
         var run = R.running(dsh, now);
 
-        showReport(write(c, rules, badh, dsh, run),
+        showReport(write(c, rules, badh, dsh, run, date),
           'Computed on this device from the bundled JPL ephemeris. Nothing was sent anywhere.');
       }).catch(function () {
         out.innerHTML = '<p class="muted">Could not load the ephemeris data.</p>';
@@ -107,14 +107,18 @@
 
   /* The prose. Written from the facts, in templates — so it always works and never
      invents a placement. Each section names what it rests on. */
-  function write(c, rules, badh, dsh, run) {
+  function write(c, rules, badh, dsh, run, dateStr) {
     var now = new Date();
     var a = c.ascendant, mo = c.planets.Moon, ve = c.planets.Venus, sa = c.planets.Saturn;
     var sections = [];
 
+    var born = new Date(dateStr + 'T00:00:00');
+    var age = ageYMD(born, new Date());
     sections.push({
       title: 'Ascendant and temperament',
-      body: 'Your ascendant is ' + a.sign + ', in ' + a.nakshatra + ' pada ' + a.pada + '. ' +
+      body: 'You are ' + age.y + ' years, ' + age.m + ' month' + (age.m === 1 ? '' : 's') +
+        ' and ' + age.d + ' day' + (age.d === 1 ? '' : 's') + ' old at the time this was cast. ' +
+        'Your ascendant is ' + a.sign + ', in ' + a.nakshatra + ' pada ' + a.pada + '. ' +
         'The ascendant sets the body, the manner and the way you meet the world. Its lord is ' +
         R_LORD(a.signIndex) + ', which in this chart is placed in the ' +
         ord(c.planets[R_LORD(a.signIndex)].house) + ' house and reads as ' +
@@ -237,6 +241,25 @@
     });
     return { sections: sections };
   }
+  /* Exact age in years, months and days.
+     The naive y/m/d subtraction breaks at month ends: from 31 Jan to 1 Mar it gives a
+     negative day count, because February has no 31st. This anchors instead - step whole
+     months forward from the birth date (clamped to the month's length), back off one if
+     the anchor overshoots, and count the leftover days from there. */
+  function addMonthsClamped(d, n) {
+    var y = d.getFullYear(), mo = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return new Date(y, mo, Math.min(day, last));
+  }
+  function ageYMD(from, to) {
+    var months = (to.getFullYear() - from.getFullYear()) * 12 +
+                 (to.getMonth() - from.getMonth());
+    var anchor = addMonthsClamped(from, months);
+    if (anchor > to) { months -= 1; anchor = addMonthsClamped(from, months); }
+    var days = Math.round((to - anchor) / 86400000);
+    return { y: Math.floor(months / 12), m: months % 12, d: days };
+  }
+
   function ord(n) {
     if (n === 1) return '1st'; if (n === 2) return '2nd'; if (n === 3) return '3rd';
     return n + 'th';
