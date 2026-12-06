@@ -97,8 +97,19 @@
         var now = new Date();
         var run = R.running(dsh, now);
 
-        showReport(write(c, rules, badh, dsh, run, date),
+        var rep = write(c, rules, badh, dsh, run, date);
+        showReport(rep,
           'Computed on this device from the bundled JPL ephemeris. Nothing was sent anywhere.');
+        // Optional: if the browser ships a local model, let it smooth the prose.
+        // It is given the same facts and told to rewrite only. Fails silently.
+        if (window.ChromeAI) {
+          window.ChromeAI.upgrade(out, rep).then(function (did) {
+            if (!did) return;
+            var n = el('rpout').querySelector('.muted');
+            if (n) n.textContent = n.textContent +
+              ' Rewritten by the model built into this browser, still on this device.';
+          }).catch(function () {});
+        }
       }).catch(function () {
         out.innerHTML = '<p class="muted">Could not load the ephemeris data.</p>';
       });
