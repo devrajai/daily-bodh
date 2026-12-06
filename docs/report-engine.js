@@ -54,6 +54,27 @@
     return norm(deg(Math.atan2(y, x)));
   }
 
+  /* D9 Navamsha. Each 30-degree sign divides into nine padas of 3d20m. The classical
+     starting signs (fire->Aries, earth->Capricorn, air->Libra, water->Cancer) fall out of
+     one expression because 9 x 12 covers the zodiac continuously:
+
+         d9 = (signIndex * 9 + floor(degInSign / (10/3))) mod 12
+
+     A planet in the same sign in D1 and D9 is vargottama - traditionally read as that
+     planet acting at full strength, and one of the few strength markers that needs no
+     judgement call. */
+  function navamsha(lon) {
+    var si = Math.floor(lon / 30) % 12;
+    var within = lon - si * 30;
+    var pada = Math.floor(within / (10 / 3));
+    if (pada > 8) pada = 8;
+    return { signIndex: (si * 9 + pada) % 12, pada: pada + 1 };
+  }
+  function vargottama(lon) {
+    var d1 = Math.floor(lon / 30) % 12;
+    return navamsha(lon).signIndex === d1;
+  }
+
   function nakshatra(l) {
     var span = 360 / 27, i = Math.floor(l / span) % 27;
     return { name: NAK[i], pada: Math.floor((l - i * span) / (span / 4)) + 1 };
@@ -110,9 +131,12 @@
     var planets = {};
     EPH.bodies.forEach(function (name, b) {
       var L = at(b), nk = nakshatra(L), si = Math.floor(L / 30) % 12;
+      var d9 = navamsha(L);
       planets[name] = { lon: L, sign: SIGNS[si], signIndex: si,
                         house: ((si - ascSign + 12) % 12) + 1,
-                        nakshatra: nk.name, pada: nk.pada };
+                        nakshatra: nk.name, pada: nk.pada,
+                        d9: SIGNS[d9.signIndex], d9Index: d9.signIndex,
+                        vargottama: d9.signIndex === si };
     });
     if (planets.Rahu) {
       var kL = norm(planets.Rahu.lon + 180), kn = nakshatra(kL), ki = Math.floor(kL / 30) % 12;
@@ -121,9 +145,11 @@
                        nakshatra: kn.name, pada: kn.pada };
     }
     var an = nakshatra(ascSid);
+    var ascD9 = navamsha(ascSid);
     return { jd: jd, ayanamsa: ay,
              ascendant: { lon: ascSid, sign: SIGNS[ascSign], signIndex: ascSign,
-                          nakshatra: an.name, pada: an.pada },
+                          nakshatra: an.name, pada: an.pada,
+                          d9: SIGNS[ascD9.signIndex], d9Index: ascD9.signIndex },
              planets: planets };
   }
 
@@ -186,7 +212,7 @@
     return null;
   }
 
-  window.ReportEngine = { compute: compute, classify: classify, badhaka: badhaka,
+  window.ReportEngine = { navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
                           dasha: dasha, running: running, loadEph: loadEph,
                           SIGNS: SIGNS, NAK: NAK, ORDER: ORDER, DASHA: DASHA };
 })();
