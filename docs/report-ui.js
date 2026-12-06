@@ -211,6 +211,9 @@
       });
       if (!ranked.length) return;
       var top = ranked[0], low = ranked[ranked.length - 1];
+      var cancelled = Object.keys(c.planets).filter(function (p) {
+        return c.planets[p].neechaBhanga && c.planets[p].neechaBhanga.cancelled;
+      });
       sections.push({
         title: 'Where the chart is strong, and where it is thin',
         body: 'Read by position alone \u2014 exaltation, own sign, directional house, and the ' +
@@ -223,7 +226,12 @@
           (c.planets[low].strength.notes.length ? ' (' + c.planets[low].strength.notes.join(', ') + ')' : '') +
           '. This is a positional score, not the full classical Shadbala \u2014 it does not ' +
           'weigh the hour of birth or the planet\u2019s speed \u2014 so treat it as a first ' +
-          'look rather than a verdict.',
+          'look rather than a verdict.' +
+          (cancelled.length
+            ? ' Note that ' + cancelled.join(' and ') + ' would be debilitated by sign, but the ' +
+              'fall is cancelled (' + c.planets[cancelled[0]].neechaBhanga.reasons[0] + '), ' +
+              'which the tradition reads as strength rather than weakness.'
+            : ''),
         basedOn: 'Positional strength: ' + top + ' ' + c.planets[top].strength.points +
                  ', ' + low + ' ' + c.planets[low].strength.points
       });

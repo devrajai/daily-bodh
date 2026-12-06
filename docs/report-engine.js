@@ -68,6 +68,52 @@
     return diff < 0;
   }
 
+  /* ---- Neecha Bhanga (cancellation of debilitation) ----
+   * A debilitated planet is not automatically weak. The classical texts give conditions
+   * under which the debilitation is cancelled and the planet becomes strong - sometimes
+   * a Raja Yoga. Free sites usually skip this and tell people the worst version of their
+   * chart, which is the single most common false positive in automated astrology.
+   *
+   * Five conditions are checked here. Any ONE is enough to cancel:
+   *   1. the sign's lord (the dispositor) sits in a kendra from the ascendant
+   *   2. the lord of the planet's exaltation sign sits in a kendra
+   *   3. the debilitated planet is aspected by its dispositor
+   *   4. the planet is exalted in the D9 navamsha
+   *   5. the debilitated planet itself sits in a kendra
+   */
+  function neechaBhanga(planet, signIndex, house, d9SignIndex, planets) {
+    if (DEBIL[planet] !== signIndex) return { debilitated: false, cancelled: false, reasons: [] };
+
+    var reasons = [];
+    var dispositor = SIGN_LORD[signIndex];
+    var exaltLord = SIGN_LORD[EXALT[planet]];
+
+    function inKendra(p) {
+      if (!planets[p]) return false;
+      return KENDRA.indexOf(planets[p].house) >= 0;
+    }
+    if (inKendra(dispositor)) {
+      reasons.push('its dispositor ' + dispositor + ' is in a kendra');
+    }
+    if (exaltLord !== dispositor && inKendra(exaltLord)) {
+      reasons.push('the lord of its exaltation sign, ' + exaltLord + ', is in a kendra');
+    }
+    // 3: aspected by its own dispositor
+    if (planets[dispositor] && planets[dispositor].house) {
+      var hs = aspectsFrom(dispositor, planets[dispositor].house);
+      if (hs.indexOf(house) >= 0) {
+        reasons.push('it is aspected by its dispositor ' + dispositor);
+      }
+    }
+    if (EXALT[planet] === d9SignIndex) {
+      reasons.push('it is exalted in the navamsha');
+    }
+    if (KENDRA.indexOf(house) >= 0) {
+      reasons.push('it sits in a kendra itself');
+    }
+    return { debilitated: true, cancelled: reasons.length > 0, reasons: reasons };
+  }
+
   /* ---- strength and aspects ----
    * NAMING, HONESTLY: the classical Shadbala is six weighted components measured in
    * virupas, and reproducing it faithfully needs more inputs than a birth chart alone.
@@ -81,10 +127,19 @@
   var OWN = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5],
               Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
 
-  function strength(planet, signIndex, house, retro) {
+  function strength(planet, signIndex, house, retro, nb) {
     var pts = 0, notes = [];
     if (EXALT[planet] === signIndex) { pts += 3; notes.push('exalted'); }
-    if (DEBIL[planet] === signIndex) { pts -= 3; notes.push('debilitated'); }
+    if (DEBIL[planet] === signIndex) {
+      if (nb && nb.cancelled) {
+        // Neecha Bhanga: the fall is cancelled, so it is not a weakness.
+        pts += 1;
+        notes.push('debilitated but cancelled (Neecha Bhanga)');
+      } else {
+        pts -= 3;
+        notes.push('debilitated');
+      }
+    }
     if ((OWN[planet] || []).indexOf(signIndex) >= 0) { pts += 2; notes.push('in its own sign'); }
     if (DIG[planet] === house) { pts += 2; notes.push('in its directional house'); }
     if (KENDRA.indexOf(house) >= 0) { pts += 1; notes.push('in a kendra'); }
@@ -203,18 +258,24 @@
                         nakshatra: nk.name, pada: nk.pada,
                         d9: SIGNS[d9.signIndex], d9Index: d9.signIndex,
                         vargottama: d9.signIndex === si,
-                        retro: isRetro(name, L, atNextDay(b)),
-                        strength: strength(name, si, ((si - ascSign + 12) % 12) + 1,
-                                           isRetro(name, L, atNextDay(b))) };
+                        retro: isRetro(name, L, atNextDay(b)) };
     });
     if (planets.Rahu) {
       var kL = norm(planets.Rahu.lon + 180), kn = nakshatra(kL), ki = Math.floor(kL / 30) % 12;
       planets.Ketu = { lon: kL, sign: SIGNS[ki], signIndex: ki,
                        house: ((ki - ascSign + 12) % 12) + 1,
-                       nakshatra: kn.name, pada: kn.pada, retro: true,
-                       strength: strength('Ketu', ki, ((ki - ascSign + 12) % 12) + 1, false) };
+                       nakshatra: kn.name, pada: kn.pada, retro: true };
     }
     var an = nakshatra(ascSid);
+    // Second pass: strength needs every planet placed, because Neecha Bhanga asks where
+    // the dispositor sits and what aspects the debilitated planet.
+    Object.keys(planets).forEach(function (p2) {
+      var d = planets[p2];
+      var nb = neechaBhanga(p2, d.signIndex, d.house, d.d9Index, planets);
+      d.neechaBhanga = nb;
+      d.strength = strength(p2, d.signIndex, d.house, d.retro, nb);
+    });
+
     var ascD9 = navamsha(ascSid);
     return { jd: jd, ayanamsa: ay,
              ascendant: { lon: ascSid, sign: SIGNS[ascSign], signIndex: ascSign,
@@ -282,7 +343,7 @@
     return null;
   }
 
-  window.ReportEngine = { isRetro: isRetro, strength: strength, aspectsOn: aspectsOn, aspectsFrom: aspectsFrom, navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
+  window.ReportEngine = { neechaBhanga: neechaBhanga, isRetro: isRetro, strength: strength, aspectsOn: aspectsOn, aspectsFrom: aspectsFrom, navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
                           dasha: dasha, running: running, loadEph: loadEph,
                           SIGNS: SIGNS, NAK: NAK, ORDER: ORDER, DASHA: DASHA };
 })();
