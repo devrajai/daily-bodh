@@ -82,7 +82,11 @@
     12
    ],
    "score": 4.2,
-   "sadesati": "Sade Sati through the year: first phase, then peak phase",
+   "sadesati": "Sade Sati first phase (2025-03-30 to 2032-05-30)",
+   "sadesatiWindow": {
+    "start": "2025-03-30",
+    "end": "2032-05-30"
+   },
    "rank": 5
   },
   "Taurus": {
@@ -165,7 +169,11 @@
     10
    ],
    "score": -2.0,
-   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesati": "Sade Sati first phase (2027-06-03 to 2027-10-19)",
+   "sadesatiWindow": {
+    "start": "2027-06-03",
+    "end": "2027-10-19"
+   },
    "rank": 8
   },
   "Gemini": {
@@ -247,6 +255,7 @@
    ],
    "score": 2.4,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 6
   },
   "Cancer": {
@@ -329,6 +338,7 @@
    ],
    "score": -13.0,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 10
   },
   "Leo": {
@@ -411,6 +421,7 @@
    ],
    "score": -6.1,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 9
   },
   "Virgo": {
@@ -493,6 +504,7 @@
    ],
    "score": -14.2,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 12
   },
   "Libra": {
@@ -574,6 +586,7 @@
    ],
    "score": 9.1,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 2
   },
   "Scorpio": {
@@ -657,6 +670,7 @@
    ],
    "score": 19.2,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 1
   },
   "Sagittarius": {
@@ -738,6 +752,7 @@
    ],
    "score": -14.1,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 11
   },
   "Capricorn": {
@@ -821,6 +836,7 @@
    ],
    "score": 7.2,
    "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesatiWindow": null,
    "rank": 3
   },
   "Aquarius": {
@@ -903,7 +919,11 @@
     12
    ],
    "score": 1.5,
-   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "sadesati": "Sade Sati for part of the year (2020-01-24 to 2027-06-02)",
+   "sadesatiWindow": {
+    "start": "2020-01-24",
+    "end": "2027-06-02"
+   },
    "rank": 7
   },
   "Pisces": {
@@ -986,7 +1006,11 @@
     11
    ],
    "score": 5.8,
-   "sadesati": "Sade Sati through the year: peak phase, then final phase",
+   "sadesati": "Sade Sati final phase (2023-01-18 to 2029-08-07)",
+   "sadesatiWindow": {
+    "start": "2023-01-18",
+    "end": "2029-08-07"
+   },
    "rank": 4
   }
  }

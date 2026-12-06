@@ -36,6 +36,7 @@ GOOD = {
     "Sun":     [3, 6, 10, 11],
 }
 # rough weight: the slow planets colour a whole season, the fast ones a few days
+SAD = None
 WEIGHT = {"Saturn": 3.0, "Jupiter": 2.0, "Rahu": 1.5, "Mars": 0.8, "Sun": 0.5}
 
 
@@ -63,6 +64,19 @@ def load():
 
 def sign_of(lon):
     return int(lon // 30) % 12
+
+
+def load_sadesati():
+    """The site already ships tested Sade Sati windows in docs/data/sadesati.json.
+
+    Recomputing them here produced a second implementation that disagreed with the first -
+    Aquarius came out "free" when Saturn was actually transiting its 2nd. One rule, one
+    source: this reads the file the site already trusts.
+    """
+    p = "docs/data/sadesati.json"
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p, encoding="utf-8"))
 
 
 def build(eph, year):
@@ -117,36 +131,31 @@ def build(eph, year):
         lows = [x["m"] for x in months if x["level"] == "Low"]
         yr = sum(x["v"] for x in months) / 12
 
-        # Saturn's house from the Moon sign names the Sade Sati phase exactly:
-        #   12th = first phase, 1st = peak, 2nd = final. 4th and 8th are Dhaiyya.
-        # Sampled monthly so a mid-year sign change is caught rather than averaged away.
-        sat_houses = []
-        if "Saturn" in idx:
-            for mi in range(12):
-                probe = jan1 + datetime.timedelta(days=(mi * 30 + 14))
-                di = (probe - base).days
-                if 0 <= di < len(lon):
-                    sat_houses.append(((sign_of(lon[di][idx["Saturn"]]) - si) % 12) + 1)
-        sh = set(sat_houses)
-        if sh == {1}:
-            sat = "Sade Sati peak phase all year"
-        elif sh == {12}:
-            sat = "Sade Sati first phase all year"
-        elif sh == {2}:
-            sat = "Sade Sati final phase all year"
-        elif sh and sh <= {12, 1, 2}:
-            names = {12: "first", 1: "peak", 2: "final"}
-            order = sorted(sh, key=lambda h: [12, 1, 2].index(h))
-            sat = "Sade Sati through the year: " + ", then ".join(
-                names[h] + " phase" for h in order)
-        elif sh == {4}:
-            sat = "Shani Dhaiyya all year"
-        elif sh == {8}:
-            sat = "Ashtama Shani all year"
-        elif sh and sh <= {4, 8}:
-            sat = "Shani Dhaiyya for part of the year"
-        else:
-            sat = "Free of Sade Sati and Dhaiyya"
+        # Read the tested windows rather than recomputing. A window that overlaps the year
+        # means Sade Sati is running; the phase is where mid-year falls inside it.
+        sat = "Free of Sade Sati and Dhaiyya"
+        sat_info = None
+        if SAD and SAD.get("windows"):
+            wins = SAD["windows"].get(str(si)) or []
+            ystart, yend = f"{year}-01-01", f"{year}-12-31"
+            for w in wins:
+                a, b = w[0], w[1]
+                if b < ystart or a > yend:
+                    continue
+                mid = f"{year}-06-15"
+                if mid < a or mid > b:
+                    # the year is only partly covered - describe the overlap honestly
+                    sat = f"Sade Sati for part of the year ({a} to {b})"
+                else:
+                    total = (datetime.date(*map(int, b.split("-"))) -
+                             datetime.date(*map(int, a.split("-")))).days or 1
+                    done = (datetime.date(*map(int, mid.split("-"))) -
+                            datetime.date(*map(int, a.split("-")))).days
+                    frac = done / total
+                    phase = "first" if frac < 1 / 3 else ("peak" if frac < 2 / 3 else "final")
+                    sat = f"Sade Sati {phase} phase ({a} to {b})"
+                sat_info = {"start": a, "end": b}
+                break
 
         out["signs"][moon] = {
             "months": months,
@@ -154,6 +163,7 @@ def build(eph, year):
             "slowMonths": lows,
             "score": round(yr, 2),
             "sadesati": sat,
+            "sadesatiWindow": sat_info,
         }
 
     ranked = sorted(SIGNS, key=lambda s: -out["signs"][s]["score"])
@@ -165,6 +175,8 @@ def build(eph, year):
 
 def main():
     eph = load()
+    global SAD
+    SAD = load_sadesati()
     years = [int(a) for a in sys.argv[1:]] or [2027]
     for year in years:
         d = build(eph, year)
