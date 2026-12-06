@@ -54,6 +54,20 @@
     return norm(deg(Math.atan2(y, x)));
   }
 
+  /* ---- retrograde ----
+   * A planet is retrograde when its sidereal longitude decreases from one day to the next.
+   * The Sun and Moon never are. Rahu and Ketu, being the mean node, always are.
+   *
+   * This matters for reading: a retrograde planet is traditionally held to give its results
+   * late, inwardly, or by return - so it should not score the same as a direct one.
+   */
+  function isRetro(name, lonToday, lonTomorrow) {
+    if (name === 'Sun' || name === 'Moon') return false;
+    if (name === 'Rahu' || name === 'Ketu') return true;   // mean node, always retrograde
+    var diff = ((lonTomorrow - lonToday + 180) % 360 + 360) % 360 - 180;
+    return diff < 0;
+  }
+
   /* ---- strength and aspects ----
    * NAMING, HONESTLY: the classical Shadbala is six weighted components measured in
    * virupas, and reproducing it faithfully needs more inputs than a birth chart alone.
@@ -67,7 +81,7 @@
   var OWN = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5],
               Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
 
-  function strength(planet, signIndex, house) {
+  function strength(planet, signIndex, house, retro) {
     var pts = 0, notes = [];
     if (EXALT[planet] === signIndex) { pts += 3; notes.push('exalted'); }
     if (DEBIL[planet] === signIndex) { pts -= 3; notes.push('debilitated'); }
@@ -169,6 +183,12 @@
       var diff = ((a2 - a1 + 180) % 360 + 360) % 360 - 180;
       return norm(a1 + diff * frac);
     }
+    function atNextDay(b) {
+      if (i0 + 2 >= EPH.lon.length) return at(b);
+      var a1 = EPH.lon[i0 + 1][b], a2 = EPH.lon[i0 + 2][b];
+      var diff = ((a2 - a1 + 180) % 360 + 360) % 360 - 180;
+      return norm(a1 + diff * frac);
+    }
 
     var ay = ayanamsa(jd);
     var ascSid = norm(ascendant(jd, lat, lonDeg) - ay);
@@ -183,13 +203,16 @@
                         nakshatra: nk.name, pada: nk.pada,
                         d9: SIGNS[d9.signIndex], d9Index: d9.signIndex,
                         vargottama: d9.signIndex === si,
-                        strength: strength(name, si, ((si - ascSign + 12) % 12) + 1) };
+                        retro: isRetro(name, L, atNextDay(b)),
+                        strength: strength(name, si, ((si - ascSign + 12) % 12) + 1,
+                                           isRetro(name, L, atNextDay(b))) };
     });
     if (planets.Rahu) {
       var kL = norm(planets.Rahu.lon + 180), kn = nakshatra(kL), ki = Math.floor(kL / 30) % 12;
       planets.Ketu = { lon: kL, sign: SIGNS[ki], signIndex: ki,
                        house: ((ki - ascSign + 12) % 12) + 1,
-                       nakshatra: kn.name, pada: kn.pada };
+                       nakshatra: kn.name, pada: kn.pada, retro: true,
+                       strength: strength('Ketu', ki, ((ki - ascSign + 12) % 12) + 1, false) };
     }
     var an = nakshatra(ascSid);
     var ascD9 = navamsha(ascSid);
@@ -259,7 +282,7 @@
     return null;
   }
 
-  window.ReportEngine = { strength: strength, aspectsOn: aspectsOn, aspectsFrom: aspectsFrom, navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
+  window.ReportEngine = { isRetro: isRetro, strength: strength, aspectsOn: aspectsOn, aspectsFrom: aspectsFrom, navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
                           dasha: dasha, running: running, loadEph: loadEph,
                           SIGNS: SIGNS, NAK: NAK, ORDER: ORDER, DASHA: DASHA };
 })();
