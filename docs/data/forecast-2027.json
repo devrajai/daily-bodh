@@ -82,7 +82,7 @@
     12
    ],
    "score": 4.2,
-   "sadesati": "Sade Sati first phase (2025-03-30 to 2032-05-30)",
+   "sadesati": "Sade Sati: first phase Jan–May; peak phase Jun–Oct; first phase Nov–Dec (2025-03-30 to 2032-05-30)",
    "sadesatiWindow": {
     "start": "2025-03-30",
     "end": "2032-05-30"
@@ -919,7 +919,7 @@
     12
    ],
    "score": 1.5,
-   "sadesati": "Sade Sati for part of the year (2020-01-24 to 2027-06-02)",
+   "sadesati": "Sade Sati final phase (2020-01-24 to 2027-06-02)",
    "sadesatiWindow": {
     "start": "2020-01-24",
     "end": "2027-06-02"
@@ -1006,7 +1006,7 @@
     11
    ],
    "score": 5.8,
-   "sadesati": "Sade Sati final phase (2023-01-18 to 2029-08-07)",
+   "sadesati": "Sade Sati: peak phase Jan–May; final phase Jun–Oct; peak phase Nov–Dec (2023-01-18 to 2029-08-07)",
    "sadesatiWindow": {
     "start": "2023-01-18",
     "end": "2029-08-07"

@@ -131,8 +131,11 @@ def build(eph, year):
         lows = [x["m"] for x in months if x["level"] == "Low"]
         yr = sum(x["v"] for x in months) / 12
 
-        # Read the tested windows rather than recomputing. A window that overlaps the year
-        # means Sade Sati is running; the phase is where mid-year falls inside it.
+        # Read the tested windows, then derive the phase from Saturn's ACTUAL house each
+        # month rather than from thirds of the window. Thirds gave one label for the whole
+        # year, which cannot express "peak until 3 June, then final" - the thing the
+        # published report actually says. The house is the rule; the window only tells us
+        # when Sade Sati is running at all.
         sat = "Free of Sade Sati and Dhaiyya"
         sat_info = None
         if SAD and SAD.get("windows"):
@@ -142,19 +145,40 @@ def build(eph, year):
                 a, b = w[0], w[1]
                 if b < ystart or a > yend:
                     continue
-                mid = f"{year}-06-15"
-                if mid < a or mid > b:
-                    # the year is only partly covered - describe the overlap honestly
-                    sat = f"Sade Sati for part of the year ({a} to {b})"
-                else:
-                    total = (datetime.date(*map(int, b.split("-"))) -
-                             datetime.date(*map(int, a.split("-")))).days or 1
-                    done = (datetime.date(*map(int, mid.split("-"))) -
-                            datetime.date(*map(int, a.split("-")))).days
-                    frac = done / total
-                    phase = "first" if frac < 1 / 3 else ("peak" if frac < 2 / 3 else "final")
-                    sat = f"Sade Sati {phase} phase ({a} to {b})"
                 sat_info = {"start": a, "end": b}
+
+                PHASE = {12: "first", 1: "peak", 2: "final"}
+                runs = []                       # [(phase, first_month, last_month)]
+                for mi in range(12):
+                    probe = jan1 + datetime.timedelta(days=(mi * 30 + 14))
+                    di = (probe - base).days
+                    if not (0 <= di < len(lon)):
+                        continue
+                    house = ((sign_of(lon[di][idx["Saturn"]]) - si) % 12) + 1
+                    ph = PHASE.get(house)
+                    if not ph:
+                        continue
+                    if runs and runs[-1][0] == ph:
+                        runs[-1][2] = mi + 1
+                    else:
+                        runs.append([ph, mi + 1, mi + 1])
+
+                if not runs:
+                    sat = f"Sade Sati for part of the year ({a} to {b})"
+                elif len(runs) == 1:
+                    sat = f"Sade Sati {runs[0][0]} phase ({a} to {b})"
+                else:
+                    MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+                    # Name every transition, not just the last one. Saturn retrogrades, so a
+                    # sign can be re-entered and the phase can go back - saying so is more
+                    # honest than flattening it to one label.
+                    bits = []
+                    for k, r in enumerate(runs):
+                        seg = f"{r[0]} phase {MN[r[1]-1]}"
+                        if r[2] != r[1]:
+                            seg += f"\u2013{MN[r[2]-1]}"
+                        bits.append(seg)
+                    sat = "Sade Sati: " + "; ".join(bits) + f" ({a} to {b})"
                 break
 
         out["signs"][moon] = {
