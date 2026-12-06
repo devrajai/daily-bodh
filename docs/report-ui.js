@@ -117,9 +117,12 @@
       body: 'Your ascendant is ' + a.sign + ', in ' + a.nakshatra + ' pada ' + a.pada + '. ' +
         'The ascendant sets the body, the manner and the way you meet the world. Its lord is ' +
         R_LORD(a.signIndex) + ', which in this chart is placed in the ' +
-        c.planets[R_LORD(a.signIndex)].house + 'th house. ' +
-        'The Moon, which governs the mind, sits in ' + mo.sign + ' in the ' + mo.house +
-        'th house, in ' + mo.nakshatra + ' pada ' + mo.pada + '. ' +
+        ord(c.planets[R_LORD(a.signIndex)].house) + ' house and reads as ' +
+        (c.planets[R_LORD(a.signIndex)].strength || {}).label + ' by position' +
+        (c.planets[R_LORD(a.signIndex)].strength && c.planets[R_LORD(a.signIndex)].strength.notes.length
+          ? ' (' + c.planets[R_LORD(a.signIndex)].strength.notes.join(', ') + ')' : '') + '. ' +
+        'The Moon, which governs the mind, sits in ' + mo.sign + ' in the ' + ord(mo.house) +
+        ' house, in ' + mo.nakshatra + ' pada ' + mo.pada + '. ' +
         'Traditionally that combination gives an inner life shaped more by feeling than by ' +
         'argument, and a temperament that reads a room before it speaks.',
       basedOn: 'Ascendant ' + a.sign + ' (' + a.nakshatra + '), Moon ' + mo.sign +
@@ -134,24 +137,33 @@
             'trine, which the tradition treats as the chart\u2019s most constructive influence. '
           : 'No planet in this chart rules both an angle and a trine, so there is no single ' +
             'yogakaraka. ') +
-        'The badhaka, or obstruction, is ' + badh.planet + ', lord of the ' + badh.house +
-        'th. That planet does not stop you; it names the shape your own resistance takes. ' +
+        'The badhaka, or obstruction, is ' + badh.planet + ', lord of the ' + ord(badh.house) +
+        '. That planet does not stop you; it names the shape your own resistance takes. ' +
         (yk.indexOf(badh.planet) >= 0
           ? 'Here it is the same planet that helps you most \u2014 which usually reads as: the ' +
             'thing you are best at is also the thing you overdo.'
           : 'It is a different planet from your strongest, so the obstruction comes from ' +
             'elsewhere in the chart.'),
       basedOn: 'Yogakaraka ' + (yk.join(', ') || 'none') + '; badhaka ' + badh.planet +
-               ' (lord of the ' + badh.house + 'th)'
+               ' (lord of the ' + ord(badh.house) + ')'
     });
 
     if (ve) {
       sections.push({
         title: 'Love and partnership',
         body: 'Venus, which governs affection and the shape of partnership, is in ' + ve.sign +
-          ' in the ' + ve.house + 'th house' + (ve.nakshatra ? ', in ' + ve.nakshatra : '') + '. ' +
+          ' in the ' + ord(ve.house) + ' house' + (ve.nakshatra ? ', in ' + ve.nakshatra : '') + '. ' +
           'The 7th house and its lord describe what you look for in another person; Venus ' +
-          'describes how you express it. ' +
+          'describes how you express it. Venus itself reads as ' +
+          ((ve.strength || {}).label || 'average') + ' here' +
+          (ve.strength && ve.strength.notes.length ? ' (' + ve.strength.notes.join(', ') + ')' : '') +
+          '. ' + (function () {
+            var on7 = R.aspectsOn(c.planets, 7);
+            if (!on7.length) return 'Nothing aspects the 7th house, so partnership is left to its own lord. ';
+            return on7.join(' and ') + (on7.length > 1 ? ' aspect ' : ' aspects ') +
+              'the 7th house, which traditionally colours how ' +
+              'partnership actually plays out rather than how you imagine it. ';
+          })() +
           (ve.house === 9 || ve.house === 5
             ? 'Venus in a house of dharma or romance traditionally points to ideals running ' +
               'ahead of the everyday \u2014 which is charming early and demanding later.'
@@ -169,16 +181,49 @@
       sections.push({
         title: 'The years ahead',
         body: 'You are running the ' + run.lord + ' mahadasha, which began ' +
-          fmt(run.start) + ' and ends ' + fmt(run.end) + '. ' + run.lord + ' rules the ' +
-          (rules[run.lord] ? rules[run.lord].houses.join(' and ') : '\u2014') +
-          ' house in this chart, and is classed ' + (rules[run.lord] ? rules[run.lord].kind : 'mixed') +
-          '. A dasha is read as the planet\u2019s own agenda taking the front seat for its ' +
-          'whole period \u2014 not as a promise of events. ' +
+          fmt(run.start) + ' and ends ' + fmt(run.end) + '. ' +
+          (rules[run.lord]
+            ? run.lord + ' rules the ' + rules[run.lord].houses.map(ord).join(' and ') +
+              ' house' + (rules[run.lord].houses.length > 1 ? 's' : '') + ' in this chart, and is classed ' +
+              rules[run.lord].kind + '. '
+            : run.lord + ' is a node and rules no house of its own; it acts through the house ' +
+              'it occupies and its dispositor ') +
+          '. Its own position reads as ' +
+          ((c.planets[run.lord] && c.planets[run.lord].strength || {}).label || 'average') +
+          ', which is how much leverage the period is given \u2014 a strong lord delivers more of ' +
+          'what it promises, a weak one delivers less. A dasha is the planet\u2019s own agenda ' +
+          'taking the front seat for its whole period, not a promise of events. ' +
           (next ? 'The ' + next.lord + ' mahadasha follows from ' + fmt(next.start) + '.' : ''),
         basedOn: 'Dasha lord ' + run.lord + ', houses ' +
                  (rules[run.lord] ? rules[run.lord].houses.join(', ') : 'n/a')
       });
     }
+
+    (function () {
+      var ranked = Object.keys(c.planets).filter(function (p) {
+        return p !== 'Rahu' && p !== 'Ketu' && c.planets[p].strength;
+      }).sort(function (a, b) {
+        return c.planets[b].strength.points - c.planets[a].strength.points;
+      });
+      if (!ranked.length) return;
+      var top = ranked[0], low = ranked[ranked.length - 1];
+      sections.push({
+        title: 'Where the chart is strong, and where it is thin',
+        body: 'Read by position alone \u2014 exaltation, own sign, directional house, and the ' +
+          'angle or dusthana it occupies \u2014 the firmest planet here is ' + top + ', in ' +
+          c.planets[top].sign + ' in the ' + ord(c.planets[top].house) + ', reading as ' +
+          c.planets[top].strength.label +
+          (c.planets[top].strength.notes.length ? ' (' + c.planets[top].strength.notes.join(', ') + ')' : '') +
+          '. The thinnest is ' + low + ', in ' + c.planets[low].sign + ' in the ' +
+          ord(c.planets[low].house) + ', reading as ' + c.planets[low].strength.label +
+          (c.planets[low].strength.notes.length ? ' (' + c.planets[low].strength.notes.join(', ') + ')' : '') +
+          '. This is a positional score, not the full classical Shadbala \u2014 it does not ' +
+          'weigh the hour of birth or the planet\u2019s speed \u2014 so treat it as a first ' +
+          'look rather than a verdict.',
+        basedOn: 'Positional strength: ' + top + ' ' + c.planets[top].strength.points +
+                 ', ' + low + ' ' + c.planets[low].strength.points
+      });
+    })();
 
     sections.push({
       title: 'What this is',
@@ -191,6 +236,10 @@
       basedOn: 'Computed, not looked up'
     });
     return { sections: sections };
+  }
+  function ord(n) {
+    if (n === 1) return '1st'; if (n === 2) return '2nd'; if (n === 3) return '3rd';
+    return n + 'th';
   }
   function R_LORD(si) {
     return ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars',
