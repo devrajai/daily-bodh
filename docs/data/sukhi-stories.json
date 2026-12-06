@@ -1,0 +1,101 @@
+{
+ "note": "A traditional episode for each of Sukhi's themes, then the problem it names and the verse that answers it. All episodes are from the Mahabharata or Bhagavata as they are commonly retold. Nothing here is invented, and no words are put in a deity's mouth.",
+ "stories": {
+  "breakup": {
+   "story": "Krishna leaves Vrindavan for Mathura, and the cowherd women who have known him since childhood are left standing on the road. The Bhagavata does not soften this: it describes them searching the dust for his footprints, and it treats that longing as the highest form of love rather than a weakness.",
+   "problem": "Loving someone who is no longer there, and being told to simply move on.",
+   "verse": "Gita 2.14",
+   "link": "The text does not say the pain is unreal. It says the pain is a season."
+  },
+  "loneliness": {
+   "story": "Draupadi is dragged into the assembly hall by her hair. She asks the elders a question about dharma, and not one of them answers. Her husbands sit bound by their own word. She is surrounded by the wisest men in the land and completely alone.",
+   "problem": "Being surrounded by people and still having no one answer you.",
+   "verse": "Gita 6.29",
+   "link": "The verse does not promise company. It says the self you are looking for is not only inside you."
+  },
+  "anger": {
+   "story": "The sage Durvasa arrives at Ambarisha's house with thousands of disciples after the king has already eaten, as the vow requires. Ambarisha offers him water and takes a sip himself to keep the vow. Durvasa takes it as insult and sends a demon. Ambarisha does not retaliate; he sits down with the discus of Vishnu already in his hand and simply waits.",
+   "problem": "Being provoked by someone who will not be reasoned with.",
+   "verse": "Gita 2.62-63",
+   "link": "Anger is treated as a symptom. Ambarisha's patience is not passivity; it is refusing to let another person choose his actions."
+  },
+  "fear": {
+   "story": "Prahlad is the son of a king who does not believe in God. His father tries to have him killed: thrown from a cliff, trampled by elephants, shut in a furnace. Each time the boy comes out unharmed, and each time he is not defiant, only calm.",
+   "problem": "Being afraid of what someone with power over you will do next.",
+   "verse": "Gita 4.7-8",
+   "link": "The story is not a promise that nothing bad happens. It is about what you are holding onto while it does."
+  },
+  "worth": {
+   "story": "Dhruva is five. He climbs onto his father's lap, and the king's favourite queen pushes him off, because she wants her own son to sit there. His mother can do nothing. The boy walks into the forest alone and sits down to meditate, and the tradition says he was so still that the earth itself shifted to make room for him.",
+   "problem": "Being told, early and clearly, that you do not count.",
+   "verse": "Gita 6.5",
+   "link": "Dhruva did not go to the forest to prove his father wrong. He went because he had decided what he was for."
+  },
+  "love": {
+   "story": "At her swayamvara, Damayanti is told that four gods have taken Nala's form and stand beside him, and that she must choose correctly. She looks at them and says she can tell which is the man, because gods do not blink and do not cast shadows on the floor. She chooses the mortal.",
+   "problem": "Loving someone the world considers a lesser choice.",
+   "verse": "Gita 12.13",
+   "link": "The Gita does not legislate the form of a relationship. It asks whether you are honest, whether anyone is deceived, and whether desire is running you."
+  },
+  "friendship": {
+   "story": "Sudama is poor and Krishna is a king. Sudama visits, ashamed of the handful of flattened rice he has brought as a gift, and hides it. Krishna sees it, takes it, eats it, and says nothing about the wealth he sends back with him. Neither man mentions the difference between them.",
+   "problem": "A friendship where one of you now has far more than the other.",
+   "verse": "Gita 6.9",
+   "link": "The friendship survives because neither of them treats the difference as the point."
+  },
+  "confusion": {
+   "story": "Arjuna is the greatest archer of his age, standing between two armies, and he puts down his bow. He is not afraid of dying. He is unable to see how the thing he is best at can be the right thing to do. The entire Gita is the answer to a man who cannot decide.",
+   "problem": "Being good at something and no longer sure it is right.",
+   "verse": "Gita 2.7",
+   "link": "The Gita begins with someone admitting they cannot decide. That admission is treated as the start of wisdom, not the absence of it."
+  },
+  "jealousy": {
+   "story": "Duryodhana walks into the hall the Pandavas have built and mistakes polished floor for water, then water for floor. Draupadi laughs. He leaves in silence and does not sleep that night. The war that follows eighteen years later begins with a man humiliated in a room.",
+   "problem": "Being made small in front of people, and not being able to put it down.",
+   "verse": "Gita 3.35",
+   "link": "The verse does not tell you to stop noticing. It tells you to stop using someone else's measure for your own life."
+  },
+  "change": {
+   "story": "The Pandavas lose everything in a rigged game of dice and are sent into the forest for thirteen years, the last of them in disguise. Yudhishthira, who was a king, learns to live without being one. When the term ends, he does not return as the same man who left.",
+   "problem": "Losing a life you had built, and not knowing who you are without it.",
+   "verse": "Gita 2.22",
+   "link": "The image is of changing clothes, not of losing a self."
+  },
+  "family": {
+   "story": "Bharata's mother arranges for Rama to be exiled so that her own son can be king. When Bharata learns of it, he refuses the throne. He goes to the forest to bring Rama back, and when Rama will not return, Bharata rules as a regent, placing Rama's sandals on the throne and governing in their name for fourteen years.",
+   "problem": "When the people who raised you want a different life for you.",
+   "verse": "Gita 3.35",
+   "link": "Bharata refused the decision without dishonouring the person who made it. That is the whole difficulty."
+  },
+  "failure": {
+   "story": "Karna is the equal of Arjuna in every skill, and is turned away from the tournament because of his birth. He is made a king on the spot by Duryodhana, and spends the rest of his life on the side he knows is wrong, because that was the only side that ever accepted him.",
+   "problem": "Being good and not being recognised, and what that does to your judgement.",
+   "verse": "Gita 18.14",
+   "link": "Effort is one of five causes of any result. The other four were never yours."
+  },
+  "social": {
+   "story": "Vidura is the wisest man in Hastinapura and the one nobody listens to. He warns against the dice game, against the exile, against the war. He is heard politely and ignored every time. Eventually he stops speaking and leaves.",
+   "problem": "Being right and having no one act on it.",
+   "verse": "Gita 2.69",
+   "link": "The verse is about what you stay awake to while everyone else is asleep to it."
+  },
+  "guilt": {
+   "story": "Yudhishthira wins the war and cannot bear it. He has killed his teachers, his cousins, and thousands of others, and the kingdom is his. The Mahabharata spends its longest book on a man who has won and cannot stop counting the dead.",
+   "problem": "Having done something you cannot undo, and being unable to forgive yourself.",
+   "verse": "Gita 4.36",
+   "link": "Even the worst record is not final. Repair what can be repaired, then stop serving the sentence."
+  },
+  "grief": {
+   "story": "Gandhari has a hundred sons. By the end of the war she has none. When Krishna comes to her, she does not weep; she speaks a curse on his entire line, and the tradition records that it came true. Her grief is not softened into acceptance anywhere in the text.",
+   "problem": "Losing someone and being expected to be at peace about it.",
+   "verse": "Gita 2.27",
+   "link": "Arjuna grieves for eighteen chapters and is never scolded for it."
+  },
+  "stayleave": {
+   "story": "Vidura is the king's brother and his honest counsellor. When Duryodhana's course becomes fixed, Vidura does not stay to watch it play out and does not go to war against it. He leaves, and spends his remaining years in pilgrimage.",
+   "problem": "Whether to stay somewhere you can no longer do any good.",
+   "verse": "Gita 18.63",
+   "link": "The Gita hands the decision back deliberately. No verse will make it for you."
+  }
+ }
+}

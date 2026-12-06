@@ -427,11 +427,17 @@
      specific than a theme: "who are you" or "ketu mahadasha" want that answer, not a verse.
      Loaded as static data, so it works offline and costs nothing. */
   var QA = [];
+  var STORIES = {};
   function loadQA() {
     fetch('data/sukhi-qa.json').then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (d) {
       if (d && Array.isArray(d.pairs)) QA = d.pairs;
+    }).catch(function () {});
+    fetch('data/sukhi-stories.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      if (d && d.stories) STORIES = d.stories;
     }).catch(function () {});
   }
 
