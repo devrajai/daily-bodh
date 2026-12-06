@@ -26,7 +26,9 @@
       'position:fixed', 'inset:0', 'z-index:9998',
       'background:#fdfcfa',
       'display:none',
-      'overflow-y:auto', '-webkit-overflow-scrolling:touch'
+      'flex-direction:column',
+      'height:100dvh', 'max-height:100dvh',
+      'overflow:hidden'
     ].join(';');
 
     p.innerHTML =
@@ -37,7 +39,8 @@
       '<button id="sukhiclose" aria-label="Close" style="margin-left:auto;background:rgba(255,255,255,.18);' +
       'border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:19px;line-height:1;' +
       'cursor:pointer">\u00d7</button></div>' +
-      '<div id="sukhibody" style="padding:12px 14px 90px"></div>';
+      '<div id="sukhibody" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
+      'padding:12px 14px 24px"></div>';
 
     document.body.appendChild(p);
     el('sukhiclose').onclick = close;
@@ -59,7 +62,7 @@
 
   function openPanel() {
     var p = el('sukhipanel') || buildPanel();
-    p.style.display = 'block';
+    p.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     open = true;
     var fab = el('sukhifab');
