@@ -80,5 +80,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/report.py": {
+      "includeFiles": "{tools/**,docs/data/ephemeris.json,docs/data/sadesati.json}"
+    }
+  }
 }
