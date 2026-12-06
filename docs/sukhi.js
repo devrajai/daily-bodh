@@ -594,9 +594,13 @@
       // A specific question gets its specific answer before anything else.
       var qa = matchQA(v);
       if (qa) {
+        // answers are stored per language; fall back to English
+        var qaText = (qa.a && typeof qa.a === 'object')
+          ? (qa.a[LANG] || qa.a.en || '')
+          : String(qa.a || '');
         out.innerHTML =
           '<div class="card"><div style="font-size:13.5px;line-height:1.75;white-space:pre-wrap">' +
-          esc(qa.a) + '</div>' +
+          esc(qaText) + '</div>' +
           '<div class="warn" style="margin-top:10px">Answered from this site\u2019s own notes. ' +
           'Not a prediction, and not a substitute for a person qualified to help.</div></div>';
         out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
