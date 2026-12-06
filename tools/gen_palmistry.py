@@ -89,8 +89,15 @@ def valid(e, tid):
     if not isinstance(en, str) or len(en) < 120:
         return False
     low = en.lower()
-    if re.search(r"you will die|death|illness|cancer|diagnos|lifespan", low):
+    # Reject a prediction, not the words themselves. The "what palmistry cannot do" entry
+    # legitimately says it does not predict death, and a blunt blocklist threw it away.
+    if re.search(r"you will die|will die (at|by|in)|you have (cancer|a disease)|"
+                 r"diagnos(e|ed|is) you|your lifespan is", low):
         return False
+    # A death/illness word is only allowed when it is being ruled out.
+    for w in ("death", "cancer", "illness"):
+        if w in low and not re.search(r"(not|never|cannot|can't|no)\W+(\w+\W+){0,4}" + w, low):
+            return False
     for k in LANGS:
         if not isinstance(e.get(k), str) or len(e[k]) < 40:
             return False
