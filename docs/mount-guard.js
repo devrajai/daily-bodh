@@ -40,6 +40,7 @@
     { section: 'horoscope',  file: 'rashi-deep.js',           host: 'rashihost' },
     { section: 'horoscope',  file: 'nakshatras.js',          host: 'nakhhost' },
     { section: 'horoscope',  file: 'rashifal-lang.js',      host: 'rlang' },
+    { section: 'horoscope',  file: 'forecast-ui.js',       host: 'fchost' },
 
     /* --- Kundli --- */
     { section: 'kundli',     file: 'planets.js',              host: 'planethost' },
