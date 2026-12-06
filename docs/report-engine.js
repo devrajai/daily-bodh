@@ -54,6 +54,52 @@
     return norm(deg(Math.atan2(y, x)));
   }
 
+  /* ---- strength and aspects ----
+   * NAMING, HONESTLY: the classical Shadbala is six weighted components measured in
+   * virupas, and reproducing it faithfully needs more inputs than a birth chart alone.
+   * What follows is a strength SCORE built from five indicators that can be computed
+   * exactly from the chart, and it is labelled as such rather than called Shadbala.
+   */
+  var EXALT = { Sun: 0, Moon: 1, Mars: 9, Mercury: 5, Jupiter: 3, Venus: 11, Saturn: 6 };
+  var DEBIL = { Sun: 6, Moon: 7, Mars: 3, Mercury: 11, Jupiter: 9, Venus: 5, Saturn: 0 };
+  // Dig bala: the direction each planet is strongest in, as a house from the ascendant
+  var DIG = { Jupiter: 1, Mercury: 1, Sun: 10, Mars: 10, Saturn: 7, Moon: 4, Venus: 4 };
+  var OWN = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5],
+              Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+
+  function strength(planet, signIndex, house) {
+    var pts = 0, notes = [];
+    if (EXALT[planet] === signIndex) { pts += 3; notes.push('exalted'); }
+    if (DEBIL[planet] === signIndex) { pts -= 3; notes.push('debilitated'); }
+    if ((OWN[planet] || []).indexOf(signIndex) >= 0) { pts += 2; notes.push('in its own sign'); }
+    if (DIG[planet] === house) { pts += 2; notes.push('in its directional house'); }
+    if (KENDRA.indexOf(house) >= 0) { pts += 1; notes.push('in a kendra'); }
+    else if (TRIKONA.indexOf(house) >= 0) { pts += 1; notes.push('in a trikona'); }
+    else if (DUSTHANA.indexOf(house) >= 0) { pts -= 1; notes.push('in a dusthana'); }
+    var label = pts >= 4 ? 'strong' : pts >= 2 ? 'moderate' : pts <= -2 ? 'weak' : 'average';
+    return { points: pts, label: label, notes: notes };
+  }
+
+  /* Graha drishti. Every planet aspects the 7th from itself; Mars adds the 4th and 8th,
+     Jupiter the 5th and 9th, Saturn the 3rd and 10th. Whole-sign, which is what this
+     chart uses. */
+  function aspectsFrom(planet, house) {
+    var hs = [((house - 1 + 6) % 12) + 1];
+    if (planet === 'Mars') hs.push(((house - 1 + 3) % 12) + 1, ((house - 1 + 7) % 12) + 1);
+    if (planet === 'Jupiter') hs.push(((house - 1 + 4) % 12) + 1, ((house - 1 + 8) % 12) + 1);
+    if (planet === 'Saturn') hs.push(((house - 1 + 2) % 12) + 1, ((house - 1 + 9) % 12) + 1);
+    return hs;
+  }
+  function aspectsOn(planets, targetHouse) {
+    var out = [];
+    Object.keys(planets).forEach(function (p) {
+      if (p === 'Rahu' || p === 'Ketu') return;
+      var hs = aspectsFrom(p, planets[p].house);
+      if (hs.indexOf(targetHouse) >= 0) out.push(p);
+    });
+    return out;
+  }
+
   /* D9 Navamsha. Each 30-degree sign divides into nine padas of 3d20m. The classical
      starting signs (fire->Aries, earth->Capricorn, air->Libra, water->Cancer) fall out of
      one expression because 9 x 12 covers the zodiac continuously:
@@ -136,7 +182,8 @@
                         house: ((si - ascSign + 12) % 12) + 1,
                         nakshatra: nk.name, pada: nk.pada,
                         d9: SIGNS[d9.signIndex], d9Index: d9.signIndex,
-                        vargottama: d9.signIndex === si };
+                        vargottama: d9.signIndex === si,
+                        strength: strength(name, si, ((si - ascSign + 12) % 12) + 1) };
     });
     if (planets.Rahu) {
       var kL = norm(planets.Rahu.lon + 180), kn = nakshatra(kL), ki = Math.floor(kL / 30) % 12;
@@ -212,7 +259,7 @@
     return null;
   }
 
-  window.ReportEngine = { navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
+  window.ReportEngine = { strength: strength, aspectsOn: aspectsOn, aspectsFrom: aspectsFrom, navamsha: navamsha, vargottama: vargottama, compute: compute, classify: classify, badhaka: badhaka,
                           dasha: dasha, running: running, loadEph: loadEph,
                           SIGNS: SIGNS, NAK: NAK, ORDER: ORDER, DASHA: DASHA };
 })();
