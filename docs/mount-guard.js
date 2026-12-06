@@ -49,6 +49,7 @@
     { section: 'kundli',     file: 'house-system.js',         host: 'househost' },
     { section: 'kundli',     file: 'houses.js',               host: 'houseshost' },
     { section: 'kundli',     file: 'kp-astrology.js',         host: 'kphost' },
+    { section: 'kundli',     file: 'report-ui.js',          host: 'rphost' },
 
     /* --- Matching --- */
     { section: 'match',      file: 'rajju.js',                host: 'rajjuhost' },
