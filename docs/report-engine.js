@@ -1,0 +1,192 @@
+/* Daily Bodh — the personal report, computed and written in the browser.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * The report used to need a server, a Gemini key and a redeploy. Three things that can
+ * each fail, and two of which the site owner has to do by hand. This does the whole job
+ * on the device instead: cast the chart, apply the rules, and write the prose from
+ * templates. No network, no key, no cost, works offline.
+ *
+ * It is a port of the Python engine in tools/ (chart_facts, chart_rules, dasha_facts),
+ * which was verified against a published report. Same formulas, same thresholds.
+ *
+ *   <script src="report-engine.js"></script>
+ */
+(function () {
+  'use strict';
+
+  var SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio",
+               "Sagittarius","Capricorn","Aquarius","Pisces"];
+  var SIGN_LORD = ["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars",
+                   "Jupiter","Saturn","Saturn","Jupiter"];
+  var NAK = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu",
+             "Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta",
+             "Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha",
+             "Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada",
+             "Uttara Bhadrapada","Revati"];
+  var MOVABLE = [0,3,6,9], FIXED = [1,4,7,10];
+  var KENDRA = [1,4,7,10], TRIKONA = [1,5,9], DUSTHANA = [6,8,12], UPACHAYA = [3,6,10,11];
+  var BENEFIC = {Jupiter:1, Venus:1, Moon:1, Mercury:1};
+  var DASHA = {Ketu:7, Venus:20, Sun:6, Moon:10, Mars:7, Rahu:18, Jupiter:16, Saturn:19, Mercury:17};
+  var ORDER = ["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+
+  function rad(d) { return d * Math.PI / 180; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function norm(x) { return ((x % 360) + 360) % 360; }
+
+  function jdFromUtc(y, m, d, hh, mm) {
+    var day = d + (hh + mm / 60) / 24;
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+  }
+  function ayanamsa(jd) { return 23.85675 + (jd - 2451545) / 365.25 * (50.29 / 3600); }
+  function obliquity(jd) { return 23.439291 - 0.0130042 * ((jd - 2451545) / 36525); }
+  function gmst(jd) {
+    var T = (jd - 2451545) / 36525;
+    return norm(280.46061837 + 360.98564736629 * (jd - 2451545) + 0.000387933 * T * T);
+  }
+  function ascendant(jd, lat, lon) {
+    var lst = norm(gmst(jd) + lon), e = rad(obliquity(jd));
+    var ramc = rad(lst), phi = rad(lat);
+    var y = Math.cos(ramc);
+    var x = -(Math.sin(ramc) * Math.cos(e) + Math.tan(phi) * Math.sin(e));
+    return norm(deg(Math.atan2(y, x)));
+  }
+
+  function nakshatra(l) {
+    var span = 360 / 27, i = Math.floor(l / span) % 27;
+    return { name: NAK[i], pada: Math.floor((l - i * span) / (span / 4)) + 1 };
+  }
+
+  /* ---- ephemeris: base64, two bytes little-endian per body, centidegrees ---- */
+  var EPH = null;
+  function loadEph() {
+    if (EPH) return Promise.resolve(EPH);
+    return fetch('data/ephemeris.json', { cache: 'default' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var bin = atob(d.lon);
+        var n = d.bodies.length;
+        var days = Math.floor(bin.length / (n * 2));
+        var lon = new Array(days);
+        for (var i = 0; i < days; i++) {
+          var row = new Array(n);
+          for (var b = 0; b < n; b++) {
+            var o = (i * n + b) * 2;
+            row[b] = (bin.charCodeAt(o) | (bin.charCodeAt(o + 1) << 8)) / 100;
+          }
+          lon[i] = row;
+        }
+        EPH = { bodies: d.bodies, lon: lon, from: d.from };
+        return EPH;
+      });
+  }
+
+  function compute(dateStr, timeStr, lat, lonDeg, tzMin) {
+    var p = dateStr.split('-'), t = timeStr.split(':');
+    var y = +p[0], mo = +p[1], da = +p[2], hh = +t[0], mi = +t[1];
+    var localMs = Date.UTC(y, mo - 1, da, hh, mi) - tzMin * 60000;
+    var u = new Date(localMs);
+    var jd = jdFromUtc(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate(),
+                      u.getUTCHours(), u.getUTCMinutes());
+
+    var base = Date.UTC(+EPH.from.slice(0,4), +EPH.from.slice(5,7)-1, +EPH.from.slice(8,10),
+                        6, 30);                       // positions are 12:00 IST = 06:30 UTC
+    var hours = (localMs - base) / 3600000;
+    var df = hours / 24, i0 = Math.floor(df), frac = df - i0;
+    if (i0 < 0 || i0 + 1 >= EPH.lon.length) throw new Error('out of range');
+
+    function at(b) {
+      var a1 = EPH.lon[i0][b], a2 = EPH.lon[i0 + 1][b];
+      var diff = ((a2 - a1 + 180) % 360 + 360) % 360 - 180;
+      return norm(a1 + diff * frac);
+    }
+
+    var ay = ayanamsa(jd);
+    var ascSid = norm(ascendant(jd, lat, lonDeg) - ay);
+    var ascSign = Math.floor(ascSid / 30) % 12;
+
+    var planets = {};
+    EPH.bodies.forEach(function (name, b) {
+      var L = at(b), nk = nakshatra(L), si = Math.floor(L / 30) % 12;
+      planets[name] = { lon: L, sign: SIGNS[si], signIndex: si,
+                        house: ((si - ascSign + 12) % 12) + 1,
+                        nakshatra: nk.name, pada: nk.pada };
+    });
+    if (planets.Rahu) {
+      var kL = norm(planets.Rahu.lon + 180), kn = nakshatra(kL), ki = Math.floor(kL / 30) % 12;
+      planets.Ketu = { lon: kL, sign: SIGNS[ki], signIndex: ki,
+                       house: ((ki - ascSign + 12) % 12) + 1,
+                       nakshatra: kn.name, pada: kn.pada };
+    }
+    var an = nakshatra(ascSid);
+    return { jd: jd, ayanamsa: ay,
+             ascendant: { lon: ascSid, sign: SIGNS[ascSign], signIndex: ascSign,
+                          nakshatra: an.name, pada: an.pada },
+             planets: planets };
+  }
+
+  /* ---- rules ---- */
+  function lordships(asc) {
+    var out = {};
+    for (var h = 1; h <= 12; h++) {
+      var lord = SIGN_LORD[(asc + h - 1) % 12];
+      (out[lord] = out[lord] || []).push(h);
+    }
+    return out;
+  }
+  function classify(asc) {
+    var lord = lordships(asc), out = {};
+    Object.keys(lord).forEach(function (p) {
+      var hs = lord[p];
+      var hasK = hs.some(function (h) { return KENDRA.indexOf(h) >= 0; });
+      var hasT = hs.some(function (h) { return TRIKONA.indexOf(h) >= 0; });
+      var onlyD = hs.every(function (h) { return DUSTHANA.indexOf(h) >= 0; });
+      var diffPair = false;
+      hs.forEach(function (k) {
+        hs.forEach(function (t) { if (k !== t && KENDRA.indexOf(k) >= 0 && TRIKONA.indexOf(t) >= 0) diffPair = true; });
+      });
+      var kind = diffPair ? 'yogakaraka'
+        : onlyD ? 'functional_malefic'
+        : hasT ? 'functional_benefic'
+        : hasK ? 'neutral' : 'mixed';
+      var nat = BENEFIC[p] ? 'benefic' : 'malefic';
+      if (nat === 'benefic' && onlyD) kind = 'functional_malefic';
+      out[p] = { houses: hs.slice().sort(function (a, b) { return a - b; }), kind: kind, natural: nat };
+    });
+    return out;
+  }
+  function badhaka(asc) {
+    var h = MOVABLE.indexOf(asc) >= 0 ? 11 : (FIXED.indexOf(asc) >= 0 ? 9 : 7);
+    return { house: h, planet: SIGN_LORD[(asc + h - 1) % 12] };
+  }
+
+  /* ---- dasha ---- */
+  function dasha(moonLon, birthDate) {
+    var span = 360 / 27, n0 = Math.floor(moonLon / span) % 27;
+    var within = (moonLon - n0 * span) / span;
+    var si = n0 % 9, startLord = ORDER[si];
+    var elapsed = DASHA[startLord] * within;
+    var cursor = new Date(birthDate.getTime() - elapsed * 365.2425 * 86400000);
+    var out = [];
+    for (var k = 0; k < 9; k++) {
+      var lord = ORDER[(si + k) % 9], len = DASHA[lord];
+      var end = new Date(cursor.getTime() + len * 365.2425 * 86400000);
+      out.push({ lord: lord, start: new Date(cursor), end: end, years: len });
+      cursor = end;
+    }
+    return { nakshatraLord: startLord, balance: DASHA[startLord] - elapsed, mahadashas: out };
+  }
+  function running(d, when) {
+    for (var i = 0; i < d.mahadashas.length; i++) {
+      var m = d.mahadashas[i];
+      if (when >= m.start && when <= m.end) return m;
+    }
+    return null;
+  }
+
+  window.ReportEngine = { compute: compute, classify: classify, badhaka: badhaka,
+                          dasha: dasha, running: running, loadEph: loadEph,
+                          SIGNS: SIGNS, NAK: NAK, ORDER: ORDER, DASHA: DASHA };
+})();

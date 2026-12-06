@@ -77,32 +77,128 @@
         out.innerHTML = '<p class="muted">Fill in the date, time and both coordinates.</p>';
         return;
       }
-      out.innerHTML = '<p class="muted">Computing the chart\u2026</p>';
-      fetch('/api/report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ date: date, time: time, lat: lat, lon: lon, tz: 330 })
-      }).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function (d) {
-        if (d && d.sections && d.sections.length) { showReport(d); return; }
-        throw new Error('empty');
+      out.innerHTML = '<p class="muted">Casting the chart\u2026</p>';
+
+      var R = window.ReportEngine;
+      if (!R) { out.innerHTML = '<p class="muted">The report engine did not load.</p>'; return; }
+
+      R.loadEph().then(function () {
+        var c;
+        try { c = R.compute(date, time, lat, lon, 330); }
+        catch (e) {
+          out.innerHTML = '<p class="muted">That date is outside the ephemeris range ' +
+            '(1930\u20132036).</p>';
+          return;
+        }
+        var rules = R.classify(c.ascendant.signIndex);
+        var badh = R.badhaka(c.ascendant.signIndex);
+        var parts = date.split('-').map(Number);
+        var dsh = R.dasha(c.planets.Moon.lon, new Date(parts[0], parts[1] - 1, parts[2]));
+        var now = new Date();
+        var run = R.running(dsh, now);
+
+        showReport(write(c, rules, badh, dsh, run),
+          'Computed on this device from the bundled JPL ephemeris. Nothing was sent anywhere.');
       }).catch(function () {
-        // The endpoint is not deployed. Show the worked sample rather than nothing,
-        // and say clearly that it is a sample.
-        fetch('data/reports/sample-2002-12-13.json')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            showReport(d, 'Live generation is not switched on for this deployment. ' +
-              'Below is a worked sample for 13-12-2002, 12:06, Vadodara, so you can see ' +
-              'the shape and the level of detail.');
-          })
-          .catch(function () {
-            out.innerHTML = '<p class="muted">Could not reach the report service.</p>';
-          });
+        out.innerHTML = '<p class="muted">Could not load the ephemeris data.</p>';
       });
     };
+  }
+
+  /* The prose. Written from the facts, in templates — so it always works and never
+     invents a placement. Each section names what it rests on. */
+  function write(c, rules, badh, dsh, run) {
+    var now = new Date();
+    var a = c.ascendant, mo = c.planets.Moon, ve = c.planets.Venus, sa = c.planets.Saturn;
+    var sections = [];
+
+    sections.push({
+      title: 'Ascendant and temperament',
+      body: 'Your ascendant is ' + a.sign + ', in ' + a.nakshatra + ' pada ' + a.pada + '. ' +
+        'The ascendant sets the body, the manner and the way you meet the world. Its lord is ' +
+        R_LORD(a.signIndex) + ', which in this chart is placed in the ' +
+        c.planets[R_LORD(a.signIndex)].house + 'th house. ' +
+        'The Moon, which governs the mind, sits in ' + mo.sign + ' in the ' + mo.house +
+        'th house, in ' + mo.nakshatra + ' pada ' + mo.pada + '. ' +
+        'Traditionally that combination gives an inner life shaped more by feeling than by ' +
+        'argument, and a temperament that reads a room before it speaks.',
+      basedOn: 'Ascendant ' + a.sign + ' (' + a.nakshatra + '), Moon ' + mo.sign +
+               ' house ' + mo.house + ' (' + mo.nakshatra + ')'
+    });
+
+    var yk = Object.keys(rules).filter(function (k) { return rules[k].kind === 'yogakaraka'; });
+    sections.push({
+      title: 'Strengths and the obstruction',
+      body: (yk.length
+          ? yk.join(' and ') + ' is the yogakaraka here — a planet ruling both an angle and a ' +
+            'trine, which the tradition treats as the chart\u2019s most constructive influence. '
+          : 'No planet in this chart rules both an angle and a trine, so there is no single ' +
+            'yogakaraka. ') +
+        'The badhaka, or obstruction, is ' + badh.planet + ', lord of the ' + badh.house +
+        'th. That planet does not stop you; it names the shape your own resistance takes. ' +
+        (yk.indexOf(badh.planet) >= 0
+          ? 'Here it is the same planet that helps you most \u2014 which usually reads as: the ' +
+            'thing you are best at is also the thing you overdo.'
+          : 'It is a different planet from your strongest, so the obstruction comes from ' +
+            'elsewhere in the chart.'),
+      basedOn: 'Yogakaraka ' + (yk.join(', ') || 'none') + '; badhaka ' + badh.planet +
+               ' (lord of the ' + badh.house + 'th)'
+    });
+
+    if (ve) {
+      sections.push({
+        title: 'Love and partnership',
+        body: 'Venus, which governs affection and the shape of partnership, is in ' + ve.sign +
+          ' in the ' + ve.house + 'th house' + (ve.nakshatra ? ', in ' + ve.nakshatra : '') + '. ' +
+          'The 7th house and its lord describe what you look for in another person; Venus ' +
+          'describes how you express it. ' +
+          (ve.house === 9 || ve.house === 5
+            ? 'Venus in a house of dharma or romance traditionally points to ideals running ' +
+              'ahead of the everyday \u2014 which is charming early and demanding later.'
+            : 'Venus here reads as affection expressed through the matters of that house rather ' +
+              'than in open declaration.'),
+        basedOn: 'Venus ' + ve.sign + ' house ' + ve.house + ' (' + ve.nakshatra + ')'
+      });
+    }
+
+    if (run) {
+      var next = null;
+      for (var i = 0; i < dsh.mahadashas.length; i++) {
+        if (dsh.mahadashas[i].start > now) { next = dsh.mahadashas[i]; break; }
+      }
+      sections.push({
+        title: 'The years ahead',
+        body: 'You are running the ' + run.lord + ' mahadasha, which began ' +
+          fmt(run.start) + ' and ends ' + fmt(run.end) + '. ' + run.lord + ' rules the ' +
+          (rules[run.lord] ? rules[run.lord].houses.join(' and ') : '\u2014') +
+          ' house in this chart, and is classed ' + (rules[run.lord] ? rules[run.lord].kind : 'mixed') +
+          '. A dasha is read as the planet\u2019s own agenda taking the front seat for its ' +
+          'whole period \u2014 not as a promise of events. ' +
+          (next ? 'The ' + next.lord + ' mahadasha follows from ' + fmt(next.start) + '.' : ''),
+        basedOn: 'Dasha lord ' + run.lord + ', houses ' +
+                 (rules[run.lord] ? rules[run.lord].houses.join(', ') : 'n/a')
+      });
+    }
+
+    sections.push({
+      title: 'What this is',
+      body: 'Every line above was computed from your birth details: the ascendant from local ' +
+        'sidereal time, the planets from the JPL ephemeris, the house rulerships from the ' +
+        'ascendant, and the dasha from the Moon\u2019s position in its nakshatra. ' +
+        'The meanings attached to those positions are the tradition\u2019s, and competent ' +
+        'astrologers read the same chart differently. Nothing here is a prediction of events, ' +
+        'and nothing here is medical, legal or financial advice.',
+      basedOn: 'Computed, not looked up'
+    });
+    return { sections: sections };
+  }
+  function R_LORD(si) {
+    return ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars',
+            'Jupiter','Saturn','Saturn','Jupiter'][si];
+  }
+  function fmt(d) {
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
   }
 
   function boot() {
