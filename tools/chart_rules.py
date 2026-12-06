@@ -79,7 +79,12 @@ def functional_nature(asc_sign):
         has_kendra = bool(hs & KENDRA)
         has_trikona = bool(hs & TRIKONA)
         only_dusthana = hs <= DUSTHANA
-        if has_kendra and has_trikona and len(hs) > 1:
+        # A yogakaraka must rule a kendra AND a trikona as DIFFERENT houses. House 1 is
+        # both, so a planet ruling 1 and 12 (Saturn for Aquarius) satisfied the naive test
+        # with one house and came out yogakaraka. It is not: only Venus, ruling 4 and 9,
+        # qualifies for Aquarius.
+        diff_pair = any(k != t for k in (hs & KENDRA) for t in (hs & TRIKONA))
+        if diff_pair:
             kind = "yogakaraka"
         elif only_dusthana:
             kind = "functional_malefic"
