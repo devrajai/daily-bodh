@@ -101,7 +101,7 @@ def summarise(views):
     n = len(views)
     WORDS = {2: "two", 3: "three", 4: "four", 5: "five"}
     if agree == n:
-        strength = f"all {WORDS.get(n, n)} agree"
+        strength = "both agree" if n == 2 else f"all {WORDS.get(n, n)} agree"
     elif agree == n - 1:
         strength = f"{WORDS.get(agree, agree)} of {WORDS.get(n, n)} agree"
     else:
