@@ -1,0 +1,993 @@
+{
+ "year": 2027,
+ "source": "docs/data/ephemeris.json (JPL DE421)",
+ "signs": {
+  "Aries": {
+   "months": [
+    {
+     "m": 1,
+     "level": "High",
+     "v": 18.6
+    },
+    {
+     "m": 2,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 3,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 4,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 7,
+     "level": "High",
+     "v": 28.2
+    },
+    {
+     "m": 8,
+     "level": "High",
+     "v": 22.2
+    },
+    {
+     "m": 9,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 10,
+     "level": "High",
+     "v": 18.6
+    },
+    {
+     "m": 11,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -11.4
+    }
+   ],
+   "bestMonths": [
+    1,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "slowMonths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    12
+   ],
+   "score": 4.2,
+   "sadesati": "Sade Sati through the year: first phase, then peak phase",
+   "rank": 5
+  },
+  "Taurus": {
+   "months": [
+    {
+     "m": 1,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 22.2
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 16.2
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 9,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 11,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 30.6
+    }
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "slowMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "score": -2.0,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 8
+  },
+  "Gemini": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 3,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 4,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 6,
+     "level": "High",
+     "v": 40.2
+    },
+    {
+     "m": 7,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 8,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 9,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 10,
+     "level": "High",
+     "v": 16.2
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -23.4
+    }
+   ],
+   "bestMonths": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "slowMonths": [
+    1,
+    11,
+    12
+   ],
+   "score": 2.4,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 6
+  },
+  "Cancer": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 2,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 3,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 4,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 7,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 8,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 9,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 10,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -19.8
+    }
+   ],
+   "bestMonths": [
+    7,
+    8
+   ],
+   "slowMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    12
+   ],
+   "score": -13.0,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 10
+  },
+  "Leo": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 2,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 3,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 4,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 9,
+     "level": "Avg",
+     "v": -1.8
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 12.6
+    }
+   ],
+   "bestMonths": [
+    12
+   ],
+   "slowMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "score": -6.1,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 9
+  },
+  "Virgo": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 2,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 9,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -23.4
+    }
+   ],
+   "bestMonths": [
+    3,
+    4
+   ],
+   "slowMonths": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "score": -14.2,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 12
+  },
+  "Libra": {
+   "months": [
+    {
+     "m": 1,
+     "level": "High",
+     "v": 40.2
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 16.2
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 16.2
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 8,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 9,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 11,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 16.2
+    }
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "slowMonths": [
+    6,
+    7,
+    10
+   ],
+   "score": 9.1,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 2
+  },
+  "Scorpio": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 18.6
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 6,
+     "level": "High",
+     "v": 48.6
+    },
+    {
+     "m": 7,
+     "level": "High",
+     "v": 34.2
+    },
+    {
+     "m": 8,
+     "level": "High",
+     "v": 34.2
+    },
+    {
+     "m": 9,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 10,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 12.6
+    }
+   ],
+   "bestMonths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+   ],
+   "slowMonths": [
+    1,
+    11
+   ],
+   "score": 19.2,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 1
+  },
+  "Sagittarius": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 2,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 3,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 4,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 9,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 10,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 11,
+     "level": "Avg",
+     "v": 0.6
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -29.4
+    }
+   ],
+   "bestMonths": [
+    9
+   ],
+   "slowMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "score": -14.1,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 11
+  },
+  "Capricorn": {
+   "months": [
+    {
+     "m": 1,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 36.6
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 6,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -23.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 9,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 11,
+     "level": "High",
+     "v": 22.2
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 36.6
+    }
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "slowMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "score": 7.2,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 3
+  },
+  "Aquarius": {
+   "months": [
+    {
+     "m": 1,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 2,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 3,
+     "level": "Low",
+     "v": -19.8
+    },
+    {
+     "m": 4,
+     "level": "Low",
+     "v": -13.8
+    },
+    {
+     "m": 5,
+     "level": "Low",
+     "v": -29.4
+    },
+    {
+     "m": 6,
+     "level": "High",
+     "v": 6.6
+    },
+    {
+     "m": 7,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 8,
+     "level": "High",
+     "v": 36.6
+    },
+    {
+     "m": 9,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 10,
+     "level": "High",
+     "v": 30.6
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 12,
+     "level": "Low",
+     "v": -13.8
+    }
+   ],
+   "bestMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "slowMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "score": 1.5,
+   "sadesati": "Free of Sade Sati and Dhaiyya",
+   "rank": 7
+  },
+  "Pisces": {
+   "months": [
+    {
+     "m": 1,
+     "level": "High",
+     "v": 4.2
+    },
+    {
+     "m": 2,
+     "level": "High",
+     "v": 22.2
+    },
+    {
+     "m": 3,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 4,
+     "level": "High",
+     "v": 12.6
+    },
+    {
+     "m": 5,
+     "level": "High",
+     "v": 28.2
+    },
+    {
+     "m": 6,
+     "level": "High",
+     "v": 28.2
+    },
+    {
+     "m": 7,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 8,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 9,
+     "level": "Low",
+     "v": -5.4
+    },
+    {
+     "m": 10,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 11,
+     "level": "Low",
+     "v": -11.4
+    },
+    {
+     "m": 12,
+     "level": "High",
+     "v": 12.6
+    }
+   ],
+   "bestMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    12
+   ],
+   "slowMonths": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "score": 5.8,
+   "sadesati": "Sade Sati through the year: peak phase, then final phase",
+   "rank": 4
+  }
+ }
+}
