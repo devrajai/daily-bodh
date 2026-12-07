@@ -111,8 +111,17 @@
       if (p.querySelector('button')) return;
 
       var full = p.innerHTML;
-      var cut = full.indexOf('. ');
-      if (cut < 60) return;
+      // Find the first sentence end at least 80 characters in. The disclaimer opens with
+      // "A note before you read." - 24 characters - so taking the FIRST '. ' cut almost
+      // nothing and the guard below rejected it, leaving the note untouched.
+      var cut = -1, from = 0;
+      while (true) {
+        var i = full.indexOf('. ', from);
+        if (i < 0) break;
+        if (i >= 80) { cut = i; break; }
+        from = i + 2;
+      }
+      if (cut < 0) return;
       var head = full.slice(0, cut + 1);
       var rest = full.slice(cut + 1);
 

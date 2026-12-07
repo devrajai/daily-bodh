@@ -126,7 +126,17 @@
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    // If a new worker takes control, reload once. Without this, a visitor who already
+    // has an older worker keeps running the old code and a fix looks like it did nothing.
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      if (reg && reg.update) reg.update();
+    }).catch(function () {});
   }
 
   if (document.readyState === 'loading') {
