@@ -39,8 +39,8 @@
       '<button id="sukhiclose" aria-label="Close" style="margin-left:auto;background:rgba(255,255,255,.18);' +
       'border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:19px;line-height:1;' +
       'cursor:pointer">\u00d7</button></div>' +
-      '<div id="sukhibody" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
-      'padding:12px 14px 24px"></div>';
+      '<div id="sukhibody" style="flex:1;display:flex;flex-direction:column;min-height:0;' +
+      'overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 24px"></div>';
 
     document.body.appendChild(p);
     el('sukhiclose').onclick = close;

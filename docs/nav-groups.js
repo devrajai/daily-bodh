@@ -97,10 +97,14 @@
   /* The two long notes each fill a phone screen before you reach any content.
      Keep the first sentence, put the rest behind a control. */
   function shrinkNotes() {
-    var sec = document.querySelector('section');
-    if (!sec) return;
-    var ps = sec.querySelectorAll('p, div.note, .warn');
+    // The long notes are NOT inside a <section> - the disclaimer is a .disclaimer div in
+    // <main>, and the scope note is a .dfoot in the drawer. Querying only a section found
+    // neither, which is why this did nothing.
+    var nodes = document.querySelectorAll('.disclaimer, .dfoot, .warn, section p');
+    if (!nodes.length) return;
+    var ps = nodes;
     [].forEach.call(ps, function (p) {
+      if (p.dataset && p.dataset.shrunk === '1') return;
       if (p.dataset.shrunk === '1') return;
       var t = (p.textContent || '').trim();
       if (t.length < 320) return;                  // only the genuinely long ones

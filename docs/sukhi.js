@@ -547,7 +547,8 @@
     if (!host) return;
 
     host.innerHTML =
-      '<div class="card"><h3>Sukhi · what’s on your mind?</h3>' +
+      '<div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">' +
+      '<h3 style="flex:0 0 auto">Sukhi · what’s on your mind?</h3>' +
       '<p class="muted">Write what is troubling you — a breakup, a friendship, a fear, a decision ' +
       'you cannot make. It will answer with what the Gita and the Upanishads say about that, in plain ' +
       'words, with the reference so you can check it.</p>' +
@@ -559,9 +560,10 @@
           return '<button class="chip sklang" data-l="' + p[0] + '" style="font-size:12px">' + p[1] + '</button>';
         }).join('') +
       '</div>' +
-      '<textarea id="skIn" rows="4" placeholder="You can write in English or Hindi…"></textarea>' +
+      '<textarea id="skIn" rows="4" placeholder="You can write in English or Hindi…" ' +
+      'style="flex:1;min-height:90px"></textarea>' +
       '<div style="margin-top:10px"><button class="chip" id="skGo">Ask</button></div>' +
-      '<div id="skOut"></div>' +
+      '<div id="skOut" style="flex:1;min-height:0;overflow-y:auto"></div>' +
       '<div class="warn" style="margin-top:12px">This is a reflection tool built on classical texts, ' +
       'not a person and not a doctor. It cannot hear you, remember you, or notice if you are in ' +
       'danger. If you are, the numbers it gives you are answered by humans.</div></div>';

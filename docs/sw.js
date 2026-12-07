@@ -5,14 +5,14 @@
  * Strategy, and why:
  *   HTML   network-first  - a deploy must land the moment you are online, so try the
  *                           network and only fall back to cache when it fails.
- *   JS/JSON cache-first   - these are versioned by content, and re-downloading 50 modules
- *                           on every visit was the thing that made tabs slow.
+ *   JS        network-first - a fix must land on the next load, not the one after.
+ *   JSON      cache-first   - data files are large and change on a schedule.
  *   Everything else       stale-while-revalidate.
  *
  * Bump CACHE when you change the strategy. Do not bump it for content changes - the
  * network-first HTML rule already handles those.
  */
-var CACHE = 'dailybodh-v1';
+var CACHE = 'dailybodh-v2';
 var PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', function (e) {
@@ -51,7 +51,11 @@ self.addEventListener('fetch', function (e) {
   // The report endpoint and anything POST is not cacheable.
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  if (isHtml(req)) {
+  // JS is small and changes often. Serving it cache-first meant a fixed module kept
+  // running the old code until the second visit - which is why a UI change appeared to
+  // do nothing. Network-first for JS too; the cache is only a fallback.
+  var isJs = url.pathname.endsWith('.js');
+  if (isHtml(req) || isJs) {
     // network-first
     e.respondWith(
       fetch(req).then(function (r) {
