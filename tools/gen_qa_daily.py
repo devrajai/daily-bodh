@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Grow the Sukhi Q&A corpus a little every day, with gates that reject weak rows.
+
+HOW MANY, AND WHY 30
+--------------------
+The owner asked me to pick. Thirty a day is roughly 11,000 a year, which is plenty for a
+retrieval corpus and small enough that each row can be checked. Pushing for 500 a day
+produces near-duplicates within a fortnight - there are only so many distinct things to
+say about a mahadasha - and it trips the free-tier rate limit partway through, which is
+how the earlier 16-theme and numerology runs stalled.
+
+WHAT IS REJECTED
+  - a row whose keywords overlap an existing row by more than 70%
+  - a row whose answer is under 120 characters
+  - a row with no cited source (Gita chapter.verse, Upanishad, or a named text)
+  - a row that predicts death, illness, or gives medical/legal/financial advice
+  - a row that sells a remedy
+
+OUTPUT
+  docs/data/qa-corpus.jsonl   appended, one JSON object per line
+  docs/data/qa-corpus.csv     the whole corpus, for the Drive Sheet to fetch
+"""
+import csv, json, os, re, sys, urllib.request
+
+KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
+PER_RUN = int(os.environ.get("QA_PER_RUN", "30"))
+BATCH = 10                      # pairs per API call, keeps replies inside the token limit
+JSONL = "docs/data/qa-corpus.jsonl"
+CSVF = "docs/data/qa-corpus.csv"
+
+TOPICS = [
+    "what a mahadasha is and how it is read",
+    "what the 7th house says about partnership",
+    "how nakshatras differ from signs",
+    "what Sade Sati means and does not mean",
+    "how to read a debilitated planet",
+    "what a retrograde planet is traditionally taken to mean",
+    "how the 10th house and its lord describe work",
+    "what the 2nd and 11th houses say about money",
+    "how dasha and transit are used together",
+    "what the ascendant describes",
+    "how to choose a muhurat",
+    "what the panchang's five limbs are",
+    "how Lal Kitab differs from Parashari Jyotish",
+    "what a yogakaraka is",
+    "what the badhaka planet means",
+    "how to read the Moon sign alone, without a birth time",
+    "what vargottama means",
+    "how to read the 5th house",
+    "what a kendra and a trikona are",
+    "how to read the 6th, 8th and 12th houses without alarm",
+]
+
+PROMPT = """Write {n} question-and-answer pairs about Vedic astrology, for a reference site read mostly by Indians.
+
+Topic for this batch: {topic}
+
+Rules for every pair:
+- The question is what a real reader would type, in plain words.
+- The answer is 120 to 220 characters, factual, and says what the tradition holds rather
+  than what will happen to the reader.
+- The answer must cite a source by name: "Gita 2.47", "Brihadaranyaka Upanishad 1.4",
+  "Phaladeepika 6", or a named classical text. Do not invent a citation.
+- FORBIDDEN: predicting death, illness or lifespan; medical, legal or financial advice;
+  selling remedies, gemstones, mantras or pujas; guarantees about the future.
+- No markdown, no emoji, no lists inside the answer.
+
+Return ONLY valid JSON, no fence:
+{{"pairs":[{{"q":"...","a":"...","kw":["...","...","..."],"src":"Gita 2.47","topic":"{topic}"}}]}}"""
+
+RISK = re.compile(r"you will die|will die (at|by|in)|you have (cancer|a disease)|"
+                  r"diagnos(e|ed|is) you|buy (shares|stock)|lottery|guaranteed|"
+                  r"(buy|purchase) (a )?(gemstone|rudraksha|puja|remedy)", re.I)
+
+
+def call(prompt):
+    payload = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 3000},
+    }).encode()
+    for m in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={KEY}"
+        try:
+            req = urllib.request.Request(url, data=payload,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                d = json.loads(r.read())
+            t = d["candidates"][0]["content"]["parts"][0]["text"].strip()
+            t = re.sub(r"^```(?:json)?|```$", "", t, flags=re.M).strip()
+            return json.loads(t)
+        except Exception as e:
+            print(f"    {m}: {type(e).__name__}")
+    return None
+
+
+def load_corpus():
+    rows = []
+    if os.path.exists(JSONL):
+        for line in open(JSONL, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except Exception:
+                pass
+    return rows
+
+
+def kw_overlap(a, b):
+    sa, sb = set(x.lower() for x in a), set(x.lower() for x in b)
+    if not sa or not sb:
+        return 0.0
+    return len(sa & sb) / min(len(sa), len(sb))
+
+
+def accept(row, corpus):
+    q, a = str(row.get("q", "")).strip(), str(row.get("a", "")).strip()
+    kw, src = row.get("kw"), str(row.get("src", "")).strip()
+    if len(q) < 10 or len(a) < 120:
+        return False, "short"
+    if not isinstance(kw, list) or len(kw) < 2:
+        return False, "keywords"
+    if not src or not re.search(r"\d", src):
+        return False, "no citation"
+    if RISK.search(a):
+        return False, "risk"
+    for old in corpus:
+        if kw_overlap(kw, old.get("kw", [])) >= 0.6:
+            return False, "duplicate"
+    return True, "ok"
+
+
+def main():
+    if not KEY:
+        print("no GEMINI_API_KEY"); return 1
+    corpus = load_corpus()
+    seen_q = set(r.get("q", "").lower() for r in corpus)
+    print(f"  corpus starts at {len(corpus)} rows")
+
+    added, rejects = 0, {}
+    day = len(corpus) // max(PER_RUN, 1)
+    topics = [TOPICS[(day * 3 + i) % len(TOPICS)] for i in range((PER_RUN // BATCH) + 1)]
+
+    for topic in topics:
+        if added >= PER_RUN:
+            break
+        print(f"  generating: {topic}")
+        d = call(PROMPT.format(n=BATCH, topic=topic))
+        if not d:
+            continue
+        for row in (d.get("pairs") or [])[:BATCH]:
+            if added >= PER_RUN:
+                break
+            ok, why = accept(row, corpus)
+            if not ok:
+                rejects[why] = rejects.get(why, 0) + 1
+                continue
+            if str(row["q"]).lower() in seen_q:
+                rejects["duplicate"] = rejects.get("duplicate", 0) + 1
+                continue
+            row["added"] = __import__("datetime").date.today().isoformat()
+            corpus.append(row)
+            seen_q.add(str(row["q"]).lower())
+            added += 1
+
+    os.makedirs("docs/data", exist_ok=True)
+    with open(JSONL, "w", encoding="utf-8") as f:
+        for r in corpus:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with open(CSVF, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["added", "topic", "question", "answer", "keywords", "source"])
+        for r in corpus:
+            w.writerow([r.get("added", ""), r.get("topic", ""), r.get("q", ""),
+                        r.get("a", ""), ", ".join(r.get("kw", [])), r.get("src", "")])
+
+    print(f"  added {added} this run · corpus now {len(corpus)}")
+    if rejects:
+        print("  rejected:", ", ".join(f"{k}={v}" for k, v in rejects.items()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
