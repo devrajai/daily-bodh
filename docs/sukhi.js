@@ -671,7 +671,42 @@
   }
 
   /* The floating button mounts this into its own panel. */
-  window.DBSukhi = { mount: render };
+
+  /* Headless answer. The new shell owns the composer, so this only needs to turn a
+     message into the block that goes above it. Crisis first, then Q&A, then theme. */
+  function answerFor(v) {
+    var qa = matchQA(v);
+    if (qa) {
+      var t = (qa.a && typeof qa.a === 'object') ? (qa.a[LANG] || qa.a.en || '') : String(qa.a || '');
+      return '<div style="font-size:14px;line-height:1.75;white-space:pre-wrap">' + esc(t) + '</div>' +
+        '<div style="margin-top:10px;font-size:11.5px;color:#7a7a7a;padding:8px 10px;' +
+        'background:#faf8fd;border-radius:8px">Answered from this site\u2019s own notes. ' +
+        'Not a prediction, and not a substitute for a person qualified to help.</div>';
+    }
+    return answer(detectTheme(v));
+  }
+
+  /* Append one exchange into a scrolling container. */
+  function ask(text, host) {
+    if (!host) return;
+    var mine = document.createElement('div');
+    mine.style.cssText = 'align-self:flex-end;max-width:85%;margin:0 0 12px auto;' +
+      'background:#5b21b6;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;' +
+      'font-size:14px;line-height:1.5;white-space:pre-wrap';
+    mine.textContent = text;
+    host.appendChild(mine);
+
+    var reply = document.createElement('div');
+    reply.style.cssText = 'margin:0 0 16px;padding:14px;background:#fff;border:1px solid #eee;' +
+      'border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.75';
+    reply.innerHTML = answerFor(text);
+    host.appendChild(reply);
+    host.scrollTop = host.scrollHeight;
+  }
+
+  window.DBSukhi = { mount: render, ask: ask, answerFor: answerFor,
+                     lang: function () { return LANG; },
+                     setLang: function (l) { LANG = l; } };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

@@ -28,7 +28,7 @@
   'use strict';
 
   /* Always loaded, whatever tab you are on. */
-  var SHARED = ['format.js', 'hindi.js', 'search.js', 'sukhi-button.js', 'rashifal-lang.js', 'mulank-lang.js', 'palmistry-extra.js', 'forecast-ui.js', 'report-ui.js', 'nav-groups.js', 'report-engine.js', 'chrome-ai.js'];
+  var SHARED = ['format.js', 'hindi.js', 'search.js', 'suki-ui.js', 'rashifal-lang.js', 'mulank-lang.js', 'palmistry-extra.js', 'forecast-ui.js', 'report-ui.js', 'nav-groups.js', 'report-engine.js', 'chrome-ai.js'];
 
   /* tab id -> modules in display order */
   var TABS = {
