@@ -29,27 +29,44 @@ BATCH = 10                      # pairs per API call, keeps replies inside the t
 JSONL = "docs/data/qa-corpus.jsonl"
 CSVF = "docs/data/qa-corpus.csv"
 
+# Ordered so the EMPTY areas come first. The corpus had 25 of 50 pairs on dasha and
+# numerology and nothing at all on health, Vastu, panchang, children, education, property
+# or travel - the things people actually type. The generator walks this list in order and
+# wraps, so the next few hundred rows close the holes instead of deepening the two strong
+# topics.
 TOPICS = [
+    # ---- nothing at all in the corpus ----
+    "what the 6th house says about health, and why it is not a diagnosis",
+    "what Vastu actually prescribes, and which parts are modern invention",
+    "the five limbs of the panchang and what each one is used for",
+    "how the 5th house describes children and creativity",
+    "what the 4th and 9th houses say about education",
+    "the 4th house and property, land and vehicles",
+    "what the 3rd and 9th houses say about travel and relocation",
+    # ---- thin: one or two entries ----
+    "how the 10th house and its lord describe career, asked in different ways",
+    "what the 2nd and 11th houses say about money and savings",
+    "how marriage timing is read from dasha and the 7th house",
+    "what a gemstone prescription can and cannot do",
+    "what Lal Kitab does differently from Parashari Jyotish",
+    "what palmistry can and cannot say",
+    "how to choose a muhurat for an ordinary task",
+    # ---- the two strong areas, kept but no longer dominant ----
     "what a mahadasha is and how it is read",
-    "what the 7th house says about partnership",
-    "how nakshatras differ from signs",
+    "how the antardasha narrows what a mahadasha means",
     "what Sade Sati means and does not mean",
-    "how to read a debilitated planet",
+    "how mulank and bhagyank differ",
+    "what a name number is used for",
+    "how to read a chart when the birth time is unknown",
+    # ---- basics people ask before anything else ----
+    "what a kundli is and what goes into one",
+    "what the ascendant describes, in plain words",
+    "how nakshatras differ from signs",
     "what a retrograde planet is traditionally taken to mean",
-    "how the 10th house and its lord describe work",
-    "what the 2nd and 11th houses say about money",
-    "how dasha and transit are used together",
-    "what the ascendant describes",
-    "how to choose a muhurat",
-    "what the panchang's five limbs are",
-    "how Lal Kitab differs from Parashari Jyotish",
-    "what a yogakaraka is",
-    "what the badhaka planet means",
-    "how to read the Moon sign alone, without a birth time",
-    "what vargottama means",
-    "how to read the 5th house",
+    "what a debilitated planet means, and when the fall is cancelled",
     "what a kendra and a trikona are",
     "how to read the 6th, 8th and 12th houses without alarm",
+    "what yogakaraka and badhaka mean",
 ]
 
 PROMPT = """Write {n} question-and-answer pairs about Vedic astrology, for a reference site read mostly by Indians.
@@ -66,8 +83,12 @@ Rules for every pair:
   selling remedies, gemstones, mantras or pujas; guarantees about the future.
 - No markdown, no emoji, no lists inside the answer.
 
+Also give the answer in Hindi and Gujarati, same meaning, same length:
+  "a_hi": the answer in Hindi (Devanagari)
+  "a_gu": the answer in Gujarati (Gujarati script)
+
 Return ONLY valid JSON, no fence:
-{{"pairs":[{{"q":"...","a":"...","kw":["...","...","..."],"src":"Gita 2.47","topic":"{topic}"}}]}}"""
+{{"pairs":[{{"q":"...","a":"...","a_hi":"...","a_gu":"...","kw":["...","...","..."],"src":"Gita 2.47","topic":"{topic}"}}]}}"""
 
 RISK = re.compile(r"you will die|will die (at|by|in)|you have (cancer|a disease)|"
                   r"diagnos(e|ed|is) you|buy (shares|stock)|lottery|guaranteed|"
@@ -140,8 +161,16 @@ def main():
     print(f"  corpus starts at {len(corpus)} rows")
 
     added, rejects = 0, {}
-    day = len(corpus) // max(PER_RUN, 1)
-    topics = [TOPICS[(day * 3 + i) % len(TOPICS)] for i in range((PER_RUN // BATCH) + 1)]
+    # Choose by deficit, not round-robin. A static rotation keeps feeding whichever topic
+    # it lands on; counting what each topic already holds means the empty areas get served
+    # first and a topic that is already dense stops being picked.
+    counts = {}
+    for r in corpus:
+        t = r.get("topic", "")
+        counts[t] = counts.get(t, 0) + 1
+    ranked = sorted(TOPICS, key=lambda t: counts.get(t, 0))
+    need = (PER_RUN // BATCH) + 1
+    topics = ranked[:need]
 
     for topic in topics:
         if added >= PER_RUN:
@@ -160,6 +189,9 @@ def main():
             if str(row["q"]).lower() in seen_q:
                 rejects["duplicate"] = rejects.get("duplicate", 0) + 1
                 continue
+            for k in ("a_hi", "a_gu"):
+                if not isinstance(row.get(k), str) or len(row[k]) < 60:
+                    row.pop(k, None)
             row["added"] = __import__("datetime").date.today().isoformat()
             corpus.append(row)
             seen_q.add(str(row["q"]).lower())
@@ -171,10 +203,12 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with open(CSVF, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["added", "topic", "question", "answer", "keywords", "source"])
+        w.writerow(["added", "topic", "question", "answer", "answer_hi", "answer_gu",
+                    "keywords", "source"])
         for r in corpus:
             w.writerow([r.get("added", ""), r.get("topic", ""), r.get("q", ""),
-                        r.get("a", ""), ", ".join(r.get("kw", [])), r.get("src", "")])
+                        r.get("a", ""), r.get("a_hi", ""), r.get("a_gu", ""),
+                        ", ".join(r.get("kw", [])), r.get("src", "")])
 
     print(f"  added {added} this run · corpus now {len(corpus)}")
     if rejects:
