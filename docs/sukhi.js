@@ -662,6 +662,7 @@
 
   function boot() {
     loadQA();
+    setTimeout(function () { loadScriptures(function () {}); }, 1500);
     var tries = 0;
     var iv = setInterval(function () {
       if (el('shastra') || el('jyotish')) { attach(); clearInterval(iv); }
@@ -671,6 +672,42 @@
   }
 
   /* The floating button mounts this into its own panel. */
+
+  /* ---------------------------------------------------------- scripture search
+     Asli kitaabon mein dhoondhta hai. Ye "seekhna" nahi hai - ye retrieval hai, aur
+     ismein ek fayda hai: jawab text se aata hai, kisi ke banaye summary se nahi, aur
+     reference saath aata hai taaki reader khud check kar sake.
+
+     Index 861 KB ka hai, isliye sirf pehli baar load hota hai. */
+  var SC = null, scLoading = false;
+
+  function loadScriptures(cb) {
+    if (SC) { cb(); return; }
+    if (scLoading) return;
+    scLoading = true;
+    fetch('data/scripture-index.json', { cache: 'default' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { SC = d; scLoading = false; cb(); })
+      .catch(function () { scLoading = false; });
+  }
+
+  function searchScriptures(text, limit) {
+    if (!SC || !SC.passages) return [];
+    var words = String(text).toLowerCase().match(/[a-z]{4,}/g) || [];
+    var score = {};
+    words.forEach(function (w) {
+      var ids = SC.keys[w];
+      if (!ids) return;
+      // rare words count for more: a key pointing at few passages is more specific
+      var weight = 1 / Math.log(2 + ids.length);
+      ids.forEach(function (id) { score[id] = (score[id] || 0) + weight; });
+    });
+    return Object.keys(score)
+      .map(function (id) { return { id: +id, s: score[id] }; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .slice(0, limit || 2)
+      .map(function (x) { return SC.passages[x.id]; });
+  }
 
   /* Headless answer. The new shell owns the composer, so this only needs to turn a
      message into the block that goes above it. Crisis first, then Q&A, then theme. */
@@ -682,6 +719,17 @@
         '<div style="margin-top:10px;font-size:11.5px;color:#7a7a7a;padding:8px 10px;' +
         'background:#faf8fd;border-radius:8px">Answered from this site\u2019s own notes. ' +
         'Not a prediction, and not a substitute for a person qualified to help.</div>';
+    }
+    // Kitaabon mein dekho. Sirf tab jab match theek ho - kamzor match par theme behtar hai.
+    var hits = searchScriptures(v, 1);
+    if (hits.length) {
+      var h = hits[0];
+      var body = h.t.length > 520 ? h.t.slice(0, 520).replace(/\s+\S*$/, '') + '\u2026' : h.t;
+      return '<div style="font-size:13.5px;line-height:1.75;white-space:pre-wrap">' +
+        esc(body) + '</div>' +
+        '<div style="margin-top:10px;font-size:11.5px;color:#7a7a7a;padding:8px 10px;' +
+        'background:#faf8fd;border-radius:8px">From ' + esc(h.s) +
+        ' \u2014 public-domain translation. Read the full text in the Scriptures card.</div>';
     }
     return answer(detectTheme(v));
   }
