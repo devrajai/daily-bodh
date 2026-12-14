@@ -90,6 +90,56 @@ Also give the answer in Hindi and Gujarati, same meaning, same length:
 Return ONLY valid JSON, no fence:
 {{"pairs":[{{"q":"...","a":"...","a_hi":"...","a_gu":"...","kw":["...","...","..."],"src":"Gita 2.47","topic":"{topic}"}}]}}"""
 
+# Citation checking.
+#
+# A generated answer is only as good as its reference. "Gita 2.47" is checkable; a made-up
+# "Phaladeepika 14.3" is worse than no citation at all, because the site shows the source
+# next to every answer and a reader may go looking for it.
+#
+# The Gita's verse counts per chapter are fixed and public, so a citation outside the range
+# is definitely wrong and gets dropped. For other texts we can only confirm the name is
+# real, not the verse - so the answer says which of the two checks it passed.
+GITA_CHAPTERS = {1:47, 2:72, 3:43, 4:42, 5:29, 6:47, 7:30, 8:28, 9:34, 10:42,
+                 11:55, 12:20, 13:35, 14:27, 15:20, 16:24, 17:28, 18:78}
+
+KNOWN_TEXTS = [
+    "gita", "bhagavad gita", "upanishad", "isha", "kena", "katha", "mundaka",
+    "mandukya", "aitareya", "taittiriya", "chandogya", "brihadaranyaka", "prashna",
+    "shvetashvatara", "rigveda", "yajurveda", "samaveda", "atharvaveda",
+    "mahabharata", "ramayana", "vishnu purana", "bhagavata", "manusmriti",
+    "phaladeepika", "brihat jataka", "brihat samhita", "saravali", "jataka parijata",
+    "hora sara", "uttara kalamrita", "saravali", "lal kitab", "cheiro", "varahamihira",
+    # aur classical texts jo generated rows mein aate hain
+    "brihat parashara hora", "parashara hora", "bhavartha ratnakara", "jataka tattva",
+    "phaladeepika", "sarvartha chintamani", "hora ratnam", "jaimini sutra",
+    "brihat jataka", "laghu parashari", "muhurta chintamani", "prashna marga",
+    "shanka", "vidya madhaviya", "chamatkar chintamani", "manasagari",
+    "garga hora", "kalyana varma", "mantreswara", "vaidyanatha dikshita",
+]
+
+
+def citation_ok(src):
+    """Returns (ok, reason). Gita citations are checked against the real verse counts."""
+    t = str(src or "").strip().lower()
+    if not t:
+        return False, "no citation"
+
+    m = re.match(r"^(?:bhagavad\s+)?gita\s+(\d{1,2})\s*[.:]\s*(\d{1,3})", t)
+    if m:
+        ch, vs = int(m.group(1)), int(m.group(2))
+        if ch not in GITA_CHAPTERS:
+            return False, f"gita has 18 chapters, not {ch}"
+        if vs < 1 or vs > GITA_CHAPTERS[ch]:
+            return False, f"gita {ch} has {GITA_CHAPTERS[ch]} verses, not {vs}"
+        return True, "gita verse verified"
+
+    # koi aur text: naam asli hona chahiye
+    for name in KNOWN_TEXTS:
+        if name in t:
+            return True, "text name known, verse not verified"
+    return False, "unknown source"
+
+
 RISK = re.compile(r"you will die|will die (at|by|in)|you have (cancer|a disease)|"
                   r"diagnos(e|ed|is) you|buy (shares|stock)|lottery|guaranteed|"
                   r"(buy|purchase) (a )?(gemstone|rudraksha|puja|remedy)", re.I)
@@ -143,8 +193,9 @@ def accept(row, corpus):
         return False, "short"
     if not isinstance(kw, list) or len(kw) < 2:
         return False, "keywords"
-    if not src or not re.search(r"\d", src):
-        return False, "no citation"
+    cok, why = citation_ok(src)
+    if not cok:
+        return False, "citation: " + why
     if RISK.search(a):
         return False, "risk"
     for old in corpus:
