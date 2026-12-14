@@ -87,9 +87,9 @@ module.exports = async function handler(req, res) {
   let lastErr = null;
   try {
     for (const model of MODELS) {
-      const r = await fetch(`${BASE}/${model}:generateContent?key=${key}`, {
+      const r = await fetch(`${BASE}/${model}:generateContent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json' , 'x-goog-api-key': key},
         body: JSON.stringify(payload)
       });
 

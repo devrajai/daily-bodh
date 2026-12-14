@@ -55,10 +55,10 @@ def call(prompt):
         "generationConfig": {"temperature": 0.8, "maxOutputTokens": 4096},
     }).encode()
     for m in MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={KEY}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         try:
             req = urllib.request.Request(url, data=payload,
-                                         headers={"Content-Type": "application/json"})
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
             with urllib.request.urlopen(req, timeout=90) as r:
                 d = json.loads(r.read())
             txt = d["candidates"][0]["content"]["parts"][0]["text"]

@@ -9,6 +9,21 @@ const scriptMatch = indexHtml.match(/<script>([\s\S]*?)<\/script>/);
 const inlineScript = scriptMatch ? scriptMatch[1] : '';
 
 const combinedSrc = `
+// The page's own script expects a browser. These stubs let it run under Node so the
+// pure functions can be tested without a headless browser. Without them the suite dies
+// with "document is not defined" before a single assertion runs.
+const document = {
+  addEventListener(){}, getElementById(){ return null; },
+  querySelector(){ return null; }, querySelectorAll(){ return []; },
+  createElement(){ return { style:{}, addEventListener(){}, appendChild(){}, setAttribute(){} }; },
+  body:{ appendChild(){} }, head:{ appendChild(){} }
+};
+const window = {
+  addEventListener(){}, removeEventListener(){},
+  location:{ hash:'', search:'' },
+  localStorage:{ getItem(){ return null; }, setItem(){} },
+  matchMedia(){ return { matches:false, addEventListener(){} }; }
+};
 const atob = str => Buffer.from(str, 'base64').toString('binary');
 const $ = () => ({ innerHTML: '', querySelectorAll: () => [], dataset: {} });
 const data = async () => ({});
