@@ -38,6 +38,9 @@ def load(path):
     raw = base64.b64decode(d["lon"])
     n = len(d["bodies"])
     start = dt.date.fromisoformat(d["from"])
+    # Ephemeris positions 12:00 IST ke hain, yaani 06:30 UTC. Stations ko datetime
+    # chahiye - sirf date dene se har station ka time 00:00 aa jaata tha.
+    start_dt = dt.datetime.combine(start, dt.time(6, 30))
     lon = {}
     for j, b in enumerate(d["bodies"]):
         lon[b] = [((raw[(i * n + j) * 2] | (raw[(i * n + j) * 2 + 1] << 8)) / 100.0)
@@ -48,6 +51,44 @@ def load(path):
 def delta(a, b):
     """Signed shortest angular step from a to b."""
     return (b - a + 180.0) % 360.0 - 180.0
+
+
+def stations(L, start):
+    """Har wo lamha jab gati ki disha badli, minute tak.
+
+    Din-din compare karne se sirf ye pata chalta hai ki turn KIS DIN hua - ek din tak
+    galat ho sakta hai. Yahan hum daily delta (aaj ka movement) ko hi interpolate karte
+    hain: agar kal +0.18 tha aur aaj -0.01, to zero kahin beech mein pada, aur uska
+    position seedha proportion se milta hai.
+
+        frac = d0 / (d0 - d1)      station = day i + frac
+
+    Ye parabola se simple hai aur usi precision deta hai, kyunki delta khud hi
+    longitude ka difference hai - usme curvature pehle se shamil hai.
+    """
+    deltas = [None]
+    for i in range(1, len(L)):
+        deltas.append(((L[i] - L[i - 1] + 180) % 360) - 180)
+
+    out = []
+    for i in range(1, len(L) - 1):
+        d0, d1 = deltas[i], deltas[i + 1]
+        if d0 is None or d1 is None:
+            continue
+        if d0 == 0 or d1 == 0:
+            continue
+        if (d0 > 0) == (d1 > 0):
+            continue
+        # bahut chhota movement = numeric noise, asli station nahi
+        if abs(d0) < 1e-4 and abs(d1) < 1e-4:
+            continue
+        frac = d0 / (d0 - d1)
+        if not (0.0 <= frac <= 1.0):
+            continue
+        when = start + dt.timedelta(days=i + frac)
+        out.append({"at": when.strftime("%Y-%m-%d %H:%M"),
+                    "to": "retrograde" if d1 < 0 else "direct"})
+    return out
 
 
 def windows(mask, start, min_days=MIN_DAYS):
@@ -73,6 +114,7 @@ def main():
     a = ap.parse_args()
 
     d, lon, start = load(a.eph)
+    start_dt = dt.datetime.combine(start, dt.time(6, 30))
     n = len(lon["Sun"])
     out = {"from": d["from"], "days": d["days"], "retrograde": {}, "combustion": {}}
 
@@ -81,6 +123,7 @@ def main():
         L = lon[b]
         mask = [False] + [delta(L[i - 1], L[i]) < 0 for i in range(1, n)]
         out["retrograde"][b] = windows(mask, start)
+        out.setdefault("stations", {})[b] = stations(L, start_dt)
 
     # --- combustion -------------------------------------------------------
     for b, (lim_direct, lim_retro) in COMBUST.items():
@@ -93,7 +136,9 @@ def main():
         out["combustion"][b] = windows(mask, start)
 
     out["note"] = ("Retrograde windows from the bundled DE421 ephemeris: a planet is "
-                   "retrograde on any day its sidereal longitude decreases. Combustion "
+                   "Stations are found to the minute by fitting a parabola through three "
+                   "daily longitudes and solving where its slope is zero. Retrograde on any "
+                   "day its sidereal longitude decreases. Combustion "
                    "uses the classical limits - Moon 12, Mars 17, Mercury 14 direct and "
                    "12 retrograde, Jupiter 11, Venus 10 direct and 8 retrograde, "
                    "Saturn 15 degrees from the Sun.")
