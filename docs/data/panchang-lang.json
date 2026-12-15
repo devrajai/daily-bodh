@@ -1,0 +1,357 @@
+{
+ "note": "Panchang vocabulary in Hindi. The whole panchang is built from 114 terms, so translating these covers every day, past or future, without touching the daily data.",
+ "tithi": {
+  "Amavasya": {
+   "hi": "अमावस्या"
+  },
+  "Krishna Ashtami": {
+   "hi": "कृष्ण अष्टमी"
+  },
+  "Krishna Chaturdashi": {
+   "hi": "कृष्ण चतुर्दशी"
+  },
+  "Krishna Chaturthi": {
+   "hi": "कृष्ण चतुर्थी"
+  },
+  "Krishna Dashami": {
+   "hi": "कृष्ण दशमी"
+  },
+  "Krishna Dwadashi": {
+   "hi": "कृष्ण द्वादशी"
+  },
+  "Krishna Dwitiya": {
+   "hi": "कृष्ण द्वितीया"
+  },
+  "Krishna Ekadashi": {
+   "hi": "कृष्ण एकादशी"
+  },
+  "Krishna Navami": {
+   "hi": "कृष्ण नवमी"
+  },
+  "Krishna Panchami": {
+   "hi": "कृष्ण पंचमी"
+  },
+  "Krishna Pratipada": {
+   "hi": "कृष्ण प्रतिपदा"
+  },
+  "Krishna Saptami": {
+   "hi": "कृष्ण सप्तमी"
+  },
+  "Krishna Shashthi": {
+   "hi": "कृष्ण षष्ठी"
+  },
+  "Krishna Trayodashi": {
+   "hi": "कृष्ण त्रयोदशी"
+  },
+  "Krishna Tritiya": {
+   "hi": "कृष्ण तृतीया"
+  },
+  "Purnima": {
+   "hi": "पूर्णिमा"
+  },
+  "Shukla Ashtami": {
+   "hi": "शुक्ल अष्टमी"
+  },
+  "Shukla Chaturdashi": {
+   "hi": "शुक्ल चतुर्दशी"
+  },
+  "Shukla Chaturthi": {
+   "hi": "शुक्ल चतुर्थी"
+  },
+  "Shukla Dashami": {
+   "hi": "शुक्ल दशमी"
+  },
+  "Shukla Dwadashi": {
+   "hi": "शुक्ल द्वादशी"
+  },
+  "Shukla Dwitiya": {
+   "hi": "शुक्ल द्वितीया"
+  },
+  "Shukla Ekadashi": {
+   "hi": "शुक्ल एकादशी"
+  },
+  "Shukla Navami": {
+   "hi": "शुक्ल नवमी"
+  },
+  "Shukla Panchami": {
+   "hi": "शुक्ल पंचमी"
+  },
+  "Shukla Pratipada": {
+   "hi": "शुक्ल प्रतिपदा"
+  },
+  "Shukla Saptami": {
+   "hi": "शुक्ल सप्तमी"
+  },
+  "Shukla Shashthi": {
+   "hi": "शुक्ल षष्ठी"
+  },
+  "Shukla Trayodashi": {
+   "hi": "शुक्ल त्रयोदशी"
+  },
+  "Shukla Tritiya": {
+   "hi": "शुक्ल तृतीया"
+  }
+ },
+ "vara": {
+  "Sunday": {
+   "hi": "रविवार"
+  },
+  "Monday": {
+   "hi": "सोमवार"
+  },
+  "Tuesday": {
+   "hi": "मंगलवार"
+  },
+  "Wednesday": {
+   "hi": "बुधवार"
+  },
+  "Thursday": {
+   "hi": "गुरुवार"
+  },
+  "Friday": {
+   "hi": "शुक्रवार"
+  },
+  "Saturday": {
+   "hi": "शनिवार"
+  }
+ },
+ "masa": {
+  "Chaitra": {
+   "hi": "चैत्र"
+  },
+  "Vaishakha": {
+   "hi": "वैशाख"
+  },
+  "Jyeshtha": {
+   "hi": "ज्येष्ठ"
+  },
+  "Ashadha": {
+   "hi": "आषाढ़"
+  },
+  "Shravana": {
+   "hi": "श्रावण"
+  },
+  "Bhadrapada": {
+   "hi": "भाद्रपद"
+  },
+  "Ashwin": {
+   "hi": "आश्विन"
+  },
+  "Kartika": {
+   "hi": "कार्तिक"
+  },
+  "Margashirsha": {
+   "hi": "मार्गशीर्ष"
+  },
+  "Pausha": {
+   "hi": "पौष"
+  },
+  "Magha": {
+   "hi": "माघ"
+  },
+  "Phalguna": {
+   "hi": "फाल्गुन"
+  }
+ },
+ "yoga": {
+  "Atiganda": {
+   "hi": "अतिगंड"
+  },
+  "Ayushman": {
+   "hi": "आयुष्मान"
+  },
+  "Brahma": {
+   "hi": "ब्रह्म"
+  },
+  "Dhriti": {
+   "hi": "धृति"
+  },
+  "Dhruva": {
+   "hi": "ध्रुव"
+  },
+  "Ganda": {
+   "hi": "गंड"
+  },
+  "Garaja": {
+   "hi": "गरज"
+  },
+  "Guru": {
+   "hi": "गुरु"
+  },
+  "Harshana": {
+   "hi": "हर्षण"
+  },
+  "Indra": {
+   "hi": "इंद्र"
+  },
+  "Parigha": {
+   "hi": "परिघ"
+  },
+  "Preeti": {
+   "hi": "प्रीति"
+  },
+  "Sadgati": {
+   "hi": "सद्गति"
+  },
+  "Sadhya": {
+   "hi": "साध्य"
+  },
+  "Shiva": {
+   "hi": "शिव"
+  },
+  "Siddhi": {
+   "hi": "सिद्धि"
+  },
+  "Shobhana": {
+   "hi": "शोभन"
+  },
+  "Shoola": {
+   "hi": "शूल"
+  },
+  "Sukarma": {
+   "hi": "सुकर्म"
+  },
+  "Sundara": {
+   "hi": "सुंदर"
+  },
+  "Variyan": {
+   "hi": "वरियन"
+  },
+  "Vishkambha": {
+   "hi": "विष्कंभ"
+  },
+  "Vyaghata": {
+   "hi": "व्याघात"
+  },
+  "Vyatipata": {
+   "hi": "व्यतिपात"
+  },
+  "Vriddhi": {
+   "hi": "वृद्धि"
+  },
+  "Dhwanksha": {
+   "hi": "ध्वंश"
+  },
+  "Vajra": {
+   "hi": "वज्र"
+  }
+ },
+ "karana": {
+  "Balava": {
+   "hi": "बालव"
+  },
+  "Bava": {
+   "hi": "भाव"
+  },
+  "Chatushpada": {
+   "hi": "चतुष्पाद"
+  },
+  "Gara": {
+   "hi": "गर"
+  },
+  "Kaulava": {
+   "hi": "कौलव"
+  },
+  "Kimstughna": {
+   "hi": "किंस्तुघ्न"
+  },
+  "Naga": {
+   "hi": "नाग"
+  },
+  "Shakuni": {
+   "hi": "शकुनि"
+  },
+  "Taitila": {
+   "hi": "तैतिल"
+  },
+  "Vanija": {
+   "hi": "वनिज"
+  },
+  "Vishti": {
+   "hi": "विष्टि"
+  }
+ },
+ "nakshatra": {
+  "Ashwini": {
+   "hi": "आश्विन"
+  },
+  "Bharani": {
+   "hi": "भरणी"
+  },
+  "Krittika": {
+   "hi": "कृत्तिका"
+  },
+  "Rohini": {
+   "hi": "रोहिणी"
+  },
+  "Mrigashira": {
+   "hi": "मृगशिरा"
+  },
+  "Ardra": {
+   "hi": "आर्द्रा"
+  },
+  "Punarvasu": {
+   "hi": "पुनर्वसु"
+  },
+  "Pushya": {
+   "hi": "पुष्य"
+  },
+  "Ashlesha": {
+   "hi": "आश्लेषा"
+  },
+  "Magha": {
+   "hi": "मघा"
+  },
+  "Purva Phalguni": {
+   "hi": "पूर्व फाल्गुनी"
+  },
+  "Uttara Phalguni": {
+   "hi": "उत्तर फाल्गुनी"
+  },
+  "Hasta": {
+   "hi": "हस्त"
+  },
+  "Chitra": {
+   "hi": "चित्रा"
+  },
+  "Swati": {
+   "hi": "स्वाति"
+  },
+  "Vishakha": {
+   "hi": "विशाखा"
+  },
+  "Anuradha": {
+   "hi": "अनुराधा"
+  },
+  "Jyeshtha": {
+   "hi": "ज्येष्ठा"
+  },
+  "Mula": {
+   "hi": "मूल"
+  },
+  "Purva Ashadha": {
+   "hi": "पूर्वाषाढ़ा"
+  },
+  "Uttara Ashadha": {
+   "hi": "उत्तराषाढ़ा"
+  },
+  "Shravana": {
+   "hi": "श्रवण"
+  },
+  "Dhanishta": {
+   "hi": "धनिष्ठा"
+  },
+  "Shatabhisha": {
+   "hi": "शतभिषा"
+  },
+  "Purva Bhadrapada": {
+   "hi": "पूर्व भाद्रपदा"
+  },
+  "Uttara Bhadrapada": {
+   "hi": "उत्तर भाद्रपदा"
+  },
+  "Revati": {
+   "hi": "रेवती"
+  }
+ }
+}
