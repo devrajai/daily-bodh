@@ -204,6 +204,53 @@ def accept(row, corpus):
     return True, "ok"
 
 
+SITE_QA = "docs/data/sukhi-qa.json"
+
+
+def merge_into_site(corpus):
+    """Verified corpus rows ko sukh-qa.json mein daalo, jo browser padhta hai.
+
+    Sirf wo rows jaate hain jinme English answer hai. Hindi/Gujarati ho to saath jaate
+    hain, warna English hi rehta hai. Pehle se maujood id chhod di jaati hai.
+    """
+    if not os.path.exists(SITE_QA):
+        return 0
+    site = json.load(open(SITE_QA, encoding="utf-8"))
+    pairs = site.setdefault("pairs", [])
+    have = {p.get("id") for p in pairs}
+
+    added = 0
+    for r in corpus:
+        q = str(r.get("q", "")).strip()
+        a = str(r.get("a", "")).strip()
+        if not q or not a:
+            continue
+        pid = "gen_" + re.sub(r"[^a-z0-9]+", "_", q.lower())[:48].strip("_")
+        if pid in have:
+            continue
+        amap = {"en": a}
+        for lg, key in (("hi", "a_hi"), ("gu", "a_gu")):
+            v = str(r.get(key, "")).strip()
+            if len(v) >= 60:
+                amap[lg] = v
+        pairs.append({
+            "id": pid,
+            "cat": r.get("topic", "Generated")[:60],
+            "kw": [k.lower() for k in r.get("kw", []) if isinstance(k, str)][:12],
+            "q": {"en": q},
+            "a": amap,
+            "src": r.get("src", ""),
+        })
+        have.add(pid)
+        added += 1
+
+    if added:
+        with open(SITE_QA + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(site, f, ensure_ascii=False, indent=1)
+        os.replace(SITE_QA + ".tmp", SITE_QA)
+    return len(pairs)
+
+
 def main():
     if not KEY:
         print("no GEMINI_API_KEY"); return 1
@@ -261,7 +308,12 @@ def main():
                         r.get("a", ""), r.get("a_hi", ""), r.get("a_gu", ""),
                         ", ".join(r.get("kw", [])), r.get("src", "")])
 
-    print(f"  added {added} this run · corpus now {len(corpus)}")
+    # ---- merge into the file the site actually reads -------------------
+    # Ye step pehle missing tha: generator qa-corpus.jsonl likhta tha, par page sirf
+    # sukh-qa.json padhta hai - to 114 generated rows kabhi site tak pahunche hi nahi.
+    merged = merge_into_site(corpus)
+
+    print(f"  added {added} this run · corpus now {len(corpus)} · site now {merged} pairs")
     if rejects:
         print("  rejected:", ", ".join(f"{k}={v}" for k, v in rejects.items()))
     return 0

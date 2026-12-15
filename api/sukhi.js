@@ -44,6 +44,34 @@ Hard limits:
 - If the message is not about a personal difficulty, say what you are for and invite them to write what is on their mind.
 - Never mention that you are Gemini, Google, or a language model. You are Sukhi.`;
 
+/* Self-harm guard, checked BEFORE the model is called.
+
+   The system prompt already tells the model what to do, but a prompt is an instruction,
+   not a guarantee - a model can ignore it, get cut off, or answer off-tone. This runs
+   first, on the raw message, and returns the helplines without ever reaching Gemini.
+   A person in distress should not be waiting on a network round trip either. */
+const CRISIS_WORDS = [
+  'kill myself', 'killing myself', 'end my life', 'end it all', 'want to die',
+  'wanna die', 'suicide', 'suicidal', 'self harm', 'self-harm', 'hurt myself',
+  'cut myself', 'no reason to live', 'better off dead', 'marna chahta', 'marna chahti',
+  'jaan dena', 'atmahatya', 'khudkhushi'
+];
+
+const CRISIS_REPLY =
+  'I am sorry you are carrying this, and I am glad you wrote it down.\n\n' +
+  'Please talk to someone now, not later:\n' +
+  '  Tele-MANAS  14416  (Government of India, free, 24x7)\n' +
+  '  KIRAN       1800-599-0019\n' +
+  '  AASRA       +91-9820466726\n\n' +
+  'If you are in immediate danger, call 112.\n\n' +
+  'I am a reading aid built on old texts. I cannot hear you, remember you, or notice if ' +
+  'you are in danger - a person can. Please call one of those numbers.';
+
+function looksLikeCrisis(text) {
+  const t = String(text || '').toLowerCase();
+  return CRISIS_WORDS.some(w => t.includes(w));
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 

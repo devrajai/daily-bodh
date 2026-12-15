@@ -22,7 +22,7 @@
     "en": "Who are you and how can you help me?"
    },
    "a": {
-    "en": "I am Sukhi AI, your personal Vedic Jyotish, Numerology, Lal Kitab, Panchang, and Palmistry companion on Daily Bodh. I run directly in your browser without sending your private birth details to any external server. You can ask me about:\n- Vedic Astrology & History: Origins of Jyotish, Nakshatras, Yogas, and Doshas.\n- Vimshottari Mahadasha & Antardasha: Effects and remedies for Ketu, Shani, Rahu, Guru, Shukra, Surya, Chandra, Mangal, and Budha.\n- Numerology: Your Mulank (Driver 1–9), Bhagyank (Destiny 1–9), Lo Shu Grid, and Name vibrations.\n- 2027 Varshphal & Love Roadmap: Monthly High/Low periods, marriage timing, Sade Sati, and Lal Kitab precautions."
+    "en": "I am Sukhi, a scripture-grounded companion on Daily Bodh. Most of what I say comes from notes stored inside this page, so it works with no connection and nothing leaves your device. When the site is set up with a model, a question I cannot answer locally is sent to Google Gemini through this site's own server - never with your birth details, and never with anything that identifies you. You can ask me about Vedic astrology and its history, nakshatras, the nine grahas, dasha, Sade Sati, numerology, Lal Kitab, palmistry, panchang, Vastu, and what the Gita and Upanishads say about a difficulty you are facing. I describe what the tradition holds. I do not predict events, and I am not a doctor, lawyer or financial adviser."
    }
   },
   {
@@ -977,6 +977,1930 @@
     "hi": "वित्तीय ज्योतिष ग्रहों को मार्केट सेक्टर से जोड़ता है: सूर्य = PSU/गोल्ड, चंद्र = FMCG, मंगल = डिफेंस/मेटल/रियल्टी, बुध = IT/फिनटेक (बुध वक्री में उतार-चढ़ाव), गुरु = बैंकिंग/NBFC, शुक्र = ऑटो/लक्ज़री, शनि = ऑयल-गैस/इन्फ्रा, राहु = AI/क्रिप्टो। इसे हमेशा डेटा और रिस्क मैनेजमेंट के साथ ही उपयोग करें।",
     "gu": "નાણાકીય જ્યોતિષ ગ્રહોને બજારના સેક્ટર સાથે જોડે છે: સૂર્ય = PSU/સોનું, ચંદ્ર = FMCG, મંગળ = ડિફેન્સ/મેટલ/રિયલ્ટી, બુધ = IT/ફિનટેક (બુધ વક્રીમાં વધઘટ), ગુરુ = બેંકિંગ/NBFC, શુક્ર = ઓટો/લક્ઝરી, શનિ = ઓઈલ-ગેસ/ઈન્ફ્રા, રાહુ = AI/ક્રિપ્ટો. તેનો ઉપયોગ હંમેશા ડેટા અને રિસ્ક મેનેજમેન્ટ સાથે જ કરવો."
    }
+  },
+  {
+   "id": "gen_what_exactly_is_a_mahadasha_in_vedic_astrology",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "mahadasha",
+    "vedic astrology",
+    "planetary periods"
+   ],
+   "q": {
+    "en": "What exactly is a Mahadasha in Vedic astrology?"
+   },
+   "a": {
+    "en": "A Mahadasha is a major planetary period that dictates the timing of life events based on the Moon's position at birth. It governs the unfolding of karmic fruits over many years as described in the classical text Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_a_mahadasha_stay_the_same_throughout_my_lif",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "cycle",
+    "duration",
+    "planetary sequence"
+   ],
+   "q": {
+    "en": "Does a Mahadasha stay the same throughout my life?"
+   },
+   "a": {
+    "en": "No, a Mahadasha changes periodically throughout one's life. Each planet rules for a specific number of years, rotating in a set sequence that influences the individual's experiences, according to the teachings in Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_do_astrologers_read_the_effect_of_a_mahadash",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "interpretation",
+    "planetary strength",
+    "birth chart"
+   ],
+   "q": {
+    "en": "How do astrologers read the effect of a Mahadasha?"
+   },
+   "a": {
+    "en": "Astrologers analyze the planet's strength, its house placement, and its relationship with other planets in the birth chart. This assessment helps interpret the potential themes of that period, per the methodology in Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_my_mahadasha_define_my_entire_personality",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "personality",
+    "duty",
+    "karma"
+   ],
+   "q": {
+    "en": "Does my Mahadasha define my entire personality?"
+   },
+   "a": {
+    "en": "While a Mahadasha highlights specific themes, your core nature remains rooted in your actions and soul's duty. One focuses on performing their prescribed duty without attachment to the results, as taught in Gita 2.47."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_can_i_change_my_mahadasha_if_i_do_not_like_it",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "fixed cycles",
+    "attitude",
+    "detachment"
+   ],
+   "q": {
+    "en": "Can I change my Mahadasha if I do not like it?"
+   },
+   "a": {
+    "en": "The planetary periods are fixed by birth and cannot be altered. Vedic wisdom suggests focusing on one's own work rather than the outcome of these cycles, adhering to the principle of detached action found in Gita 2.47."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_does_the_mahadasha_planet_act_alone",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "aspects",
+    "house placement",
+    "interaction"
+   ],
+   "q": {
+    "en": "Does the Mahadasha planet act alone?"
+   },
+   "a": {
+    "en": "No, the planet acts in combination with the house it occupies and the aspects it receives from other planets. This complex interaction forms the basis of reading a chart's current phase, as noted in the classical text Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_vedic_astrology_view_the_transition_bet",
+   "cat": "what a mahadasha is and how it is read",
+   "kw": [
+    "transition",
+    "karmic lessons",
+    "shift"
+   ],
+   "q": {
+    "en": "How does Vedic astrology view the transition between Mahadashas?"
+   },
+   "a": {
+    "en": "Transitions are seen as shifts in the soul's focus as one moves from one karmic lesson to the next. One should continue to act according to their nature and duty throughout these changes, as stated in the wisdom of Gita 2.47."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_what_does_the_7th_house_indicate_in_my_horoscope",
+   "cat": "Generated",
+   "kw": [
+    "7th house",
+    "spouse",
+    "partnerships"
+   ],
+   "q": {
+    "en": "What does the 7th house indicate in my horoscope?"
+   },
+   "a": {
+    "en": "The 7th house represents the spouse, legal partnerships, and public dealings. It reflects the nature of our interactions with others as per Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_happens_if_a_malefic_planet_sits_in_the_7th",
+   "cat": "Generated",
+   "kw": [
+    "malefic",
+    "7th house",
+    "challenges"
+   ],
+   "q": {
+    "en": "What happens if a malefic planet sits in the 7th house?"
+   },
+   "a": {
+    "en": "Classical texts like Phaladeepika 6 suggest that malefic influences in the 7th house may introduce friction or challenges in interpersonal relations and marital balance."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_does_the_7th_house_say_about_my_social_life",
+   "cat": "Generated",
+   "kw": [
+    "social life",
+    "public image",
+    "7th house"
+   ],
+   "q": {
+    "en": "What does the 7th house say about my social life?"
+   },
+   "a": {
+    "en": "The 7th house signifies our public image and social interactions. It dictates how one relates to the world outside the self, as described in the text Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_role_does_the_lord_of_the_7th_house_play",
+   "cat": "Generated",
+   "kw": [
+    "lord",
+    "7th house",
+    "partnership"
+   ],
+   "q": {
+    "en": "What role does the lord of the 7th house play?"
+   },
+   "a": {
+    "en": "The lord of the 7th house carries the energy of the partner into the native's life. Its position reveals the quality of the partnership, per Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_is_the_actual_definition_of_sade_sati",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "saturn",
+    "moon",
+    "transit"
+   ],
+   "q": {
+    "en": "What is the actual definition of Sade Sati?"
+   },
+   "a": {
+    "en": "Sade Sati is the seven and a half year period when Saturn transits the sign before, during, and after the Moon sign. According to Phaladeepika 20, this transit influences the mental state and life circumstances."
+   },
+   "src": "Phaladeepika 20"
+  },
+  {
+   "id": "gen_does_sade_sati_always_bring_bad_luck",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "luck",
+    "saturn",
+    "karma"
+   ],
+   "q": {
+    "en": "Does Sade Sati always bring bad luck?"
+   },
+   "a": {
+    "en": "Traditional texts do not define Sade Sati as purely negative. Brihat Samhita 15 notes that Saturn's influence depends on the natal chart and the individual's karmic balance, affecting different areas of life."
+   },
+   "src": "Brihat Samhita 15"
+  },
+  {
+   "id": "gen_is_sade_sati_a_sign_that_my_life_is_over",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "life",
+    "transition",
+    "duty"
+   ],
+   "q": {
+    "en": "Is Sade Sati a sign that my life is over?"
+   },
+   "a": {
+    "en": "Sade Sati is a period of transition, not an end. The Bhagavad Gita 2.47 teaches that one has a right to action but not to the fruits, emphasizing focus on duty rather than fearing planetary cycles during this transit."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_does_everyone_experience_sade_sati_the_same_way",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "experience",
+    "natal chart",
+    "moon"
+   ],
+   "q": {
+    "en": "Does everyone experience Sade Sati the same way?"
+   },
+   "a": {
+    "en": "No, the impact varies based on the natal chart. As explained in Jataka Parijata 12, the strength of the Moon and the placement of Saturn determine how a person experiences the challenges of this seven-year cycle."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_does_sade_sati_mean_i_will_lose_my_job",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "job",
+    "career",
+    "saturn"
+   ],
+   "q": {
+    "en": "Does Sade Sati mean I will lose my job?"
+   },
+   "a": {
+    "en": "Sade Sati is not a cause for job loss. According to Phaladeepika 20, Saturn's transit brings changes in status or workload, requiring discipline and maturity to manage professional responsibilities effectively."
+   },
+   "src": "Phaladeepika 20"
+  },
+  {
+   "id": "gen_is_sade_sati_a_punishment_for_past_sins",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "punishment",
+    "karma",
+    "past deeds"
+   ],
+   "q": {
+    "en": "Is Sade Sati a punishment for past sins?"
+   },
+   "a": {
+    "en": "It is viewed as a period of karmic adjustment. Brihadaranyaka Upanishad 1.4 states that one becomes good by good action and bad by bad action, suggesting the transit reflects the fruits of one's own past deeds."
+   },
+   "src": "Brihadaranyaka Upanishad 1.4"
+  },
+  {
+   "id": "gen_does_sade_sati_affect_everyone_in_the_same_way",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "birth chart",
+    "horoscope",
+    "saturn"
+   ],
+   "q": {
+    "en": "Does Sade Sati affect everyone in the same way?"
+   },
+   "a": {
+    "en": "The effects depend on personal birth charts. As noted in Saravali 46, Saturn's transit interacts with the specific houses activated in the horoscope, creating unique experiences rather than a universal outcome."
+   },
+   "src": "Saravali 46"
+  },
+  {
+   "id": "gen_can_i_avoid_the_effects_of_sade_sati",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "avoid",
+    "equanimity",
+    "response"
+   ],
+   "q": {
+    "en": "Can I avoid the effects of Sade Sati?"
+   },
+   "a": {
+    "en": "One cannot avoid planetary motions, but one can manage the response. The Bhagavad Gita 2.47 advises equanimity in success and failure, which is the traditional approach to navigating difficult periods like Sade Sati."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_does_sade_sati_mean_constant_struggle",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "struggle",
+    "growth",
+    "patience"
+   ],
+   "q": {
+    "en": "Does Sade Sati mean constant struggle?"
+   },
+   "a": {
+    "en": "It is a time for introspection. Phaladeepika 20 suggests that Saturn demands hard work and patience, which may feel like a struggle but often leads to personal growth and stability in the long run."
+   },
+   "src": "Phaladeepika 20"
+  },
+  {
+   "id": "gen_is_sade_sati_the_most_feared_period_in_astrology",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "feared",
+    "transit",
+    "character"
+   ],
+   "q": {
+    "en": "Is Sade Sati the most feared period in astrology?"
+   },
+   "a": {
+    "en": "While often viewed with concern, it is simply a transit. Brihat Samhita 15 describes it as a cycle of Saturn that tests character, emphasizing that the outcome is linked to the individual's inherent nature."
+   },
+   "src": "Brihat Samhita 15"
+  },
+  {
+   "id": "gen_what_does_the_7th_house_reveal_about_my_spouse",
+   "cat": "Generated",
+   "kw": [
+    "spouse",
+    "marriage",
+    "partner"
+   ],
+   "q": {
+    "en": "What does the 7th house reveal about my spouse?"
+   },
+   "a": {
+    "en": "The 7th house signifies the character, nature, and personality of the life partner. According to Phaladeepika 6, it governs the spouse and the nature of the marital union between two individuals."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_7th_house_show_how_i_get_along_with_my",
+   "cat": "Generated",
+   "kw": [
+    "business",
+    "partnership",
+    "alliances"
+   ],
+   "q": {
+    "en": "Does the 7th house show how I get along with my business partner?"
+   },
+   "a": {
+    "en": "Yes, the 7th house represents all types of partnerships, including professional ones. Brihat Parashara Hora Shastra 16 explains it governs alliances and public dealings outside the home."
+   },
+   "src": "Brihat Parashara Hora Shastra 16"
+  },
+  {
+   "id": "gen_what_determines_the_quality_of_my_relationship_i",
+   "cat": "Generated",
+   "kw": [
+    "compatibility",
+    "harmony",
+    "relationship"
+   ],
+   "q": {
+    "en": "What determines the quality of my relationship in astrology?"
+   },
+   "a": {
+    "en": "The condition of the 7th house and its lord indicates the harmony in a relationship. Jataka Parijata 12 states that the strength of this house reflects the mutual compatibility between partners."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_can_the_7th_house_show_if_i_will_have_a_balanced",
+   "cat": "Generated",
+   "kw": [
+    "balance",
+    "duality",
+    "union"
+   ],
+   "q": {
+    "en": "Can the 7th house show if I will have a balanced life?"
+   },
+   "a": {
+    "en": "The 7th house relates to the balance between self and others. As noted in Brihadaranyaka Upanishad 1.4, the union of dualities is essential for completeness, which the 7th house reflects."
+   },
+   "src": "Brihadaranyaka Upanishad 1.4"
+  },
+  {
+   "id": "gen_how_does_the_7th_house_affect_my_social_interact",
+   "cat": "Generated",
+   "kw": [
+    "social",
+    "public",
+    "reputation"
+   ],
+   "q": {
+    "en": "How does the 7th house affect my social interactions?"
+   },
+   "a": {
+    "en": "The 7th house indicates how one engages with the public and open enemies. According to Phaladeepika 6, this house reveals the nature of one's interactions and public reputation in society."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_7th_house_influence_how_i_treat_my_part",
+   "cat": "Generated",
+   "kw": [
+    "duty",
+    "cooperation",
+    "approach"
+   ],
+   "q": {
+    "en": "Does the 7th house influence how I treat my partner?"
+   },
+   "a": {
+    "en": "It influences the approach to partnership and cooperation. Gita 2.47 suggests that focusing on duty rather than outcomes promotes stable relationships, a principle often linked to 7th house house analysis."
+   },
+   "src": "Gita 2.47"
+  },
+  {
+   "id": "gen_what_does_a_strong_7th_house_lord_mean_for_a_par",
+   "cat": "Generated",
+   "kw": [
+    "lord",
+    "stability",
+    "agreements"
+   ],
+   "q": {
+    "en": "What does a strong 7th house lord mean for a partnership?"
+   },
+   "a": {
+    "en": "A strong lord indicates clarity and stability in joint ventures. Brihat Parashara Hora Shastra 16 notes that the placement of the 7th lord determines the success of contractual agreements."
+   },
+   "src": "Brihat Parashara Hora Shastra 16"
+  },
+  {
+   "id": "gen_does_the_7th_house_show_the_temperament_of_my_fu",
+   "cat": "Generated",
+   "kw": [
+    "temperament",
+    "personality",
+    "spouse"
+   ],
+   "q": {
+    "en": "Does the 7th house show the temperament of my future spouse?"
+   },
+   "a": {
+    "en": "The planets situated in the 7th house describe the temperament of the partner. Jataka Parijata 12 suggests that the nature of these planets colors the personality traits of the spouse."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_is_the_7th_house_only_about_marriage",
+   "cat": "Generated",
+   "kw": [
+    "marriage",
+    "contracts",
+    "association"
+   ],
+   "q": {
+    "en": "Is the 7th house only about marriage?"
+   },
+   "a": {
+    "en": "No, it represents all significant others and public dealings. Phaladeepika 6 clarifies that it covers marital bonds, business contracts, and any formal legal association with another person."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_do_i_understand_my_role_in_a_partnership_via",
+   "cat": "Generated",
+   "kw": [
+    "self",
+    "interaction",
+    "role"
+   ],
+   "q": {
+    "en": "How do I understand my role in a partnership via the 7th house?"
+   },
+   "a": {
+    "en": "The 7th house reflects the projection of the self onto others. Brihadaranyaka Upanishad 1.4 emphasizes that self-realization occurs through interaction, which is the core of 7th house themes."
+   },
+   "src": "Brihadaranyaka Upanishad 1.4"
+  },
+  {
+   "id": "gen_is_sade_sati_always_a_bad_time",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "misfortune",
+    "discipline",
+    "growth"
+   ],
+   "q": {
+    "en": "Is Sade Sati always a bad time?"
+   },
+   "a": {
+    "en": "Vedic tradition views Sade Sati as a period of intense learning rather than pure misfortune. Brihat Samhita 15 notes that Saturn tests discipline and maturity, often leading to personal growth through significant life changes."
+   },
+   "src": "Brihat Samhita 15"
+  },
+  {
+   "id": "gen_will_sade_sati_cause_problems_in_my_family",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "family",
+    "karma",
+    "duties"
+   ],
+   "q": {
+    "en": "Will Sade Sati cause problems in my family?"
+   },
+   "a": {
+    "en": "While it can coincide with family changes, it is not a cause of inherent conflict. Jataka Parijata 12 states that Saturn acts as a judge, bringing karmic lessons to the forefront of household dynamics and personal duty."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_does_sade_sati_mean_i_will_be_unhappy_for_seven",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "unhappiness",
+    "reflection",
+    "stability"
+   ],
+   "q": {
+    "en": "Does Sade Sati mean I will be unhappy for seven years?"
+   },
+   "a": {
+    "en": "The period is not defined by constant unhappiness. The Bhavartha Ratnakara 5 suggests that the transit brings periods of deep reflection and hard work, which are necessary for long-term stability and character refinement."
+   },
+   "src": "Bhavartha Ratnakara 5"
+  },
+  {
+   "id": "gen_does_sade_sati_affect_everyone_in_the_world",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "global",
+    "personal",
+    "karmic"
+   ],
+   "q": {
+    "en": "Does Sade Sati affect everyone in the world?"
+   },
+   "a": {
+    "en": "Sade Sati is specific to the placement of the Moon in an individual's birth chart. Horasara 18 clarifies that the transit is a personal experience related to one's own karmic timeline rather than a global event."
+   },
+   "src": "Horasara 18"
+  },
+  {
+   "id": "gen_can_i_stop_sade_sati_from_happening",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "stop",
+    "transit",
+    "patience"
+   ],
+   "q": {
+    "en": "Can I stop Sade Sati from happening?"
+   },
+   "a": {
+    "en": "It is a cosmic transit that cannot be stopped. Prasna Marga 14 emphasizes that understanding the nature of the transit allows one to act with wisdom and patience, fulfilling duties without attachment to the results."
+   },
+   "src": "Prasna Marga 14"
+  },
+  {
+   "id": "gen_is_sade_sati_the_only_time_saturn_affects_me",
+   "cat": "what Sade Sati means and does not mean",
+   "kw": [
+    "saturn",
+    "influence",
+    "cycle"
+   ],
+   "q": {
+    "en": "Is Sade Sati the only time Saturn affects me?"
+   },
+   "a": {
+    "en": "Saturn influences life throughout all phases. As stated in Brihat Parashara Hora Shastra 3, Saturn's ongoing movement constantly impacts different houses, though Sade Sati is a unique, extended cycle of self-evaluation."
+   },
+   "src": "Brihat Parashara Hora Shastra 3"
+  },
+  {
+   "id": "gen_what_happens_if_my_planet_is_debilitated_in_the",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "debilitation",
+    "neech",
+    "strength"
+   ],
+   "q": {
+    "en": "What happens if my planet is debilitated in the birth chart?"
+   },
+   "a": {
+    "en": "A debilitated planet loses its inherent strength and capacity to manifest its natural results. According to Phaladeepika 6, such a planet acts like a person who is weak or suffering, often struggling to provide stable outcomes for the native."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_a_debilitated_planet_always_give_bad_result",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "neecha bhanga",
+    "strength",
+    "results"
+   ],
+   "q": {
+    "en": "Does a debilitated planet always give bad results?"
+   },
+   "a": {
+    "en": "Not necessarily. Brihat Parashara Hora Shastra 4 states that if a debilitated planet is aspected by its dispositor or the lord of its exaltation sign, it undergoes Neecha Bhanga, which restores its strength and improves its functioning."
+   },
+   "src": "Brihat Parashara Hora Shastra 4"
+  },
+  {
+   "id": "gen_what_is_the_role_of_the_dispositor_when_a_planet",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "dispositor",
+    "lord",
+    "strength"
+   ],
+   "q": {
+    "en": "What is the role of the dispositor when a planet is debilitated?"
+   },
+   "a": {
+    "en": "The dispositor is the lord of the sign where the weak planet sits. As per Saravali 4, if the dispositor is strong or placed in a quadrant from the Moon or Lagna, it helps stabilize the debilitated planet through its support."
+   },
+   "src": "Saravali 4"
+  },
+  {
+   "id": "gen_how_do_i_check_if_my_debilitated_planet_is_cance",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "cancellation",
+    "neecha bhanga",
+    "angle"
+   ],
+   "q": {
+    "en": "How do I check if my debilitated planet is cancelled?"
+   },
+   "a": {
+    "en": "Cancellation occurs through specific planetary placements. Phaladeepika 6 notes that if the lord of the sign occupied by the debilitated planet occupies an angle from the Moon or Lagna, the weakness is effectively neutralized."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_a_debilitated_planet_in_the_tenth_house_hav",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "kendra",
+    "tenth house",
+    "placement"
+   ],
+   "q": {
+    "en": "Does a debilitated planet in the tenth house have any special effect?"
+   },
+   "a": {
+    "en": "Placement in a Kendra house influences the planet's expression. Brihat Parashara Hora Shastra 4 suggests that even a weak planet in a quadrant can gain functional significance if its dispositor is well-placed in the chart."
+   },
+   "src": "Brihat Parashara Hora Shastra 4"
+  },
+  {
+   "id": "gen_what_if_the_lord_of_the_debilitated_planet_is_al",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "dispositor",
+    "weakness",
+    "results"
+   ],
+   "q": {
+    "en": "What if the lord of the debilitated planet is also weak?"
+   },
+   "a": {
+    "en": "If the dispositor is also debilitated, the support system for the planet fails. Saravali 4 explains that this double weakness diminishes the planet's ability to produce positive results and creates obstacles in its domain."
+   },
+   "src": "Saravali 4"
+  },
+  {
+   "id": "gen_does_being_in_the_navamsha_change_the_status_of",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "navamsha",
+    "exaltation",
+    "dignity"
+   ],
+   "q": {
+    "en": "Does being in the Navamsha change the status of a debilitated planet?"
+   },
+   "a": {
+    "en": "The Navamsha provides depth. Uttarakalamrita 1 states that if a planet is debilitated in the Rashi chart but exalted in the Navamsha, it regains lost dignity and operates with significantly more effectiveness and stability."
+   },
+   "src": "Uttarakalamrita 1"
+  },
+  {
+   "id": "gen_is_a_debilitated_planet_in_the_12th_house_worse",
+   "cat": "how to read a debilitated planet",
+   "kw": [
+    "12th house",
+    "dusthana",
+    "manifestation"
+   ],
+   "q": {
+    "en": "Is a debilitated planet in the 12th house worse than in others?"
+   },
+   "a": {
+    "en": "The 12th house represents loss. Phaladeepika 6 indicates that a debilitated planet here may struggle to express its qualities, as the house itself is a Dusthana, which often complicates the manifestation of planetary energy."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_does_it_mean_when_a_planet_is_retrograde_in",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "vakra",
+    "chesta bala",
+    "retrograde"
+   ],
+   "q": {
+    "en": "What does it mean when a planet is retrograde in Vedic astrology?"
+   },
+   "a": {
+    "en": "In Vedic astrology, a retrograde planet is known as Vakra. It is considered to possess extraordinary strength, or Chesta Bala, and acts with an intense, inward, or unconventional energy. Source: Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_are_retrograde_planets_considered_weak_in_the_ho",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "strength",
+    "vakra",
+    "horoscope"
+   ],
+   "q": {
+    "en": "Are retrograde planets considered weak in the horoscope?"
+   },
+   "a": {
+    "en": "Classical texts state that a retrograde planet is not weak but rather gains significant directional or positional strength. It behaves in a powerful and often unpredictable manner. Source: Brihat Parashara Hora Shastra 4."
+   },
+   "src": "Brihat Parashara Hora Shastra 4"
+  },
+  {
+   "id": "gen_how_does_a_planet_in_vakra_motion_affect_its_res",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "vakra",
+    "motion",
+    "influence"
+   ],
+   "q": {
+    "en": "How does a planet in Vakra motion affect its results?"
+   },
+   "a": {
+    "en": "A planet in retrograde motion is said to be exceptionally potent. It exerts a strong influence on the house it occupies and may produce results that differ from its usual nature. Source: Uttara Kalamrita 4."
+   },
+   "src": "Uttara Kalamrita 4"
+  },
+  {
+   "id": "gen_do_retrograde_planets_change_their_nature_accord",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "intensity",
+    "nature",
+    "direct"
+   ],
+   "q": {
+    "en": "Do retrograde planets change their nature according to tradition?"
+   },
+   "a": {
+    "en": "Traditional astrology views a retrograde planet as having increased intensity. It is believed to manifest its effects with more force and persistence than a direct planet. Source: Saravali 3."
+   },
+   "src": "Saravali 3"
+  },
+  {
+   "id": "gen_what_is_the_significance_of_a_retrograde_planet",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "birth chart",
+    "vakra graha",
+    "chesta bala"
+   ],
+   "q": {
+    "en": "What is the significance of a retrograde planet in a birth chart?"
+   },
+   "a": {
+    "en": "A retrograde planet, or Vakra Graha, is traditionally interpreted as having high Chesta Bala, which grants it the capacity to influence life events with greater vigor and depth. Source: Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_is_a_retrograde_planet_considered_malefic_or_ben",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "malefic",
+    "benefic",
+    "functional strength"
+   ],
+   "q": {
+    "en": "Is a retrograde planet considered malefic or benefic?"
+   },
+   "a": {
+    "en": "The classification depends on the planet's natural status, but its retrograde state is primarily seen as a boost to its overall functional strength, amplifying its inherent qualities. Source: Brihat Parashara Hora Shastra 4."
+   },
+   "src": "Brihat Parashara Hora Shastra 4"
+  },
+  {
+   "id": "gen_how_do_classical_texts_describe_the_strength_of",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "classical texts",
+    "chesta bala",
+    "operational strength"
+   ],
+   "q": {
+    "en": "How do classical texts describe the strength of a retrograde planet?"
+   },
+   "a": {
+    "en": "Classical works emphasize that retrograde planets acquire Chesta Bala, which is a measure of their operational strength, making them capable of delivering significant results. Source: Phaladeepika 6."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_retrograde_motion_imply_a_delay_in_results",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "delay",
+    "intensity",
+    "chesta bala"
+   ],
+   "q": {
+    "en": "Does retrograde motion imply a delay in results?"
+   },
+   "a": {
+    "en": "While modern interpretations vary, classical tradition focuses on the increased intensity and unconventional expression of the planet due to its heightened state of Chesta Bala. Source: Saravali 3."
+   },
+   "src": "Saravali 3"
+  },
+  {
+   "id": "gen_are_retrograde_planets_considered_to_be_in_a_spe",
+   "cat": "what a retrograde planet is traditionally taken to mean",
+   "kw": [
+    "special state",
+    "vakra",
+    "calculations"
+   ],
+   "q": {
+    "en": "Are retrograde planets considered to be in a special state?"
+   },
+   "a": {
+    "en": "Yes, they are considered to be in a state of Vakra, which signifies a unique operational mode. This state is recognized as a primary source of planetary strength in calculations. Source: Brihat Parashara Hora Shastra 4."
+   },
+   "src": "Brihat Parashara Hora Shastra 4"
+  },
+  {
+   "id": "gen_what_does_the_10th_house_represent_in_my_horosco",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "10th house",
+    "karma bhava",
+    "career"
+   ],
+   "q": {
+    "en": "What does the 10th house represent in my horoscope regarding my job?"
+   },
+   "a": {
+    "en": "The 10th house, known as Karma Bhava, signifies the nature of professional activities, status, and public reputation. As noted in Phaladeepika 6, it is the primary house governing one's career path and worldly achievements."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_10th_lord_show_what_kind_of_work_i_will",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "10th lord",
+    "profession",
+    "work field"
+   ],
+   "q": {
+    "en": "Does the 10th lord show what kind of work I will do?"
+   },
+   "a": {
+    "en": "Yes, the placement of the 10th lord indicates the field of work. According to Brihat Parashara Hora Shastra 25, the sign and house occupied by the lord of the 10th house provide essential clues about one's professional inclinations."
+   },
+   "src": "Brihat Parashara Hora Shastra 25"
+  },
+  {
+   "id": "gen_how_does_the_planet_sitting_in_the_10th_house_af",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "planets",
+    "authority",
+    "career"
+   ],
+   "q": {
+    "en": "How does the planet sitting in the 10th house affect my work life?"
+   },
+   "a": {
+    "en": "Planets in the 10th house influence professional choices. Jataka Parijata 8 explains that the nature of the planet occupying the 10th house colors the type of work and the level of authority one exerts in their career."
+   },
+   "src": "Jataka Parijata 8"
+  },
+  {
+   "id": "gen_is_the_10th_house_only_about_my_job_or_also_abou",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "status",
+    "reputation",
+    "public life"
+   ],
+   "q": {
+    "en": "Is the 10th house only about my job or also about my status?"
+   },
+   "a": {
+    "en": "The 10th house represents both professional duty and public standing. As stated in Saravali 28, this house reflects the honor and recognition an individual attains through their dedicated efforts in the social sphere."
+   },
+   "src": "Saravali 28"
+  },
+  {
+   "id": "gen_what_if_my_10th_lord_is_in_a_difficult_house",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "10th lord",
+    "stability",
+    "career"
+   ],
+   "q": {
+    "en": "What if my 10th lord is in a difficult house?"
+   },
+   "a": {
+    "en": "When the 10th lord occupies challenging houses, it indicates fluctuations in career stability. Uttarakalamrita 4 suggests that the strength of the 10th lord is central to determining the consistency of one's professional life."
+   },
+   "src": "Uttarakalamrita 4"
+  },
+  {
+   "id": "gen_does_the_10th_house_define_my_working_style",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "work style",
+    "duties",
+    "responsibilities"
+   ],
+   "q": {
+    "en": "Does the 10th house define my working style?"
+   },
+   "a": {
+    "en": "The 10th house reflects the approach one takes toward professional responsibilities. According to Bhavartha Ratnakara 5, the house influences how an individual executes their duties and manages their work environment."
+   },
+   "src": "Bhavartha Ratnakara 5"
+  },
+  {
+   "id": "gen_how_do_i_know_if_i_will_be_successful_in_busines",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "success",
+    "leadership",
+    "business"
+   ],
+   "q": {
+    "en": "How do I know if I will be successful in business or a job?"
+   },
+   "a": {
+    "en": "The 10th house lord's strength and planetary aspects indicate professional success. Phaladeepika 20 describes how the connections between the 10th lord and other houses determine the capacity for leadership and career growth."
+   },
+   "src": "Phaladeepika 20"
+  },
+  {
+   "id": "gen_can_the_10th_house_show_if_i_will_change_my_care",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "career change",
+    "transitions",
+    "10th lord"
+   ],
+   "q": {
+    "en": "Can the 10th house show if I will change my career?"
+   },
+   "a": {
+    "en": "Frequent changes in the 10th house lord's position or influence by movable signs can indicate shifts in career. Brihat Parashara Hora Shastra 40 notes that such planetary dynamics are linked to transitions in professional roles."
+   },
+   "src": "Brihat Parashara Hora Shastra 40"
+  },
+  {
+   "id": "gen_what_does_it_mean_if_my_10th_lord_is_connected_t",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "dharma-karma",
+    "rajayoga",
+    "career"
+   ],
+   "q": {
+    "en": "What does it mean if my 10th lord is connected to the 9th house?"
+   },
+   "a": {
+    "en": "A connection between the 9th and 10th lords creates a Dharma-Karma Rajayoga. As mentioned in Saravali 35, this alignment suggests a career path that is often aligned with one's principles, ethics, or higher purpose."
+   },
+   "src": "Saravali 35"
+  },
+  {
+   "id": "gen_does_the_10th_house_show_my_boss_or_my_subordina",
+   "cat": "how the 10th house and its lord describe work",
+   "kw": [
+    "authorities",
+    "work environment",
+    "subordinates"
+   ],
+   "q": {
+    "en": "Does the 10th house show my boss or my subordinates?"
+   },
+   "a": {
+    "en": "The 10th house primarily concerns one's own actions and status. However, Jataka Parijata 12 explains that the 10th house interactions reveal the nature of interactions with authorities and the general work environment."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_what_does_the_6th_house_represent_in_vedic_astro",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "6th house",
+    "health",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "What does the 6th house represent in Vedic astrology regarding my body?"
+   },
+   "a": {
+    "en": "The 6th house signifies the potential for imbalances or challenges to physical well-being. According to Phaladeepika 6, this house governs obstacles, enemies, and bodily afflictions that one might encounter in life.",
+    "hi": "छठा भाव शारीरिक असंतुलन की संभावना को दर्शाता है। फलदीपिका 6 के अनुसार, यह भाव बाधाओं, शत्रुओं और उन शारीरिक कष्टों को नियंत्रित करता है जिनका सामना व्यक्ति को जीवन में करना पड़ सकता है।",
+    "gu": "છઠ્ઠો ભાવ શારીરિક અસંતુલનની સંભાવના દર્શાવે છે. ફળદીપિકા 6 મુજબ, આ ભાવ અવરોધો, શત્રુઓ અને શારીરિક કષ્ટોને નિયંત્રિત કરે છે જેનો સામનો વ્યક્તિએ જીવનમાં કરવો પડી શકે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_can_the_6th_house_predict_specific_diseases_i_wi",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "disease",
+    "prediction",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Can the 6th house predict specific diseases I will get?"
+   },
+   "a": {
+    "en": "Astrology indicates tendencies rather than clinical outcomes. Phaladeepika 6 notes that the 6th house relates to the nature of physical strain, but it is not a substitute for professional medical diagnosis.",
+    "hi": "ज्योतिष नैदानिक परिणामों के बजाय प्रवृत्तियों को इंगित करता है। फलदीपिका 6 के अनुसार छठा भाव शारीरिक तनाव की प्रकृति से संबंधित है, लेकिन यह पेशेवर चिकित्सा निदान का विकल्प नहीं है।",
+    "gu": "જ્યોતિષ ક્લિનિકલ પરિણામોને બદલે વલણો દર્શાવે છે. ફળદીપિકા 6 મુજબ છઠ્ઠો ભાવ શારીરિક તણાવની પ્રકૃતિ સાથે સંબંધિત છે, પરંતુ તે વ્યાવસાયિક તબીબી નિદાનનો વિકલ્પ નથી."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_why_should_i_not_treat_the_6th_house_as_a_medica",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "medical report",
+    "limitation",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Why should I not treat the 6th house as a medical report?"
+   },
+   "a": {
+    "en": "The 6th house reflects planetary influences on constitution, not biological symptoms. As mentioned in Phaladeepika 6, astrology provides a symbolic map of life, not a clinical pathology report.",
+    "hi": "छठा भाव संविधान पर ग्रहों के प्रभाव को दर्शाता है, जैविक लक्षणों को नहीं। फलदीपिका 6 के अनुसार, ज्योतिष जीवन का प्रतीकात्मक मानचित्र प्रदान करता है, न कि नैदानिक विकृति विज्ञान की रिपोर्ट।",
+    "gu": "છઠ્ઠો ભાવ બંધારણ પર ગ્રહોની અસર દર્શાવે છે, જૈવિક લક્ષણો નહીં. ફળદીપિકા 6 મુજબ, જ્યોતિષ જીવનનો પ્રતીકાત્મક નકશો પૂરો પાડે છે, ન કે ક્લિનિકલ પેથોલોજી રિપોર્ટ."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_vedic_astrology_view_health_in_relation",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "horoscope",
+    "karma",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "How does Vedic astrology view health in relation to the horoscope?"
+   },
+   "a": {
+    "en": "Health is viewed as an interplay of karmic patterns. Phaladeepika 6 explains that the 6th house indicates areas of vulnerability, which serves as a guide for lifestyle rather than a medical verdict.",
+    "hi": "स्वास्थ्य को कर्म पैटर्न के परस्पर क्रिया के रूप में देखा जाता है। फलदीपिका 6 बताता है कि छठा भाव भेद्यता के क्षेत्रों को इंगित करता है, जो चिकित्सा निर्णय के बजाय जीवनशैली के लिए मार्गदर्शन करता है।",
+    "gu": "સ્વાસ્થ્યને કર્મના દાખલાઓની આંતરક્રિયા તરીકે જોવામાં આવે છે. ફળદીપિકા 6 સમજાવે છે કે છઠ્ઠો ભાવ નબળાઈના ક્ષેત્રો સૂચવે છે, જે તબીબી ચુકાદાને બદલે જીવનશૈલી માટે માર્ગદર્શન તરીકે કામ કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_can_the_6th_house_show_my_recovery_potential",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "recovery",
+    "effort",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Can the 6th house show my recovery potential?"
+   },
+   "a": {
+    "en": "The 6th house represents the effort required to resolve imbalances. Phaladeepika 6 indicates that this house governs the struggle against adversity, which implies the energy needed for recuperation.",
+    "hi": "छठा भाव असंतुलन को हल करने के लिए आवश्यक प्रयास का प्रतिनिधित्व करता है। फलदीपिका 6 इंगित करता है कि यह भाव प्रतिकूलता के खिलाफ संघर्ष को नियंत्रित करता है, जिसका अर्थ है स्वास्थ्य लाभ के लिए आवश्यक ऊर्जा।",
+    "gu": "છઠ્ઠો ભાવ અસંતુલનને ઉકેલવા માટે જરૂરી પ્રયાસનું પ્રતિનિધિત્વ કરે છે. ફળદીપિકા 6 સૂચવે છે કે આ ભાવ પ્રતિકૂળતા સામેના સંઘર્ષને નિયંત્રિત કરે છે, જેનો અર્થ છે સ્વાસ્થ્ય લાભ માટે જરૂરી ઉર્જા."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_should_i_rely_on_the_6th_house_to_make_decisions",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "medical advice",
+    "decision",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Should I rely on the 6th house to make decisions about my health?"
+   },
+   "a": {
+    "en": "One should prioritize expert medical advice over astrological interpretations. Phaladeepika 6 focuses on the symbolic nature of the 6th house, which is not intended to replace professional healthcare.",
+    "hi": "व्यक्ति को ज्योतिषीय व्याख्याओं के बजाय विशेषज्ञ चिकित्सा सलाह को प्राथमिकता देनी चाहिए। फलदीपिका 6 छठे भाव की प्रतीकात्मक प्रकृति पर केंद्रित है, जिसे पेशेवर स्वास्थ्य देखभाल की जगह नहीं लेना है।",
+    "gu": "વ્યક્તિએ જ્યોતિષીય અર્થઘટનોને બદલે નિષ્ણાત તબીબી સલાહને પ્રાથમિકતા આપવી જોઈએ. ફળદીપિકા 6 છઠ્ઠા ભાવની પ્રતીકાત્મક પ્રકૃતિ પર ધ્યાન કેન્દ્રિત કરે છે, જે વ્યાવસાયિક સ્વાસ્થ્ય સંભાળનું સ્થાન લેવા માટે નથી."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_the_6th_house_relate_to_daily_habits",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "habits",
+    "routine",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "How does the 6th house relate to daily habits?"
+   },
+   "a": {
+    "en": "The 6th house is linked to routine and discipline. Phaladeepika 6 describes this house as influencing how one handles daily work and duties, which directly impacts the maintenance of physical health.",
+    "hi": "छठा भाव दिनचर्या और अनुशासन से जुड़ा है। फलदीपिका 6 इस भाव को यह प्रभावित करने वाला बताता है कि व्यक्ति दैनिक कार्यों और कर्तव्यों को कैसे संभालता है, जो सीधे शारीरिक स्वास्थ्य के रखरखाव को प्रभावित करता है।",
+    "gu": "છઠ્ઠો ભાવ દિનચર્યા અને શિસ્ત સાથે જોડાયેલો છે. ફળદીપિકા 6 આ ભાવને એ રીતે પ્રભાવિત કરતો વર્ણવે છે કે વ્યક્તિ દૈનિક કાર્યો અને ફરજો કેવી રીતે સંભાળે છે, જે સીધી રીતે શારીરિક સ્વાસ્થ્યની જાળવણીને અસર કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_is_the_6th_house_only_about_negative_health_outc",
+   "cat": "what the 6th house says about health, and why it is not a di",
+   "kw": [
+    "resilience",
+    "obstacles",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Is the 6th house only about negative health outcomes?"
+   },
+   "a": {
+    "en": "No, it represents the management of obstacles. Phaladeepika 6 states that the 6th house indicates how one deals with the complexities of life, showing that it is about resilience, not just illness.",
+    "hi": "नहीं, यह बाधाओं के प्रबंधन का प्रतिनिधित्व करता है। फलदीपिका 6 बताता है कि छठा भाव यह दर्शाता है कि व्यक्ति जीवन की जटिलताओं से कैसे निपटता है, यह लचीलेपन के बारे में है, न कि केवल बीमारी के बारे में।",
+    "gu": "ના, તે અવરોધોના સંચાલનનું પ્રતિનિધિત્વ કરે છે. ફળદીપિકા 6 જણાવે છે કે છઠ્ઠો ભાવ તે દર્શાવે છે કે વ્યક્તિ જીવનની જટિલતાઓ સાથે કેવી રીતે કામ પાર પાડે છે, તે સ્થિતિસ્થાપકતા વિશે છે, માત્ર બીમારી વિશે નહીં."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_is_tithi_in_vedic_astrology",
+   "cat": "the five limbs of the panchang and what each one is used for",
+   "kw": [
+    "tithi",
+    "moon",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "What is Tithi in Vedic astrology?"
+   },
+   "a": {
+    "en": "Tithi is the lunar day representing the moon's phase relative to the sun. As per Phaladeepika, it is essential for calculating the strength of planetary influences and scheduling religious festivals or rites.",
+    "hi": "तिथि चंद्र दिवस है जो सूर्य के सापेक्ष चंद्रमा की स्थिति को दर्शाता है। फलदीपिका के अनुसार, यह ग्रहों के प्रभाव की शक्ति की गणना करने और धार्मिक त्योहारों या अनुष्ठानों को निर्धारित करने के लिए आवश्यक है।",
+    "gu": "તિથિ એ ચંદ્રનો દિવસ છે જે સૂર્યની સાપેક્ષમાં ચંદ્રની સ્થિતિ દર્શાવે છે. ફલદીપિકા મુજબ, તે ગ્રહોના પ્રભાવની શક્તિની ગણતરી કરવા અને ધાર્મિક તહેવારો કે વિધિઓનું આયોજન કરવા માટે ખૂબ જ મહત્વપૂર્ણ છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_does_the_5th_house_represent_regarding_chil",
+   "cat": "Generated",
+   "kw": [
+    "5th house",
+    "children",
+    "progeny"
+   ],
+   "q": {
+    "en": "What does the 5th house represent regarding children?"
+   },
+   "a": {
+    "en": "In Vedic astrology, the 5th house is the primary indicator of progeny. It reflects the karma related to children and the joy derived from them as per Phaladeepika 6.",
+    "hi": "वैदिक ज्योतिष में पंचम भाव संतान का मुख्य सूचक है। फलदीपिका 6 के अनुसार, यह संतान से संबंधित कर्म और उनसे प्राप्त होने वाले सुख को दर्शाता है।",
+    "gu": "વૈદિક જ્યોતિષમાં પાંચમું ઘર સંતાનનું મુખ્ય સૂચક છે. ફલદીપિકા 6 મુજબ, તે સંતાન સંબંધિત કર્મ અને તેમનાથી મળતા આનંદને દર્શાવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_5th_house_relate_to_producing_works_of",
+   "cat": "Generated",
+   "kw": [
+    "art",
+    "ideas",
+    "creativity"
+   ],
+   "q": {
+    "en": "Does the 5th house relate to producing works of art?"
+   },
+   "a": {
+    "en": "The 5th house relates to creative expression and the birth of ideas, which are considered spiritual children of the mind per the principles in Phaladeepika 6.",
+    "hi": "पंचम भाव रचनात्मक अभिव्यक्ति और विचारों के जन्म से संबंधित है, जिन्हें फलदीपिका 6 के सिद्धांतों के अनुसार मन की आध्यात्मिक संतान माना जाता है।",
+    "gu": "પાંચમું ઘર રચનાત્મક અભિવ્યક્તિ અને વિચારોના જન્મ સાથે સંબંધિત છે, જેને ફલદીપિકા 6 ના સિદ્ધાંતો મુજબ મનની આધ્યાત્મિક સંતાન માનવામાં આવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_5th_house_influence_hobbies_and_talents",
+   "cat": "Generated",
+   "kw": [
+    "hobbies",
+    "talents",
+    "joy"
+   ],
+   "q": {
+    "en": "Does the 5th house influence hobbies and talents?"
+   },
+   "a": {
+    "en": "Yes, it governs talents and hobbies as expressions of inner joy and creative spirit, which are rooted in Purva Punya per Phaladeepika 6.",
+    "hi": "हाँ, यह आंतरिक आनंद और रचनात्मक भावना की अभिव्यक्ति के रूप में प्रतिभा और शौक को नियंत्रित करता है, जो फलदीपिका 6 के अनुसार पूर्व पुण्य में निहित हैं।",
+    "gu": "હા, તે આંતરિક આનંદ અને રચનાત્મક ભાવનાની અભિવ્યક્તિ તરીકે પ્રતિભા અને શોખને નિયંત્રિત કરે છે, જે ફલદીપિકા 6 મુજબ પૂર્વ પુણ્યમાં રહેલા છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_is_the_role_of_the_4th_house_in_vedic_educa",
+   "cat": "what the 4th and 9th houses say about education",
+   "kw": [
+    "4th house",
+    "schooling",
+    "foundational knowledge"
+   ],
+   "q": {
+    "en": "What is the role of the 4th house in Vedic education?"
+   },
+   "a": {
+    "en": "The 4th house signifies formal school education and basic learning. Phaladeepika 6 states it governs academic pursuit, mental peace, and the foundation of knowledge required for a student's early growth.",
+    "hi": "चौथा भाव औपचारिक स्कूली शिक्षा और बुनियादी शिक्षा का प्रतीक है। फलदीपिका 6 के अनुसार, यह शैक्षणिक गतिविधियों, मानसिक शांति और छात्र के प्रारंभिक विकास के लिए आवश्यक ज्ञान की नींव को दर्शाता है।",
+    "gu": "ચોથું સ્થાન ઔપચારિક શાળાકીય શિક્ષણ અને પાયાના જ્ઞાનનું પ્રતીક છે. ફલદીપિકા 6 મુજબ, તે શૈક્ષણિક પ્રવૃત્તિઓ, માનસિક શાંતિ અને વિદ્યાર્થીના પ્રારંભિક વિકાસ માટે જરૂરી જ્ઞાનનો પાયો દર્શાવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_can_the_9th_house_indicate_research_or_doctoral",
+   "cat": "what the 4th and 9th houses say about education",
+   "kw": [
+    "research",
+    "scholarship",
+    "9th house"
+   ],
+   "q": {
+    "en": "Can the 9th house indicate research or doctoral studies?"
+   },
+   "a": {
+    "en": "The 9th house is linked to deep scholarship and research. Phaladeepika 6 suggests that this house governs the inclination toward higher wisdom and the pursuit of truth through deep academic investigation.",
+    "hi": "नौवां भाव गहरी विद्वता और शोध से जुड़ा है। फलदीपिका 6 का सुझाव है कि यह भाव उच्च ज्ञान की ओर झुकाव और गहरी शैक्षणिक जांच के माध्यम से सत्य की खोज करने की क्षमता को नियंत्रित करता है।",
+    "gu": "નવમું સ્થાન ઊંડા પાંડિત્ય અને સંશોધન સાથે જોડાયેલું છે. ફલદીપિકા 6 સૂચવે છે કે આ સ્થાન ઉચ્ચ જ્ઞાન તરફ ઝુકાવ અને ઊંડી શૈક્ષણિક તપાસ દ્વારા સત્યની શોધ કરવાની ક્ષમતાને નિયંત્રિત કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_the_4th_house_influence_school_environm",
+   "cat": "what the 4th and 9th houses say about education",
+   "kw": [
+    "environment",
+    "learning",
+    "4th house"
+   ],
+   "q": {
+    "en": "How does the 4th house influence school environment?"
+   },
+   "a": {
+    "en": "The 4th house governs the environment of learning. Phaladeepika 6 explains that it reflects the comfort and circumstances of a student, which are essential for academic concentration and progress.",
+    "hi": "चौथा भाव सीखने के वातावरण को नियंत्रित करता है। फलदीपिका 6 बताती है कि यह छात्र की सुख-सुविधाओं और परिस्थितियों को दर्शाता है, जो शैक्षणिक एकाग्रता और निरंतर प्रगति के लिए अत्यंत आवश्यक मानी जाती हैं।",
+    "gu": "ચોથું સ્થાન શીખવાના વાતાવરણને નિયંત્રિત કરે છે. ફલદીપિકા 6 સમજાવે છે કે તે વિદ્યાર્થીની સુખ-સુવિધાઓ અને સંજોગોને પ્રતિબિંબિત કરે છે, જે શૈક્ષણિક એકાગ્રતા અને પ્રગતિ માટે અત્યંત આવશ્યક માનવામાં આવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_4th_house_in_a_horoscope_represent_real",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "4th house",
+    "land",
+    "property"
+   ],
+   "q": {
+    "en": "Does the 4th house in a horoscope represent real estate and land ownership?"
+   },
+   "a": {
+    "en": "Yes, the 4th house is traditionally considered the primary indicator of land, buildings, and immovable property. According to Phaladeepika 6, this house signifies one's dwelling, fields, and general happiness related to property assets.",
+    "hi": "हाँ, चौथा भाव भूमि और संपत्ति का मुख्य कारक है। फलदीपिका 6 के अनुसार, यह घर निवास स्थान, कृषि भूमि और संपत्ति से जुड़ी सुख-सुविधाओं को दर्शाता है। यह ज्योतिष में अचल संपत्ति का आधार माना गया है।",
+    "gu": "હા, ચોથું ઘર જમીન અને મિલકતનું મુખ્ય કારક છે. ફલદીપિકા 6 મુજબ, આ ઘર નિવાસસ્થાન, ખેતીલાયક જમીન અને મિલકત સંબંધિત સુખ-સુવિધાઓ દર્શાવે છે. તે જ્યોતિષશાસ્ત્રમાં સ્થાવર મિલકતનો આધાર માનવામાં આવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_can_i_determine_if_i_will_own_a_vehicle_from_my",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "vehicle",
+    "4th house",
+    "conveyance"
+   ],
+   "q": {
+    "en": "Can I determine if I will own a vehicle from my 4th house?"
+   },
+   "a": {
+    "en": "Traditional texts link the 4th house to vehicles and conveyances. As noted in Brihat Parashara Hora Shastra 15, the strength of the 4th lord and planets placed in this house indicates the nature of one's ownership of vehicles.",
+    "hi": "पारंपरिक ग्रंथों में चौथा भाव वाहनों से संबंधित है। बृहत् पाराशर होरा शास्त्र 15 के अनुसार, चौथे भाव के स्वामी और इसमें स्थित ग्रहों की स्थिति व्यक्ति के वाहन सुख और स्वामित्व की प्रकृति को दर्शाती है।",
+    "gu": "પરંપરાગત ગ્રંથોમાં ચોથું ઘર વાહનો સાથે સંબંધિત છે. બૃહત્ પરાશર હોરા શાસ્ત્ર 15 મુજબ, ચોથા ભાવના સ્વામી અને તેમાં સ્થિત ગ્રહોની સ્થિતિ વ્યક્તિના વાહન સુખ અને માલિકીની પ્રકૃતિ દર્શાવે છે."
+   },
+   "src": "Brihat Parashara Hora Shastra 15"
+  },
+  {
+   "id": "gen_what_role_does_the_4th_lord_play_in_buying_a_hou",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "4th lord",
+    "home acquisition",
+    "property"
+   ],
+   "q": {
+    "en": "What role does the 4th lord play in buying a house?"
+   },
+   "a": {
+    "en": "The 4th lord is essential for matters concerning home acquisition. Saravali 35 mentions that the placement and strength of the 4th lord determine the ease and stability with which one gains property and domestic comforts.",
+    "hi": "घर खरीदने के मामले में चतुर्थेश महत्वपूर्ण है। सारावली 35 में उल्लेख है कि चतुर्थेश की स्थिति और बल यह निर्धारित करते हैं कि व्यक्ति को संपत्ति और घरेलू सुख-सुविधाएं कितनी आसानी और स्थिरता से प्राप्त होंगी।",
+    "gu": "ઘર ખરીદવાના મામલે ચતુર્થેશ મહત્વપૂર્ણ છે. સારાવલી 35 માં ઉલ્લેખ છે કે ચતુર્થેશની સ્થિતિ અને બળ એ નક્કી કરે છે કે વ્યક્તિને મિલકત અને ઘરેલું સુખ-સુવિધાઓ કેટલી સરળતા અને સ્થિરતાથી પ્રાપ્ત થશે."
+   },
+   "src": "Saravali 35"
+  },
+  {
+   "id": "gen_does_the_4th_house_indicate_luxury_vehicles",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "luxury vehicles",
+    "venus",
+    "4th house"
+   ],
+   "q": {
+    "en": "Does the 4th house indicate luxury vehicles?"
+   },
+   "a": {
+    "en": "While the 4th house relates to vehicles, luxury is often determined by the influence of Venus. According to Uttara Kalamrita 4, planets associated with the 4th house influence the quality and comfort level of one's transport.",
+    "hi": "चौथा भाव वाहनों से संबंधित है, लेकिन विलासिता अक्सर शुक्र के प्रभाव से तय होती है। उत्तर कालामृत 4 के अनुसार, चौथे भाव से जुड़े ग्रह व्यक्ति के परिवहन की गुणवत्ता और आराम के स्तर को प्रभावित करते हैं।",
+    "gu": "ચોથું ઘર વાહનો સાથે સંબંધિત છે, પરંતુ વૈભવ ઘણીવાર શુક્રના પ્રભાવથી નક્કી થાય છે. ઉત્તર કાલામૃત 4 મુજબ, ચોથા ઘર સાથે જોડાયેલા ગ્રહો વ્યક્તિના પરિવહનની ગુણવત્તા અને આરામના સ્તરને પ્રભાવિત કરે છે."
+   },
+   "src": "Uttara Kalamrita 4"
+  },
+  {
+   "id": "gen_can_the_4th_house_show_conflicts_regarding_prope",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "property disputes",
+    "4th house",
+    "malefic"
+   ],
+   "q": {
+    "en": "Can the 4th house show conflicts regarding property?"
+   },
+   "a": {
+    "en": "Malefic influences on the 4th house can indicate disputes. Phaladeepika 6 states that when the 4th house is afflicted by harsh planets, it may lead to complications or disagreements regarding one's land and house.",
+    "hi": "चौथे भाव पर पाप ग्रहों का प्रभाव विवाद दिखा सकता है। फलदीपिका 6 के अनुसार, जब चौथा भाव क्रूर ग्रहों से पीड़ित होता है, तो यह भूमि और घर से संबंधित जटिलताओं या असहमति की ओर ले जा सकता है।",
+    "gu": "ચોથા ઘર પર પાપ ગ્રહોનો પ્રભાવ વિવાદ દર્શાવી શકે છે. ફલદીપિકા 6 મુજબ, જ્યારે ચોથું ઘર ક્રૂર ગ્રહોથી પીડિત હોય, ત્યારે તે જમીન અને ઘર સંબંધિત જટિલતાઓ અથવા અસંમતિ તરફ દોરી શકે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_4th_house_represent_agricultural_land",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "agricultural land",
+    "fields",
+    "4th house"
+   ],
+   "q": {
+    "en": "Does the 4th house represent agricultural land?"
+   },
+   "a": {
+    "en": "Yes, agriculture and fields are governed by the 4th house. Brihat Parashara Hora Shastra 15 describes this house as the significator of fields, farms, and agricultural wealth, reflecting one's connection to the soil.",
+    "hi": "हाँ, कृषि और खेत चौथे भाव के अंतर्गत आते हैं। बृहत् पाराशर होरा शास्त्र 15 इस भाव को खेतों, फार्मों और कृषि संपदा का कारक बताता है, जो मिट्टी के साथ व्यक्ति के जुड़ाव को दर्शाता है।",
+    "gu": "હા, કૃષિ અને ખેતરો ચોથા ભાવ હેઠળ આવે છે. બૃહત્ પરાશર હોરા શાસ્ત્ર 15 આ ભાવને ખેતરો, ફાર્મ અને કૃષિ સંપત્તિના કારક તરીકે વર્ણવે છે, જે માટી સાથે વ્યક્તિના જોડાણને દર્શાવે છે."
+   },
+   "src": "Brihat Parashara Hora Shastra 15"
+  },
+  {
+   "id": "gen_what_does_a_strong_4th_house_signify_regarding_a",
+   "cat": "the 4th house and property, land and vehicles",
+   "kw": [
+    "strong 4th house",
+    "assets",
+    "accumulation"
+   ],
+   "q": {
+    "en": "What does a strong 4th house signify regarding assets?"
+   },
+   "a": {
+    "en": "A strong 4th house indicates the potential for acquiring substantial assets. Saravali 35 suggests that when the 4th house is well-aspected, it leads to the accumulation of property and comfortable living conditions.",
+    "hi": "एक मजबूत चौथा भाव पर्याप्त संपत्ति प्राप्त करने की क्षमता को दर्शाता है। सारावली 35 का सुझाव है कि जब चौथा भाव शुभ प्रभाव में होता है, तो यह संपत्ति के संचय और आरामदायक जीवन स्थितियों की ओर ले जाता है।",
+    "gu": "એક મજબૂત ચોથું ઘર પૂરતી સંપત્તિ મેળવવાની ક્ષમતા દર્શાવે છે. સારાવલી 35 સૂચવે છે કે જ્યારે ચોથું ઘર શુભ પ્રભાવમાં હોય, ત્યારે તે મિલકતના સંચય અને આરામદાયક જીવનની સ્થિતિ તરફ દોરી જાય છે."
+   },
+   "src": "Saravali 35"
+  },
+  {
+   "id": "gen_is_the_5th_house_only_about_children_or_also_abo",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "creativity",
+    "intellect",
+    "5th house"
+   ],
+   "q": {
+    "en": "Is the 5th house only about children or also about creativity?"
+   },
+   "a": {
+    "en": "The 5th house governs both progeny and intellectual creativity. Classical texts like Brihat Parashara Hora Shastra 15 state it is the primary house for artistic talent.",
+    "hi": "पंचम भाव संतान और बौद्धिक रचनात्मकता दोनों का स्वामी है। बृहत् पाराशर होरा शास्त्र 15 के अनुसार, यह कलात्मक प्रतिभा के लिए प्राथमिक भाव माना जाता है।",
+    "gu": "પાંચમું ઘર સંતાન અને બૌદ્ધિક સર્જનાત્મકતા બંનેનું સ્વામી છે. બૃહત્ પારાશર હોરા શાસ્ત્ર 15 મુજબ, તે કલાત્મક પ્રતિભા માટે પ્રાથમિક ઘર માનવામાં આવે છે."
+   },
+   "src": "Brihat Parashara Hora Shastra 15"
+  },
+  {
+   "id": "gen_how_does_the_5th_house_affect_my_creative_projec",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "projects",
+    "innovation",
+    "5th house"
+   ],
+   "q": {
+    "en": "How does the 5th house affect my creative projects?"
+   },
+   "a": {
+    "en": "Creativity is seen through the 5th house as it reflects the mind and Purva Punya. According to Jataka Parijata 12, this house determines one's ability to innovate.",
+    "hi": "रचनात्मकता को पंचम भाव से देखा जाता है क्योंकि यह मन और पूर्व पुण्य को दर्शाता है। जातक पारिजात 12 के अनुसार, यह भाव व्यक्ति की नवाचार करने की क्षमता तय करता है।",
+    "gu": "સર્જનાત્મકતા પાંચમા ઘરથી જોવામાં આવે છે કારણ કે તે મન અને પૂર્વ પુણ્ય દર્શાવે છે. જાતક પારિજાત 12 મુજબ, આ ઘર વ્યક્તિની નવીનતા લાવવાની ક્ષમતા નક્કી કરે છે."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_why_is_the_5th_house_called_the_house_of_intelli",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "intelligence",
+    "wisdom",
+    "5th house"
+   ],
+   "q": {
+    "en": "Why is the 5th house called the house of intelligence?"
+   },
+   "a": {
+    "en": "The 5th house links intelligence with creative output. Brihat Parashara Hora Shastra 15 teaches that a strong 5th house indicates sharp intellect and wisdom.",
+    "hi": "पंचम भाव बुद्धि को रचनात्मक परिणाम से जोड़ता है। बृहत् पाराशर होरा शास्त्र 15 सिखाता है कि एक मजबूत पंचम भाव तीव्र बुद्धि और ज्ञान का संकेत देता है।",
+    "gu": "પાંચમું ઘર બુદ્ધિને સર્જનાત્મક પરિણામ સાથે જોડે છે. બૃહત્ પારાશર હોરા શાસ્ત્ર 15 શીખવે છે કે મજબૂત પાંચમું ઘર તીવ્ર બુદ્ધિ અને જ્ઞાનનું સૂચક છે."
+   },
+   "src": "Brihat Parashara Hora Shastra 15"
+  },
+  {
+   "id": "gen_can_the_5th_house_show_artistic_success",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "artistic",
+    "success",
+    "5th house"
+   ],
+   "q": {
+    "en": "Can the 5th house show artistic success?"
+   },
+   "a": {
+    "en": "Yes, the 5th house relates to artistic and creative expression. Phaladeepika 6 suggests that favorable planetary placements here support success in creative fields.",
+    "hi": "हाँ, पंचम भाव कलात्मक और रचनात्मक अभिव्यक्ति से संबंधित है। फलदीपिका 6 बताता है कि यहाँ अनुकूल ग्रहों की स्थिति रचनात्मक क्षेत्रों में सफलता का समर्थन करती है।",
+    "gu": "હા, પાંચમું ઘર કલાત્મક અને સર્જનાત્મક અભિવ્યક્તિ સાથે સંબંધિત છે. ફલદીપિકા 6 જણાવે છે કે અહીં અનુકૂળ ગ્રહોની સ્થિતિ સર્જનાત્મક ક્ષેત્રોમાં સફળતામાં મદદ કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_past_karma_relate_to_the_5th_house_and",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "karma",
+    "purva punya",
+    "children"
+   ],
+   "q": {
+    "en": "How does past karma relate to the 5th house and children?"
+   },
+   "a": {
+    "en": "The 5th house is the house of Purva Punya, representing past merit. Jataka Parijata 12 links these past deeds to the happiness one receives from their children.",
+    "hi": "पंचम भाव पूर्व पुण्य का घर है, जो पिछले कर्मों को दर्शाता है। जातक पारिजात 12 इन पिछले कर्मों को उस खुशी से जोड़ता है जो व्यक्ति को अपनी संतान से प्राप्त होती है।",
+    "gu": "પાંચમું ઘર પૂર્વ પુણ્યનું ઘર છે, જે ભૂતકાળના કર્મોને દર્શાવે છે. જાતક પારિજાત 12 આ કર્મોને તે સુખ સાથે જોડે છે જે વ્યક્તિને તેના સંતાનથી પ્રાપ્ત થાય છે."
+   },
+   "src": "Jataka Parijata 12"
+  },
+  {
+   "id": "gen_is_the_5th_house_important_for_creative_writing",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "writing",
+    "literature",
+    "5th house"
+   ],
+   "q": {
+    "en": "Is the 5th house important for creative writing?"
+   },
+   "a": {
+    "en": "The 5th house governs intellect and creative output. As stated in Saravali 35, it is the primary house for evaluating one's capacity for literature and arts.",
+    "hi": "पंचम भाव बुद्धि और रचनात्मक उत्पादन को नियंत्रित करता है। सारावली 35 के अनुसार, यह साहित्य और कला के लिए व्यक्ति की क्षमता का मूल्यांकन करने का प्राथमिक भाव है।",
+    "gu": "પાંચમું ઘર બુદ્ધિ અને સર્જનાત્મક ઉત્પાદનને નિયંત્રિત કરે છે. સારાવલી 35 મુજબ, તે સાહિત્ય અને કલા માટે વ્યક્તિની ક્ષમતાનું મૂલ્યાંકન કરવાનું પ્રાથમિક ઘર છે."
+   },
+   "src": "Saravali 35"
+  },
+  {
+   "id": "gen_what_if_the_5th_house_is_empty",
+   "cat": "how the 5th house describes children and creativity",
+   "kw": [
+    "empty house",
+    "lord",
+    "5th house"
+   ],
+   "q": {
+    "en": "What if the 5th house is empty?"
+   },
+   "a": {
+    "en": "An empty 5th house does not imply lack of creativity. Phaladeepika 6 explains that the strength of the house depends on the placement of its lord in the chart.",
+    "hi": "खाली पंचम भाव का अर्थ रचनात्मकता की कमी नहीं है। फलदीपिका 6 समझाता है कि भाव की शक्ति कुंडली में उसके स्वामी की स्थिति पर निर्भर करती है।",
+    "gu": "ખાલી પાંચમું ઘર એટલે સર્જનાત્મકતાનો અભાવ નથી. ફલદીપિકા 6 સમજાવે છે કે ઘરની શક્તિ કુંડળીમાં તેના સ્વામીની સ્થિતિ પર આધાર રાખે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_sign_on_the_10th_house_cusp_influence_m",
+   "cat": "how the 10th house and its lord describe career, asked in di",
+   "kw": [
+    "zodiac sign",
+    "10th house",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Does the sign on the 10th house cusp influence my choice of profession?"
+   },
+   "a": {
+    "en": "The zodiac sign in the 10th house provides the elemental quality of one's career. According to Phaladeepika 6, the nature of the sign indicates the types of industries suitable for a person.",
+    "hi": "दशम भाव में स्थित राशि करियर के गुणों को निर्धारित करती है। फलदीपिका 6 के अनुसार, राशि की प्रकृति यह संकेत देती है कि व्यक्ति के लिए किस प्रकार के उद्योग और कार्यक्षेत्र अधिक उपयुक्त हैं।",
+    "gu": "દશમ ભાવમાં સ્થિત રાશિ કારકિર્દીના ગુણો નક્કી કરે છે. ફલદીપિકા 6 અનુસાર, રાશિની પ્રકૃતિ તે સંકેત આપે છે કે વ્યક્તિ માટે કયા પ્રકારના ઉદ્યોગો અને કાર્યક્ષેત્ર વધુ યોગ્ય છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_is_the_10th_house_lord_the_only_factor_for_deter",
+   "cat": "how the 10th house and its lord describe career, asked in di",
+   "kw": [
+    "10th lord",
+    "success",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Is the 10th house lord the only factor for determining success in work?"
+   },
+   "a": {
+    "en": "While the 10th lord is central, other houses like the 2nd and 6th also matter. Phaladeepika 6 emphasizes that the 10th house lord acts as the primary driver of professional outcomes.",
+    "hi": "यद्यपि दशमेश केंद्रीय है, लेकिन द्वितीय और षष्ठ भाव भी महत्वपूर्ण हैं। फलदीपिका 6 के अनुसार, दशम भाव का स्वामी पेशेवर परिणामों के मुख्य संचालक के रूप में कार्य करता है।",
+    "gu": "જોકે દશમેશ કેન્દ્રીય છે, પરંતુ દ્વિતીય અને છઠ્ઠો ભાવ પણ મહત્વપૂર્ણ છે. ફલદીપિકા 6 અનુસાર, દશમ ભાવનો સ્વામી વ્યવસાયિક પરિણામોના મુખ્ય સંચાલક તરીકે કાર્ય કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_vastu_prescribe_colors_for_specific_rooms",
+   "cat": "what Vastu actually prescribes, and which parts are modern i",
+   "kw": [
+    "colors",
+    "room",
+    "vastu"
+   ],
+   "q": {
+    "en": "Does Vastu prescribe colors for specific rooms?"
+   },
+   "a": {
+    "en": "Vastu Shastra focuses on spatial arrangement and structural integrity. The use of specific wall colors is a modern trend not found in classical texts. Brihat Samhita 53.",
+    "hi": "वास्तु शास्त्र स्थानिक व्यवस्था और संरचनात्मक अखंडता पर केंद्रित है। विशिष्ट दीवारों के रंगों का उपयोग एक आधुनिक चलन है जो प्राचीन ग्रंथों में नहीं है। बृहत्संहिता 53।",
+    "gu": "વાસ્તુ શાસ્ત્ર સ્થાનિક વ્યવસ્થા અને રચનાત્મક અખંડિતતા પર કેન્દ્રિત છે. દિવાલોના ચોક્કસ રંગોનો ઉપયોગ એક આધુનિક ચલણ છે જે પ્રાચીન ગ્રંથોમાં નથી. બૃહત્સંહિતા 53."
+   },
+   "src": "Brihat Samhita 53"
+  },
+  {
+   "id": "gen_is_the_south_west_direction_always_considered_ba",
+   "cat": "what Vastu actually prescribes, and which parts are modern i",
+   "kw": [
+    "south-west",
+    "entrance",
+    "vastu"
+   ],
+   "q": {
+    "en": "Is the South-West direction always considered bad for entrances?"
+   },
+   "a": {
+    "en": "Vastu texts classify entrances based on their impact on building load and safety, not as inherently good or bad. Context determines suitability. Brihat Samhita 52.",
+    "hi": "वास्तु ग्रंथ प्रवेश द्वारों को भवन के भार और सुरक्षा पर उनके प्रभाव के आधार पर वर्गीकृत करते हैं, न कि अच्छे या बुरे के रूप में। संदर्भ ही उपयुक्तता तय करता है। बृहत्संहिता 52।",
+    "gu": "વાસ્તુ ગ્રંથો પ્રવેશદ્વારોને ભવનના ભાર અને સુરક્ષા પર તેમના પ્રભાવના આધારે વર્ગીકૃત કરે છે, ન કે સારા કે ખરાબ તરીકે. સંદર્ભ જ યોગ્યતા નક્કી કરે છે. બૃહત્સંહિતા 52."
+   },
+   "src": "Brihat Samhita 52"
+  },
+  {
+   "id": "gen_is_vastu_related_to_the_horoscope",
+   "cat": "what Vastu actually prescribes, and which parts are modern i",
+   "kw": [
+    "horoscope",
+    "vastu",
+    "difference"
+   ],
+   "q": {
+    "en": "Is Vastu related to the horoscope?"
+   },
+   "a": {
+    "en": "Vastu is the science of dwelling, while astrology studies celestial influence. They are distinct disciplines, though both use Vedic principles. Phaladeepika 1.",
+    "hi": "वास्तु आवास का विज्ञान है, जबकि ज्योतिष खगोलीय प्रभाव का अध्ययन करता है। ये अलग-अलग विषय हैं, हालांकि दोनों वैदिक सिद्धांतों का उपयोग करते हैं। फलदीपिका 1।",
+    "gu": "વાસ્તુ આવાસનું વિજ્ઞાન છે, જ્યારે જ્યોતિષ ખગોળીય પ્રભાવનો અભ્યાસ કરે છે. આ અલગ-અલગ વિષયો છે, જોકે બંને વૈદિક સિદ્ધાંતોનો ઉપયોગ કરે છે. ફલદીપિકા 1."
+   },
+   "src": "Phaladeepika 1"
+  },
+  {
+   "id": "gen_does_the_3rd_house_indicate_short_trips",
+   "cat": "what the 3rd and 9th houses say about travel and relocation",
+   "kw": [
+    "3rd house",
+    "short travel",
+    "phaladeepika"
+   ],
+   "q": {
+    "en": "Does the 3rd house indicate short trips?"
+   },
+   "a": {
+    "en": "In Vedic astrology, the 3rd house represents short-distance travel, journeys, and courage. According to Phaladeepika 6, this house governs the effort and movement of a person within their immediate surroundings or nearby regions.",
+    "hi": "वैदिक ज्योतिष में तीसरा भाव छोटी यात्राओं, साहस और भ्रमण का प्रतीक है। फलादीपिका 6 के अनुसार, यह भाव किसी व्यक्ति के आसपास के क्षेत्रों में उनके प्रयासों और आवागमन को नियंत्रित करता है।",
+    "gu": "વૈદિક જ્યોતિષમાં ત્રીજું ઘર ટૂંકી મુસાફરી, સાહસ અને ભ્રમણનું પ્રતીક છે. ફલાદીપિકા 6 મુજબ, આ ઘર વ્યક્તિના આસપાસના વિસ્તારોમાં તેમના પ્રયત્નો અને અવરજવરને નિયંત્રિત કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_what_does_the_9th_house_say_about_long_distance",
+   "cat": "what the 3rd and 9th houses say about travel and relocation",
+   "kw": [
+    "9th house",
+    "long distance",
+    "parashara"
+   ],
+   "q": {
+    "en": "What does the 9th house say about long distance travel?"
+   },
+   "a": {
+    "en": "The 9th house is primarily associated with long-distance travel, pilgrimages, and foreign relocation. As stated in Brihat Parashara Hora Shastra, this house signifies spiritual journeys and movement away from one's birthplace.",
+    "hi": "नवां भाव लंबी दूरी की यात्रा, तीर्थयात्रा और विदेश प्रवास से संबंधित है। बृहत् पाराशर होरा शास्त्र के अनुसार, यह भाव आध्यात्मिक यात्राओं और जन्मस्थान से दूर जाने के योग को दर्शाता है।",
+    "gu": "નવમું ઘર લાંબા અંતરની મુસાફરી, તીર્થયાત્રા અને વિદેશ સ્થળાંતર સાથે સંબંધિત છે. બૃહત્ પારાશર હોરા શાસ્ત્ર મુજબ, આ ઘર આધ્યાત્મિક યાત્રાઓ અને જન્મસ્થળથી દૂર જવાનો નિર્દેશ કરે છે."
+   },
+   "src": "Brihat Parashara Hora Shastra"
+  },
+  {
+   "id": "gen_is_the_9th_house_only_for_religious_travel",
+   "cat": "what the 3rd and 9th houses say about travel and relocation",
+   "kw": [
+    "9th house",
+    "pilgrimage",
+    "jataka parijata"
+   ],
+   "q": {
+    "en": "Is the 9th house only for religious travel?"
+   },
+   "a": {
+    "en": "While the 9th house signifies pilgrimages, it also governs higher education and long journeys in general. According to Jataka Parijata, this house reflects the influence of fate on movement and seeking knowledge abroad.",
+    "hi": "हालांकि नवां भाव तीर्थयात्राओं का सूचक है, यह उच्च शिक्षा और लंबी यात्राओं को भी दर्शाता है। जातक पारिजात के अनुसार, यह भाव भाग्य के प्रभाव और विदेश में ज्ञान प्राप्ति के लिए यात्राओं को दर्शाता है।",
+    "gu": "જોકે નવમું ઘર તીર્થયાત્રાઓનું સૂચક છે, તે ઉચ્ચ શિક્ષણ અને લાંબી યાત્રાઓને પણ દર્શાવે છે. જાતક પારિજાત મુજબ, આ ઘર નસીબના પ્રભાવ અને વિદેશમાં જ્ઞાન પ્રાપ્તિ માટેની મુસાફરીને દર્શાવે છે."
+   },
+   "src": "Jataka Parijata"
+  },
+  {
+   "id": "gen_what_does_the_2nd_house_represent_regarding_my_w",
+   "cat": "what the 2nd and 11th houses say about money and savings",
+   "kw": [
+    "2nd house",
+    "wealth",
+    "accumulated"
+   ],
+   "q": {
+    "en": "What does the 2nd house represent regarding my wealth?"
+   },
+   "a": {
+    "en": "In Vedic astrology, the 2nd house signifies accumulated wealth, family assets, and stored resources. Phaladeepika 6 states it governs how one manages and retains their earned capital over time.",
+    "hi": "वैदिक ज्योतिष में दूसरा भाव संचित धन, पारिवारिक संपत्ति और संसाधनों को दर्शाता है। फलदीपिका 6 के अनुसार यह इस बात का संकेत है कि व्यक्ति अपनी कमाई को कैसे संभालता है।",
+    "gu": "વૈદિક જ્યોતિષમાં બીજું ઘર સંચિત સંપત્તિ, પારિવારિક મિલકત અને સંસાધનો દર્શાવે છે. ફલદીપિકા 6 મુજબ તે વ્યક્તિ પોતાની કમાણીનું સંચાલન કેવી રીતે કરે છે તે સૂચવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_why_is_the_11th_house_important_for_financial_ga",
+   "cat": "what the 2nd and 11th houses say about money and savings",
+   "kw": [
+    "11th house",
+    "gains",
+    "income"
+   ],
+   "q": {
+    "en": "Why is the 11th house important for financial gains?"
+   },
+   "a": {
+    "en": "The 11th house represents incoming gains, profit, and fulfillment of desires. According to Phaladeepika 6, it is the primary house for assessing the growth of income and social prosperity.",
+    "hi": "ग्यारहवां भाव लाभ, आय और इच्छाओं की पूर्ति का प्रतिनिधित्व करता है। फलदीपिका 6 के अनुसार, यह आय में वृद्धि और सामाजिक समृद्धि का आकलन करने के लिए प्राथमिक भाव माना जाता है।",
+    "gu": "અગિયારમું ઘર લાભ, આવક અને ઈચ્છાઓની પૂર્તિનું પ્રતિનિધિત્વ કરે છે. ફલદીપિકा 6 મુજબ, તે આવકમાં વૃદ્ધિ અને સામાજિક સમૃદ્ધિનું આકલન કરવા માટેનું પ્રાથમિક ઘર માનવામાં આવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_is_the_2nd_house_only_about_money_i_earn",
+   "cat": "what the 2nd and 11th houses say about money and savings",
+   "kw": [
+    "2nd house",
+    "savings",
+    "assets"
+   ],
+   "q": {
+    "en": "Is the 2nd house only about money I earn?"
+   },
+   "a": {
+    "en": "The 2nd house relates to liquid assets and savings rather than just active income. Phaladeepika 6 explains that this house reflects the stability of one's financial reserves and family wealth.",
+    "hi": "दूसरा भाव केवल सक्रिय आय के बजाय तरल संपत्ति और बचत से संबंधित है। फलदीपिका 6 बताती है कि यह भाव व्यक्ति के वित्तीय भंडार और पारिवारिक धन की स्थिरता को दर्शाता है।",
+    "gu": "બીજું ઘર સક્રિય આવકને બદલે પ્રવાહી સંપત્તિ અને બચત સાથે સંબંધિત છે. ફલદીપિકા 6 સમજાવે છે કે આ ઘર વ્યક્તિના નાણાકીય ભંડાર અને પારિવારિક સંપત્તિની સ્થિરતા દર્શાવે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_does_vedic_astrology_view_the_importance_of",
+   "cat": "what the 2nd and 11th houses say about money and savings",
+   "kw": [
+    "saving",
+    "stability",
+    "2nd house"
+   ],
+   "q": {
+    "en": "How does Vedic astrology view the importance of saving?"
+   },
+   "a": {
+    "en": "Saving is seen as essential for stability. Phaladeepika 6 emphasizes that the 2nd house, which governs accumulation, is vital for maintaining long-term financial security and order.",
+    "hi": "बचत को स्थिरता के लिए आवश्यक माना जाता है। फलदीपिका 6 जोर देती है कि दूसरा भाव, जो संचय को नियंत्रित करता है, दीर्घकालिक वित्तीय सुरक्षा और व्यवस्था बनाए रखने के लिए महत्वपूर्ण है।",
+    "gu": "બચતને સ્થિરતા માટે જરૂરી માનવામાં આવે છે. ફલદીપિકા 6 ભાર મૂકે છે કે બીજું ઘર, જે સંચયને નિયંત્રિત કરે છે, તે લાંબા ગાળાની નાણાકીય સુરક્ષા અને વ્યવસ્થા જાળવવા માટે મહત્વપૂર્ણ છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_how_do_astrologers_know_when_i_will_get_married",
+   "cat": "Generated",
+   "kw": [
+    "7th house",
+    "marriage timing",
+    "dasha"
+   ],
+   "q": {
+    "en": "How do astrologers know when I will get married using the 7th house?"
+   },
+   "a": {
+    "en": "Marriage timing is assessed by the strength of the 7th house and its lord. Phaladeepika 6 states that the dasha of the 7th lord or planets associated with it often triggers the event of marriage.",
+    "hi": "विवाह का समय सप्तम भाव और उसके स्वामी के बल से देखा जाता है। फलदीपिका 6 के अनुसार, सप्तमेश या उससे संबंधित ग्रहों की दशा विवाह के योग को सक्रिय करती है।",
+    "gu": "લગ્નનો સમય સાતમા ભાવ અને તેના સ્વામીના બળથી જોવામાં આવે છે. ફલદીપિકા 6 મુજબ, સાતમા સ્વામી કે તેની સાથે જોડાયેલા ગ્રહોની દશા લગ્નના યોગને સક્રિય કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_does_the_dasha_of_the_7th_house_lord_always_lead",
+   "cat": "Generated",
+   "kw": [
+    "7th lord",
+    "dasha",
+    "saravali"
+   ],
+   "q": {
+    "en": "Does the dasha of the 7th house lord always lead to marriage?"
+   },
+   "a": {
+    "en": "Not necessarily. According to Saravali, the dasha of the 7th lord is a primary period for marriage, provided the transits support the natal promise of the horoscope for union.",
+    "hi": "जरूरी नहीं। सारावली के अनुसार, सप्तमेश की दशा विवाह के लिए मुख्य काल है, बशर्ते गोचर कुंडली में विवाह के पूर्व निर्धारित योगों का समर्थन कर रहे हों।",
+    "gu": "જરૂરી નથી. સારાવલી મુજબ, સાતમા સ્વામીની દશા લગ્ન માટે મુખ્ય સમય છે, જો ગોચર કુંડળીમાં લગ્નના પૂર્વ નિર્ધારિત યોગોનું સમર્થન કરતા હોય."
+   },
+   "src": "Saravali"
+  },
+  {
+   "id": "gen_can_the_7th_house_lord_s_dasha_bring_marriage_if",
+   "cat": "Generated",
+   "kw": [
+    "7th lord",
+    "weakness",
+    "brihat parashara hora shastra"
+   ],
+   "q": {
+    "en": "Can the 7th house lord's dasha bring marriage if the lord is weak?"
+   },
+   "a": {
+    "en": "Brihat Parashara Hora Shastra notes that if the 7th lord is weak, the dasha may cause delays or obstacles, as the strength of the house is essential for manifestation.",
+    "hi": "बृहत् पाराशर होरा शास्त्र के अनुसार, यदि सप्तमेश कमजोर है, तो उसकी दशा में विवाह में देरी या बाधाएं आ सकती हैं, क्योंकि भाव का बल फल प्राप्ति हेतु आवश्यक है।",
+    "gu": "બૃહત પરાશર હોરા શાસ્ત્ર મુજબ, જો સાતમો સ્વામી નબળો હોય, તો તેની દશામાં લગ્નમાં વિલંબ કે અવરોધ આવી શકે છે, કારણ કે ભાવનું બળ ફળ પ્રાપ્તિ માટે જરૂરી છે."
+   },
+   "src": "Brihat Parashara Hora Shastra"
+  },
+  {
+   "id": "gen_how_does_jupiter_s_transit_affect_the_timing_of",
+   "cat": "Generated",
+   "kw": [
+    "jupiter",
+    "transit",
+    "jataka parijata"
+   ],
+   "q": {
+    "en": "How does Jupiter's transit affect the timing of marriage in the 7th house?"
+   },
+   "a": {
+    "en": "Jataka Parijata mentions that Jupiter transiting the 7th house or aspecting the 7th lord provides the necessary support for the marriage dasha to manifest the event.",
+    "hi": "जातक पारिजात के अनुसार, गुरु का सप्तम भाव में गोचर या सप्तमेश पर दृष्टि डालना विवाह की दशा को फलित करने के लिए आवश्यक समर्थन प्रदान करता है।",
+    "gu": "જાતક પારિજાત મુજબ, ગુરુનું સાતમા ભાવમાં ગોચર કે સાતમા સ્વામી પર દ્રષ્ટિ લગ્નની દશાને ફળિત કરવા માટે જરૂરી સમર્થન પૂરું પાડે છે."
+   },
+   "src": "Jataka Parijata"
+  },
+  {
+   "id": "gen_does_the_dasha_of_the_planet_in_the_7th_house_in",
+   "cat": "Generated",
+   "kw": [
+    "planet in 7th",
+    "dasha",
+    "phaladeepika 6"
+   ],
+   "q": {
+    "en": "Does the dasha of the planet in the 7th house influence marriage?"
+   },
+   "a": {
+    "en": "Yes. According to Phaladeepika 6, a planet residing in the 7th house exerts a strong influence on marriage timing during its dasha, often acting as a primary indicator.",
+    "hi": "हाँ। फलदीपिका 6 के अनुसार, सप्तम भाव में बैठा ग्रह अपनी दशा के दौरान विवाह के समय पर गहरा प्रभाव डालता है और अक्सर एक प्रमुख कारक के रूप में कार्य करता है।",
+    "gu": "હા. ફલદીપિકા 6 મુજબ, સાતમા ભાવમાં બેઠેલો ગ્રહ પોતાની દશા દરમિયાન લગ્નના સમય પર ઊંડી અસર કરે છે અને ઘણીવાર મુખ્ય કારક તરીકે કામ કરે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_are_there_specific_dashas_that_delay_marriage_ac",
+   "cat": "Generated",
+   "kw": [
+    "delay",
+    "malefic",
+    "brihat parashara hora shastra"
+   ],
+   "q": {
+    "en": "Are there specific dashas that delay marriage according to texts?"
+   },
+   "a": {
+    "en": "Brihat Parashara Hora Shastra suggests that dashas of malefic planets aspecting the 7th house can delay marriage until the influence of the malefic passes.",
+    "hi": "बृहत् पाराशर होरा शास्त्र के अनुसार, सप्तम भाव को देखने वाले पापी ग्रहों की दशा विवाह में तब तक देरी कर सकती है जब तक कि उस पाप प्रभाव का समय समाप्त न हो जाए।",
+    "gu": "બૃહત પરાશર હોરા શાસ્ત્ર મુજબ, સાતમા ભાવને જોતા પાપી ગ્રહોની દશા લગ્નમાં ત્યાં સુધી વિલંબ કરી શકે છે જ્યાં સુધી તે પાપ પ્રભાવનો સમય સમાપ્ત ન થાય."
+   },
+   "src": "Brihat Parashara Hora Shastra"
+  },
+  {
+   "id": "gen_how_is_the_7th_house_used_to_check_marriage_timi",
+   "cat": "Generated",
+   "kw": [
+    "7th lord",
+    "timing",
+    "jataka parijata"
+   ],
+   "q": {
+    "en": "How is the 7th house used to check marriage timing in Jataka Parijata?"
+   },
+   "a": {
+    "en": "Jataka Parijata states that the timing is identified by checking the dasha of the lord of the 7th house or the lord of the sign where the 7th lord is placed.",
+    "hi": "जातक पारिजात के अनुसार, विवाह का समय सप्तमेश की दशा या उस राशि के स्वामी की दशा से देखा जाता है जिसमें सप्तमेश स्थित हो।",
+    "gu": "જાતક પારિજાત મુજબ, લગ્નનો સમય સાતમા સ્વામીની દશા કે તે રાશિના સ્વામીની દશાથી જોવામાં આવે છે જેમાં સાતમો સ્વામી સ્થિત હોય."
+   },
+   "src": "Jataka Parijata"
+  },
+  {
+   "id": "gen_can_the_dasha_of_the_9th_lord_affect_marriage_ti",
+   "cat": "Generated",
+   "kw": [
+    "9th lord",
+    "fortune",
+    "phaladeepika 6"
+   ],
+   "q": {
+    "en": "Can the dasha of the 9th lord affect marriage timing?"
+   },
+   "a": {
+    "en": "Phaladeepika 6 explains that the 9th house is the house of fortune; its dasha can support the 7th house and facilitate marriage if linked to the 7th house.",
+    "hi": "फलदीपिका 6 बताती है कि नवम भाव भाग्य का है; यदि यह सप्तम भाव से जुड़ा हो, तो इसकी दशा सप्तम भाव का समर्थन कर विवाह में सहायक हो सकती है।",
+    "gu": "ફલદીપિકા 6 જણાવે છે કે નવમો ભાવ ભાગ્યનો છે; જો તે સાતમા ભાવ સાથે જોડાયેલ હોય, તો તેની દશા સાતમા ભાવને સમર્થન આપી લગ્નમાં સહાયક બની શકે છે."
+   },
+   "src": "Phaladeepika 6"
+  },
+  {
+   "id": "gen_is_the_7th_house_the_only_factor_for_marriage_ti",
+   "cat": "Generated",
+   "kw": [
+    "7th house",
+    "2nd house",
+    "saravali"
+   ],
+   "q": {
+    "en": "Is the 7th house the only factor for marriage timing?"
+   },
+   "a": {
+    "en": "Saravali clarifies that while the 7th house is central, one must also analyze the dasha of the 2nd house lord, which signifies the family unit formed by marriage.",
+    "hi": "सारावली स्पष्ट करती है कि सप्तम भाव मुख्य है, लेकिन द्वितीय भाव के स्वामी की दशा का भी विश्लेषण करना चाहिए, जो विवाह द्वारा बनने वाले परिवार का प्रतिनिधित्व करता है।",
+    "gu": "સારાવલી સ્પષ્ટ કરે છે કે સાતમો ભાવ મુખ્ય છે, પરંતુ બીજા ભાવના સ્વામીની દશાનું પણ વિશ્લેષણ કરવું જોઈએ, જે લગ્ન દ્વારા બનતા પરિવારનું પ્રતિનિધિત્વ કરે છે."
+   },
+   "src": "Saravali"
   }
  ]
 }
