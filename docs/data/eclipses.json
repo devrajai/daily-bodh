@@ -1,0 +1,218 @@
+{
+ "note": "Solar and lunar eclipses 2026-2031, computed from JPL DE421. Latitude is the Moon's ecliptic latitude at greatest alignment: the closer to zero, the more central the eclipse. Times are UTC.",
+ "source": "JPL DE421 via skyfield",
+ "solar": [
+  {
+   "date": "2026-02-17",
+   "time": "12:01",
+   "lat": -0.927,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2026-08-12",
+   "time": "17:37",
+   "lat": 0.894,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2027-02-06",
+   "time": "15:56",
+   "lat": -0.266,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2027-08-02",
+   "time": "10:05",
+   "lat": 0.143,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2028-01-26",
+   "time": "15:13",
+   "lat": 0.356,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2028-07-22",
+   "time": "03:02",
+   "lat": -0.612,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2029-01-14",
+   "time": "17:25",
+   "lat": 0.996,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2029-06-12",
+   "time": "03:51",
+   "lat": 1.2,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2029-07-11",
+   "time": "15:51",
+   "lat": -1.36,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2029-12-05",
+   "time": "14:52",
+   "lat": -1.074,
+   "sep": 0.0,
+   "central": false
+  },
+  {
+   "date": "2030-06-01",
+   "time": "06:21",
+   "lat": 0.504,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2030-11-25",
+   "time": "06:47",
+   "lat": -0.392,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2031-05-21",
+   "time": "07:17",
+   "lat": -0.184,
+   "sep": 0.0,
+   "central": true
+  },
+  {
+   "date": "2031-11-14",
+   "time": "21:10",
+   "lat": 0.307,
+   "sep": 0.0,
+   "central": true
+  }
+ ],
+ "lunar": [
+  {
+   "date": "2026-03-03",
+   "time": "11:38",
+   "lat": -0.362,
+   "sep": 180.0,
+   "central": true
+  },
+  {
+   "date": "2026-08-28",
+   "time": "04:19",
+   "lat": 0.468,
+   "sep": 180.0,
+   "central": true
+  },
+  {
+   "date": "2027-02-20",
+   "time": "23:24",
+   "lat": -1.061,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2027-07-18",
+   "time": "15:45",
+   "lat": -1.422,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2027-08-17",
+   "time": "07:29",
+   "lat": 1.162,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2028-01-12",
+   "time": "04:03",
+   "lat": 0.997,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2028-07-06",
+   "time": "18:11",
+   "lat": -0.733,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2028-12-31",
+   "time": "16:49",
+   "lat": 0.313,
+   "sep": 180.0,
+   "central": true
+  },
+  {
+   "date": "2029-06-26",
+   "time": "03:22",
+   "lat": 0.016,
+   "sep": 180.0,
+   "central": true
+  },
+  {
+   "date": "2029-12-20",
+   "time": "22:47",
+   "lat": -0.355,
+   "sep": 180.0,
+   "central": true
+  },
+  {
+   "date": "2030-06-15",
+   "time": "18:41",
+   "lat": 0.775,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2030-12-09",
+   "time": "22:40",
+   "lat": -0.974,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2031-05-07",
+   "time": "03:40",
+   "lat": -1.069,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2031-06-05",
+   "time": "11:59",
+   "lat": 1.507,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2031-10-30",
+   "time": "07:33",
+   "lat": 1.121,
+   "sep": 180.0,
+   "central": false
+  },
+  {
+   "date": "2031-11-28",
+   "time": "23:18",
+   "lat": -1.59,
+   "sep": 180.0,
+   "central": false
+  }
+ ]
+}
