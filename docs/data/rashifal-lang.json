@@ -566,5 +566,43 @@
    "hi": "अकेले अच्छी तरह काम करता है",
    "gu": "એકલા સારી રીતે કામ કરે છે"
   }
+ },
+ "sadesati": {
+  "Saturn in the 12th from your Moon. Traditionally the settling-in phase: expenses, sleep, letting go of what is finished.": {
+   "hi": "आपके चंद्रमा से 12वें भाव में शनि। पारंपरिक रूप से बसने का चरण: खर्च, नींद, और जो पूरा हो चुका है उसे जाने देना।",
+   "gu": "તમારા ચંદ્રથી 12મા ભાવમાં શનિ. પરંપરાગત રીતે સ્થિર થવાનો તબક્કો: ખર્ચ, ઊંઘ, અને જે પૂરું થઈ ગયું છે તેને જવા દેવું."
+  },
+  "Saturn over your Moon. Traditionally the heaviest of the three: pressure on the body, the mind and close relationships.": {
+   "hi": "आपके चंद्रमा पर शनि। पारंपरिक रूप से तीनों में सबसे भारी: शरीर, मन और निकट रिश्तों पर दबाव।",
+   "gu": "તમારા ચંદ્ર પર શનિ. પરંપરાગત રીતે ત્રણમાં સૌથી ભારે: શરીર, મન અને નજીકના સંબંધો પર દબાણ."
+  },
+  "Saturn in the 2nd from your Moon. Traditionally the winding-down: finances, family, and the rebuilding afterwards.": {
+   "hi": "आपके चंद्रमा से दूसरे भाव में शनि। पारंपरिक रूप से समापन का चरण: धन, परिवार, और उसके बाद पुनर्निर्माण।",
+   "gu": "તમારા ચંદ્રથી બીજા ભાવમાં શનિ. પરંપરાગત રીતે સમાપ્તિનો તબક્કો: નાણાં, પરિવાર, અને પછી પુનઃનિર્માણ."
+  },
+  "First phase": {
+   "hi": "पहला चरण",
+   "gu": "પ્રથમ તબક્કો"
+  },
+  "Peak phase": {
+   "hi": "चरम चरण",
+   "gu": "ચરમ તબક્કો"
+  },
+  "Final phase": {
+   "hi": "अंतिम चरण",
+   "gu": "અંતિમ તબક્કો"
+  },
+  "Retrograde": {
+   "hi": "वक्री",
+   "gu": "વક્રી"
+  },
+  "Direct": {
+   "hi": "मार्गी",
+   "gu": "માર્ગી"
+  },
+  "Free of Sade Sati": {
+   "hi": "साढ़े साती से मुक्त",
+   "gu": "સાડા સાતીથી મુક્ત"
+  }
  }
 }

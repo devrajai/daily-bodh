@@ -39,6 +39,19 @@
     return term;
   }
 
+  /* Poora vaakya translate karo - Sade Sati ke notes poore sentence hote hain, ek shabd
+     nahi. Har group ke andar exact match dekha jaata hai. */
+  function trSentence(text) {
+    if (!MAP || !text) return text;
+    var t = String(text).trim();
+    for (var group in MAP) {
+      if (group === 'note') continue;
+      var hit = MAP[group][t];
+      if (hit && hit.hi) return hit.hi;
+    }
+    return text;
+  }
+
   function apply() {
     if (lang() !== 'hi') return;
     load(function () {
