@@ -65,7 +65,7 @@
     var head = t.slice(0, open).trim();
     var body = t.slice(open + 1, t.lastIndexOf(')'));
 
-    var tpl = MAP.templates[head];
+    var tpl = MAP.templates[head] || (MAP.areas && MAP.areas[head]) || (MAP.phrases && MAP.phrases[head]);
     var outHead = (tpl && tpl[LANG]) ? tpl[LANG] : head;
     var hWord = (MAP.house && MAP.house[LANG]) ? MAP.house[LANG] : 'house';
 
