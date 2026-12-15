@@ -29,8 +29,9 @@ TEXTS = [
 ]
 
 OUT = "docs/data/scripture-index.json"
-MAX_PASSAGES = 4000          # keeps the file inside a phone's memory
+MAX_PASSAGES = 2500          # ~2.5 MB; loaded lazily, only when Sukhi searches
 MIN_LEN, MAX_LEN = 200, 900
+PER_TEXT = 500              # was 200 - the whole point is more of the book, not a sample
 
 # words too common to be useful as search keys
 STOP = set("""a an the and or but if of to in on at by for with from as is are was were be been
@@ -126,8 +127,8 @@ def main():
             continue
         ps = passages(raw)
         # take a spread across the whole book, not just the opening
-        step = max(1, len(ps) // 200)
-        picked = ps[::step][:200]
+        step = max(1, len(ps) // PER_TEXT)
+        picked = ps[::step][:PER_TEXT]
         added = 0
         dropped = 0
         for p in picked:

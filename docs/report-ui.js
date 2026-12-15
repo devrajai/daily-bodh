@@ -100,8 +100,11 @@
         var hiMode = false;
         loadHiNames(function () {});
         try { hiMode = (localStorage.getItem('dailybodh.lang') === 'hi'); } catch (e) {}
+        var guMode = false;
+        try { guMode = (localStorage.getItem('dailybodh.lang') === 'gu'); } catch (e) {}
         var rep = hiMode ? writeHi(c, rules, badh, dsh, run, date)
-                         : write(c, rules, badh, dsh, run, date);
+                : guMode ? writeGu(c, rules, badh, dsh, run, date)
+                : write(c, rules, badh, dsh, run, date);
         showReport(rep,
           'Computed on this device from the bundled JPL ephemeris. Nothing was sent anywhere.');
         // Optional: if the browser ships a local model, let it smooth the prose.
@@ -433,6 +436,128 @@
         'को अलग-अलग पढ़ सकते हैं। यहाँ कुछ भी घटनाओं की भविष्यवाणी नहीं है, और कुछ भी चिकित्सकीय, ' +
         'कानूनी या वित्तीय सलाह नहीं है।',
       basedOn: 'गणना की गई, देखी नहीं गई'
+    });
+    return { sections: sections };
+  }
+
+
+  /* Gujarati version. Same computed facts as the Hindi and English writers -
+     only the prose changes, so a reader in any of the three sees the same chart. */
+  function writeGu(c, rules, badh, dsh, run, dateStr) {
+    var a = c.ascendant, mo = c.planets.Moon, ve = c.planets.Venus;
+    var sections = [];
+    var born = new Date(dateStr + 'T00:00:00');
+    var age = ageYMD(born, new Date());
+
+    sections.push({
+      title: 'લગ્ન અને સ્વભાવ',
+      body: 'આ પત્ર બનાવતી વખતે તમારી ઉંમર ' + age.y + ' વર્ષ, ' + age.m + ' માસ અને ' +
+        age.d + ' દિવસ હતી. તમારું લગ્ન ' + hiName(a.sign) + ' છે, ' + hiName(a.nakshatra) +
+        ' નક્ષત્ર, ' + a.pada + ' પાદ. લગ્ન શરીર, વૃત્તિ અને દુનિયા સાથે મળવાની રીત બતાવે છે. ' +
+        'તેનો સ્વામી ' + hiName(R_LORD(a.signIndex)) + ' છે, જે આ કુંડળીમાં ' +
+        ord(c.planets[R_LORD(a.signIndex)].house) + ' ભાવમાં છે અને સ્થિતિથી ' +
+        (c.planets[R_LORD(a.signIndex)].strength || {}).label + ' ગણાય છે. ' +
+        'ચંદ્ર, જે મનનો કારક છે, ' + hiName(mo.sign) + 'માં ' + ord(mo.house) + ' ભાવમાં, ' +
+        hiName(mo.nakshatra) + ' નક્ષત્ર, ' + mo.pada + ' પાદમાં છે. પરંપરા અનુસાર આ યોગ ' +
+        'એવું અંતર્મન આપે છે જે તર્ક કરતાં ભાવનાથી ચાલે છે, અને એવો સ્વભાવ જે બોલતા પહેલાં ' +
+        'માહોલ વાંચી લે છે.',
+      basedOn: 'લગ્ન ' + a.sign + ' (' + a.nakshatra + '), ચંદ્ર ' + mo.sign +
+               ' ભાવ ' + mo.house + ' (' + mo.nakshatra + ')'
+    });
+
+    var yk = Object.keys(rules).filter(function (k) { return rules[k].kind === 'yogakaraka'; });
+    sections.push({
+      title: 'બળ અને અવરોધ',
+      body: (yk.length
+          ? yk.map(hiName).join(' અને ') + ' યોગકારક છે — તે ગ્રહ જે કેન્દ્ર અને ત્રિકોણ ' +
+            'બંનેનો સ્વામી હોય, અને પરંપરા તેને કુંડળીનો સૌથી રચનાત્મક પ્રભાવ માને છે. '
+          : 'આ કુંડળીમાં કોઈ ગ્રહ કેન્દ્ર અને ત્રિકોણ બંનેનો સ્વામી નથી, તેથી એક પણ યોગકારક નથી. ') +
+        'બાધક ગ્રહ ' + hiName(badh.planet) + ' છે, ' + ord(badh.house) + ' ભાવનો સ્વામી. તે ગ્રહ ' +
+        'તમને રોકતો નથી; તે તે આકારને નામ આપે છે જે તમારો પોતાનો પ્રતિકાર લે છે. ' +
+        (yk.indexOf(badh.planet) >= 0
+          ? 'અહીં એ જ ગ્રહ છે જે સૌથી વધુ મદદ કરે છે — જેનો અર્થ સામાન્ય રીતે એ થાય છે: ' +
+            'જેમાં તમે સૌથી સારા છો, તેમાં જ તમે અતિ કરી દો છો.'
+          : 'તે તમારા સૌથી બળવાન ગ્રહથી અલગ છે, તેથી અવરોધ કુંડળીમાં બીજે ક્યાંકથી આવે છે.'),
+      basedOn: 'યોગકારક ' + (yk.join(', ') || 'કોઈ નહીં') + '; બાધક ' + badh.planet +
+               ' (' + ord(badh.house) + ' ભાવનો સ્વામી)'
+    });
+
+    if (ve) {
+      sections.push({
+        title: 'પ્રેમ અને ભાગીદારી',
+        body: 'શુક્ર, જે સ્નેહ અને ભાગીદારીનો કારક છે, ' + hiName(ve.sign) + 'માં ' +
+          ord(ve.house) + ' ભાવમાં છે' + (ve.nakshatra ? ', ' + hiName(ve.nakshatra) + ' નક્ષત્ર' : '') + '. ' +
+          'સપ્તમ ભાવ અને તેનો સ્વામી બતાવે છે કે તમે બીજામાં શું શોધો છો; શુક્ર બતાવે છે ' +
+          'કે તમે તેને કેવી રીતે વ્યક્ત કરો છો. શુક્ર અહીં ' +
+          ((ve.strength || {}).label || 'સામાન્ય') + ' ગણાય છે. ' +
+          (function () {
+            var on7 = R_aspectsOn(c.planets, 7);
+            if (!on7.length) return 'સપ્તમ ભાવ પર કોઈ દૃષ્ટિ નથી, તેથી ભાગીદારી તેના સ્વામી પર છોડેલી છે. ';
+            return on7.map(hiName).join(' અને ') + 'ની સપ્તમ ભાવ પર દૃષ્ટિ છે, જે પરંપરા અનુસાર ' +
+              'નક્કી કરે છે કે ભાગીદારી ખરેખર કેવી રીતે ચાલે છે, ન કે તમે તેની કલ્પના કેવી રીતે કરો છો. ';
+          })(),
+        basedOn: 'શુક્ર ' + ve.sign + ' ભાવ ' + ve.house + ' (' + ve.nakshatra + ')'
+      });
+    }
+
+    if (run) {
+      sections.push({
+        title: 'આવતા વર્ષો',
+        body: 'તમે ' + hiName(run.lord) + ' મહાદશામાં છો, જે ' + fmt(run.start) + 'થી શરૂ થઈ અને ' +
+          fmt(run.end) + ' સુધી ચાલશે. ' +
+          (rules[run.lord]
+            ? hiName(run.lord) + ' આ કુંડળીમાં ' + rules[run.lord].houses.map(ord).join(' અને ') +
+              ' ભાવનો સ્વામી છે, અને ' + rules[run.lord].kind + ' ગણાય છે. '
+            : hiName(run.lord) + ' એક છાયા ગ્રહ છે અને કોઈ ભાવનો સ્વામી નથી; તે જે ભાવમાં બેઠો છે ' +
+              'અને તેના સ્વામી મારફતે કામ કરે છે. ') +
+          'તેની પોતાની સ્થિતિ ' +
+          ((c.planets[run.lord] && c.planets[run.lord].strength || {}).label || 'સામાન્ય') +
+          ' ગણાય છે, અને તેનાથી જ નક્કી થાય છે કે દશા કેટલું આપશે — બળવાન સ્વામી પોતાનું વચન ' +
+          'વધુ પાળે છે, નબળો ઓછું. દશા તે ગ્રહનું પોતાનું એજન્ડા છે જે આખા સમયગાળામાં સામે રહે છે, ' +
+          'ઘટનાઓનું વચન નહીં.',
+        basedOn: 'દશા સ્વામી ' + run.lord + ', ભાવ ' +
+                 (rules[run.lord] ? rules[run.lord].houses.join(', ') : 'લાગુ નહીં')
+      });
+    }
+
+    (function () {
+      var ranked = Object.keys(c.planets).filter(function (p) {
+        return p !== 'Rahu' && p !== 'Ketu' && c.planets[p].strength;
+      }).sort(function (a2, b2) {
+        return c.planets[b2].strength.points - c.planets[a2].strength.points;
+      });
+      if (!ranked.length) return;
+      var top = ranked[0], low = ranked[ranked.length - 1];
+      var cancelled = Object.keys(c.planets).filter(function (p) {
+        return c.planets[p].neechaBhanga && c.planets[p].neechaBhanga.cancelled;
+      });
+      sections.push({
+        title: 'ક્યાં કુંડળી બળવાન છે, ક્યાં નબળી',
+        body: 'કેવળ સ્થિતિથી વાંચો — ઉચ્ચ, સ્વરાશિ, દિગ્બળ, અને કેન્દ્ર કે દુસ્થાન — તો સૌથી ' +
+          'મજબૂત ગ્રહ ' + hiName(top) + ' છે, ' + hiName(c.planets[top].sign) + 'માં ' +
+          ord(c.planets[top].house) + ' ભાવમાં, જે ' + c.planets[top].strength.label + ' ગણાય છે. ' +
+          'સૌથી નબળો ' + hiName(low) + ' છે, ' + hiName(c.planets[low].sign) + 'માં ' +
+          ord(c.planets[low].house) + ' ભાવમાં, ' + c.planets[low].strength.label + '. ' +
+          'આ કેવળ સ્થિતિજ બળ છે, પૂરું શાસ્ત્રીય ષડ્બળ નહીં — તેમાં જન્મનો સમય કે ગ્રહની ગતિ ' +
+          'તોળાતી નથી — તેથી તેને પહેલી નજર માનો, અંતિમ નિર્ણય નહીં.' +
+          (cancelled.length
+            ? ' ધ્યાન રાખો: ' + cancelled.map(hiName).join(' અને ') + ' રાશિથી નીચ હોવા છતાં તેમનું ' +
+              'પતન રદ થાય છે (' + c.planets[cancelled[0]].neechaBhanga.reasons[0] + '), જેને પરંપરા ' +
+              'બળ માને છે, નબળાઈ નહીં.'
+            : ''),
+        basedOn: 'સ્થિતિજ બળ: ' + top + ' ' + c.planets[top].strength.points +
+                 ', ' + low + ' ' + c.planets[low].strength.points
+      });
+    })();
+
+    sections.push({
+      title: 'આ શું છે',
+      body: 'ઉપરની દરેક લીટી તમારા જન્મ વિવરણમાંથી ગણતરી કરીને નીકળી છે: લગ્ન સ્થાનિક નક્ષત્ર-સમયથી, ' +
+        'ગ્રહો JPL ephemerisથી, ભાવ-સ્વામિત્વ લગ્નથી, અને દશા ચંદ્રની નક્ષત્ર-સ્થિતિથી. ' +
+        'આ સ્થિતિઓ પર જે અર્થ મૂક્યા છે તે પરંપરાના છે, અને યોગ્ય જ્યોતિષી એક જ કુંડળીને ' +
+        'અલગ-અલગ વાંચી શકે છે. અહીં કંઈ પણ ઘટનાઓની ભવિષ્યવાણી નથી, અને કંઈ પણ તબીબી, ' +
+        'કાનૂની કે નાણાકીય સલાહ નથી.',
+      basedOn: 'ગણતરી કરેલી, જોયેલી નહીં'
     });
     return { sections: sections };
   }
