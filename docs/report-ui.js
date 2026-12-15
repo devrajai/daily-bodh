@@ -97,7 +97,11 @@
         var now = new Date();
         var run = R.running(dsh, now);
 
-        var rep = write(c, rules, badh, dsh, run, date);
+        var hiMode = false;
+        loadHiNames(function () {});
+        try { hiMode = (localStorage.getItem('dailybodh.lang') === 'hi'); } catch (e) {}
+        var rep = hiMode ? writeHi(c, rules, badh, dsh, run, date)
+                         : write(c, rules, badh, dsh, run, date);
         showReport(rep,
           'Computed on this device from the bundled JPL ephemeris. Nothing was sent anywhere.');
         // Optional: if the browser ships a local model, let it smooth the prose.
@@ -283,6 +287,156 @@
     if (n === 1) return '1st'; if (n === 2) return '2nd'; if (n === 3) return '3rd';
     return n + 'th';
   }
+
+  /* Hindi version of the report. Wahi computed facts, Hindi prose.
+     Har section apna "basedOn" bhi Hindi mein deta hai, taaki reader check kar sake. */
+
+  /* Hindi report mein planet, sign aur nakshatra ke naam bhi Hindi mein chahiye - warna
+     "Aquarius mein Venus" jaisa aadha-adhoora lagta hai. Ye map rashifal-lang.json se
+     aata hai, jo pehle se maujood hai. */
+  var HINAMES = null;
+  function loadHiNames(cb) {
+    if (HINAMES) { cb(); return; }
+    fetch('data/rashifal-lang.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (d) {
+      var m = {};
+      ['planets', 'signs', 'house'].forEach(function (g) {
+        if (!d || !d[g]) return;
+        Object.keys(d[g]).forEach(function (k) {
+          var v = d[g][k];
+          if (v && v.hi) m[k] = v.hi;
+        });
+      });
+      HINAMES = m; cb();
+    }).catch(function () { HINAMES = {}; cb(); });
+  }
+  function hiName(n) {
+    if (!HINAMES || !n) return n;
+    return HINAMES[n] || n;
+  }
+
+  function writeHi(c, rules, badh, dsh, run, dateStr) {
+    var now = new Date();
+    var a = c.ascendant, mo = c.planets.Moon, ve = c.planets.Venus;
+    var sections = [];
+    var born = new Date(dateStr + 'T00:00:00');
+    var age = ageYMD(born, new Date());
+
+    sections.push({
+      title: 'लग्न और स्वभाव',
+      body: 'यह पत्र बनाते समय आपकी आयु ' + age.y + ' वर्ष, ' + age.m + ' माह और ' +
+        age.d + ' दिन थी। आपका लग्न ' + hiName(a.sign) + ' है, ' + hiName(a.nakshatra) + ' नक्षत्र, ' +
+        a.pada + ' पाद। लग्न शरीर, वृत्ति और दुनिया से मिलने का ढंग बताता है। इसका स्वामी ' +
+        hiName(R_LORD(a.signIndex)) + ' है, जो इस कुंडली में ' +
+        ord(c.planets[R_LORD(a.signIndex)].house) + ' भाव में है और स्थिति से ' +
+        (c.planets[R_LORD(a.signIndex)].strength || {}).label + ' माना जाता है। ' +
+        'चंद्रमा, जो मन का कारक है, ' + hiName(mo.sign) + ' में ' + ord(mo.house) + ' भाव में, ' +
+        hiName(mo.nakshatra) + ' नक्षत्र, ' + mo.pada + ' पाद में है। परंपरा के अनुसार यह योग ' +
+        'ऐसा अंतर्मन देता है जो तर्क से अधिक भावना से चलता है, और ऐसा स्वभाव जो बोलने से ' +
+        'पहले माहौल पढ़ लेता है।',
+      basedOn: 'लग्न ' + a.sign + ' (' + a.nakshatra + '), चंद्रमा ' + mo.sign +
+               ' भाव ' + mo.house + ' (' + mo.nakshatra + ')'
+    });
+
+    var yk = Object.keys(rules).filter(function (k) { return rules[k].kind === 'yogakaraka'; });
+    sections.push({
+      title: 'बल और बाधा',
+      body: (yk.length
+          ? yk.map(hiName).join(' और ') + ' योगकारक है — वह ग्रह जो केंद्र और त्रिकोण दोनों का स्वामी हो, ' +
+            'और परंपरा उसे कुंडली का सबसे रचनात्मक प्रभाव मानती है। '
+          : 'इस कुंडली में कोई ग्रह केंद्र और त्रिकोण दोनों का स्वामी नहीं है, इसलिए कोई ' +
+            'एक योगकारक नहीं। ') +
+        'बाधक ग्रह ' + hiName(badh.planet) + ' है, ' + ord(badh.house) + ' भाव का स्वामी। वह ग्रह ' +
+        'आपको रोकता नहीं; वह उस आकार को नाम देता है जो आपका अपना प्रतिरोध लेता है। ' +
+        (yk.indexOf(badh.planet) >= 0
+          ? 'यहाँ वही ग्रह है जो सबसे अधिक मदद करता है — जिसका अर्थ आमतौर पर यह होता है: ' +
+            'जिसमें आप सबसे अच्छे हैं, वही आप अति कर देते हैं।'
+          : 'यह आपके सबसे बलवान ग्रह से अलग है, इसलिए बाधा कुंडली में कहीं और से आती है।'),
+      basedOn: 'योगकारक ' + (yk.join(', ') || 'कोई नहीं') + '; बाधक ' + badh.planet +
+               ' (' + ord(badh.house) + ' भाव का स्वामी)'
+    });
+
+    if (ve) {
+      sections.push({
+        title: 'प्रेम और साझेदारी',
+        body: 'शुक्र, जो स्नेह और साझेदारी का कारक है, ' + hiName(ve.sign) + ' में ' +
+          ord(ve.house) + ' भाव में है' + (ve.nakshatra ? ', ' + hiName(ve.nakshatra) + ' नक्षत्र' : '') + '। ' +
+          'सप्तम भाव और उसका स्वामी बताते हैं कि आप दूसरे में क्या खोजते हैं; शुक्र बताता है ' +
+          'कि आप उसे कैसे व्यक्त करते हैं। शुक्र यहाँ ' +
+          ((ve.strength || {}).label || 'सामान्य') + ' माना जाता है। ' +
+          (function () {
+            var on7 = R_aspectsOn(c.planets, 7);
+            if (!on7.length) return 'सप्तम भाव पर कोई दृष्टि नहीं है, इसलिए साझेदारी अपने स्वामी पर छोड़ी गई है। ';
+            return on7.join(' और ') + ' की सप्तम भाव पर दृष्टि है, जो परंपरा के अनुसार यह तय करती है ' +
+              'कि साझेदारी वास्तव में कैसे चलती है, न कि आप उसकी कल्पना कैसे करते हैं। ';
+          })(),
+        basedOn: 'शुक्र ' + ve.sign + ' भाव ' + ve.house + ' (' + ve.nakshatra + ')'
+      });
+    }
+
+    if (run) {
+      sections.push({
+        title: 'आने वाले वर्ष',
+        body: 'आप ' + hiName(run.lord) + ' महादशा में हैं, जो ' + fmt(run.start) + ' को शुरू हुई और ' +
+          fmt(run.end) + ' को समाप्त होगी। ' +
+          (rules[run.lord]
+            ? hiName(run.lord) + ' इस कुंडली में ' + rules[run.lord].houses.map(ord).join(' और ') +
+              ' भाव का स्वामी है, और ' + rules[run.lord].kind + ' माना गया है। '
+            : hiName(run.lord) + ' एक छाया ग्रह है और किसी भाव का स्वामी नहीं; वह जिस भाव में बैठा है ' +
+              'और उसके स्वामी के माध्यम से काम करता है। ') +
+          'उसकी अपनी स्थिति ' +
+          ((c.planets[run.lord] && c.planets[run.lord].strength || {}).label || 'सामान्य') +
+          ' मानी जाती है, और इसी से तय होता है कि दशा कितना देगी — बलवान स्वामी अपना वादा ' +
+          'अधिक पूरा करता है, निर्बल कम। दशा उस ग्रह का अपना एजेंडा है जो पूरी अवधि में ' +
+          'सामने रहता है, घटनाओं का वादा नहीं।',
+        basedOn: 'दशा स्वामी ' + run.lord + ', भाव ' +
+                 (rules[run.lord] ? rules[run.lord].houses.join(', ') : 'लागू नहीं')
+      });
+    }
+
+    (function () {
+      var ranked = Object.keys(c.planets).filter(function (p) {
+        return p !== 'Rahu' && p !== 'Ketu' && c.planets[p].strength;
+      }).sort(function (a2, b2) {
+        return c.planets[b2].strength.points - c.planets[a2].strength.points;
+      });
+      if (!ranked.length) return;
+      var top = ranked[0], low = ranked[ranked.length - 1];
+      var cancelled = Object.keys(c.planets).filter(function (p) {
+        return c.planets[p].neechaBhanga && c.planets[p].neechaBhanga.cancelled;
+      });
+      sections.push({
+        title: 'कहाँ कुंडली बलवान है, कहाँ कमजोर',
+        body: 'केवल स्थिति से पढ़ें — उच्च, स्वराशि, दिग्बल, और केंद्र या दुस्थान — तो सबसे ' +
+          'मजबूत ग्रह ' + hiName(top) + ' है, ' + hiName(c.planets[top].sign) + ' में ' + ord(c.planets[top].house) +
+          ' भाव में, जो ' + c.planets[top].strength.label + ' माना जाता है। सबसे कमजोर ' +
+          hiName(low) + ' है, ' + hiName(c.planets[low].sign) + ' में ' + ord(c.planets[low].house) + ' भाव में, ' +
+          c.planets[low].strength.label + '। यह केवल स्थितिज बल है, पूरा शास्त्रीय षड्बल नहीं — ' +
+          'इसमें जन्म का समय या ग्रह की गति नहीं तौली जाती — इसलिए इसे पहली नज़र मानें, अंतिम ' +
+          'निर्णय नहीं।' +
+          (cancelled.length
+            ? ' ध्यान दें: ' + cancelled.join(' और ') + ' राशि से नीच होते, पर उनका पतन ' +
+              'रद्द हो जाता है (' + c.planets[cancelled[0]].neechaBhanga.reasons[0] + '), जिसे ' +
+              'परंपरा बल मानती है, कमजोरी नहीं।'
+            : ''),
+        basedOn: 'स्थितिज बल: ' + top + ' ' + c.planets[top].strength.points +
+                 ', ' + low + ' ' + c.planets[low].strength.points
+      });
+    })();
+
+    sections.push({
+      title: 'यह क्या है',
+      body: 'ऊपर की हर पंक्ति आपके जन्म विवरण से गणना करके निकली है: लग्न स्थानीय नक्षत्र-समय से, ' +
+        'ग्रह JPL ephemeris से, भाव-स्वामित्व लग्न से, और दशा चंद्रमा की नक्षत्र-स्थिति से। ' +
+        'इन स्थितियों पर जो अर्थ लगाए गए हैं वे परंपरा के हैं, और योग्य ज्योतिषी एक ही कुंडली ' +
+        'को अलग-अलग पढ़ सकते हैं। यहाँ कुछ भी घटनाओं की भविष्यवाणी नहीं है, और कुछ भी चिकित्सकीय, ' +
+        'कानूनी या वित्तीय सलाह नहीं है।',
+      basedOn: 'गणना की गई, देखी नहीं गई'
+    });
+    return { sections: sections };
+  }
+
   function R_LORD(si) {
     return ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars',
             'Jupiter','Saturn','Saturn','Jupiter'][si];
