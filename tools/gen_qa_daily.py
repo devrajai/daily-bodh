@@ -240,6 +240,9 @@ def merge_into_site(corpus):
             "q": {"en": q},
             "a": amap,
             "src": r.get("src", ""),
+            "verified": ("verse" if "gita verse" in citation_ok(r.get("src", ""))[1]
+                         else "name" if citation_ok(r.get("src", ""))[0]
+                         else "unverified"),
         })
         have.add(pid)
         added += 1

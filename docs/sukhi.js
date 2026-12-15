@@ -717,8 +717,17 @@
       var t = (qa.a && typeof qa.a === 'object') ? (qa.a[LANG] || qa.a.en || '') : String(qa.a || '');
       return '<div style="font-size:14px;line-height:1.75;white-space:pre-wrap">' + esc(t) + '</div>' +
         '<div style="margin-top:10px;font-size:11.5px;color:#7a7a7a;padding:8px 10px;' +
-        'background:#faf8fd;border-radius:8px">Answered from this site\u2019s own notes. ' +
-        'Not a prediction, and not a substitute for a person qualified to help.</div>';
+        'background:#faf8fd;border-radius:8px">' +
+        (function () {
+          // Source label. Honest about how far the check went: a Gita verse is verified
+          // against the real chapter lengths; another text is only confirmed to exist.
+          var v = qa.verified, src = qa.src || '';
+          if (v === 'verse') return 'Source: ' + esc(src) + ' \u2014 verse checked against the text.';
+          if (v === 'name') return 'Source: ' + esc(src) + ' \u2014 classical text, verse not independently checked.';
+          if (v === 'unverified') return 'No verified source for this entry.';
+          return 'Answered from this site\u2019s own notes.';
+        })() +
+        ' Not a prediction, and not a substitute for a person qualified to help.</div>';
     }
     // Kitaabon mein dekho. Sirf tab jab match theek ho - kamzor match par theme behtar hai.
     var hits = searchScriptures(v, 1);
