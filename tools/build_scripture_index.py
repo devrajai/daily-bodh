@@ -29,9 +29,9 @@ TEXTS = [
 ]
 
 OUT = "docs/data/scripture-index.json"
-MAX_PASSAGES = 2500          # ~2.5 MB; loaded lazily, only when Sukhi searches
+MAX_PASSAGES = 5000          # ~5 MB; loaded lazily, only when Sukhi searches
 MIN_LEN, MAX_LEN = 200, 900
-PER_TEXT = 500              # was 200 - the whole point is more of the book, not a sample
+PER_TEXT = 1200             # was 200, then 500 - still a spread, but a wide one
 
 # words too common to be useful as search keys
 STOP = set("""a an the and or but if of to in on at by for with from as is are was were be been
