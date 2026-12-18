@@ -660,7 +660,20 @@
     if (!host.innerHTML.trim()) render();
   }
 
+  function wireSave() {
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-save]') : null;
+      if (!b) return;
+      var ok = saveVerse({ v: b.getAttribute('data-save'), s: b.getAttribute('data-src') || '',
+                           t: b.getAttribute('data-txt') || '', at: Date.now() });
+      b.textContent = ok ? '\u2605 Saved' : 'Already saved';
+      b.disabled = true;
+      b.style.opacity = '.7';
+    });
+  }
+
   function boot() {
+    wireSave();
     loadQA();
     setTimeout(function () { loadScriptures(function () {}); }, 1500);
     var tries = 0;
@@ -680,6 +693,43 @@
 
      Index 861 KB ka hai, isliye sirf pehli baar load hota hai. */
   var SC = null, scLoading = false;
+
+  /* Session memory. Sirf is page ke andar, aur page band hone par gayab - localStorage
+     mein nahi. Sukhi ko pichli 3 baatein yaad rehti hain taaki baat-cheet ban sake, par
+     kuch bhi save nahi hota. */
+  var TURNS = [];
+  function remember(q, a) {
+    TURNS.push({ q: String(q).slice(0, 200), a: String(a).slice(0, 160) });
+    if (TURNS.length > 4) TURNS.shift();
+  }
+  var SAVED_KEY = 'dailybodh.saved';
+
+  function savedList() {
+    try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  function saveVerse(item) {
+    try {
+      var list = savedList();
+      if (list.some(function (x) { return x.v === item.v; })) return false;
+      list.unshift(item);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 60)));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveButton(v, src, txt) {
+    return '<button type="button" data-save="' + esc(v) + '" data-src="' + esc(src || '') +
+      '" data-txt="' + esc(String(txt).slice(0, 300)) + '" ' +
+      'style="margin-top:10px;border:1px solid #ddd;background:#fff;border-radius:16px;' +
+      'padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit">' +
+      '\u2606 Save this</button>';
+  }
+
+  function contextLine() {
+    if (!TURNS.length) return '';
+    return TURNS.map(function (t) { return 'User: ' + t.q; }).join('\n');
+  }
 
   function loadScriptures(cb) {
     if (SC) { cb(); return; }
@@ -729,8 +779,9 @@
         })() +
         ' Not a prediction, and not a substitute for a person qualified to help.</div>';
     }
-    // Kitaabon mein dekho. Sirf tab jab match theek ho - kamzor match par theme behtar hai.
-    var hits = searchScriptures(v, 1);
+    // Kitaabon mein dekho PEHLE. Asli passage milta hai to wahi jawab ka aadhaar banta
+    // hai - theme se pehle, kyunki text se aaya jawab check kiya ja sakta hai.
+    var hits = searchScriptures(v, 2);
     if (hits.length) {
       var h = hits[0];
       var body = h.t.length > 520 ? h.t.slice(0, 520).replace(/\s+\S*$/, '') + '\u2026' : h.t;
@@ -738,9 +789,25 @@
         esc(body) + '</div>' +
         '<div style="margin-top:10px;font-size:11.5px;color:#7a7a7a;padding:8px 10px;' +
         'background:#faf8fd;border-radius:8px">From ' + esc(h.s) +
-        ' \u2014 public-domain translation. Read the full text in the Scriptures card.</div>';
+        ' \u2014 public-domain translation.' +
+        saveButton(body, h.s, body) + '</div>';
     }
-    return answer(detectTheme(v));
+    // Kuch bhi theek se match nahi hua. Theme pakadne ki koshish se pehle dekho ki
+    // sawaal site ke vishay mein hai bhi ya nahi. Galat theme thopna sabse bura hai.
+    var th = detectTheme(v);
+    var words = String(v).toLowerCase().match(/[a-z]{4,}/g) || [];
+    var inScope = /(kundli|kundali|rashi|nakshatra|dasha|grah|planet|house|bhava|yog|dosha|mangal|shani|sade|lagna|ascendant|numerolog|mulank|bhagyank|vastu|palm|hast|gita|upanishad|mantra|puja|festival|panchang|tithi|muhurat|remedy|gemstone|jyotish|astrolog)/i.test(v);
+    if (!inScope && words.length > 2) {
+      return '<div style="font-size:13.5px;line-height:1.75">Is sawaal ka jawab mere paas nahi hai. ' +
+        'Main Jyotish, numerology, Vastu, palmistry aur Gita-Upanishad ke baare mein hi ' +
+        'jaanti hoon - aur wahan bhi sirf wahi jo is site mein likha hai.</div>' +
+        '<div style="margin-top:10px;font-size:12px;color:#7a7a7a;padding:8px 10px;' +
+        'background:#faf8fd;border-radius:8px">Kisi aise insaan se poochho jo is vishay ko ' +
+        'jaanta ho. Main galat jawab dene se behtar hoon ki saaf keh doon.</div>';
+    }
+    var a = answer(th);
+    remember(v, th ? th.id : '');
+    return a;
   }
 
   /* Append one exchange into a scrolling container. */
