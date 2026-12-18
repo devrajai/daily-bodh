@@ -172,6 +172,7 @@
 </aside>
 <main>
 <section id="eclipse" hidden><div id="eclipsehost"></div></section>
+<section id="transit" hidden><div id="transithost"></div></section>
   <div class="disclaimer">
     <strong>A note before you read.</strong> Jyotisha is a classical Indian shastra &mdash; a body
     of knowledge with its own methods, texts and rules of interpretation, refined over many
@@ -759,7 +760,8 @@ function renderEclipse(){
   var h=document.getElementById('eclipsehost');
   if(h && window.EclipseUI) window.EclipseUI.render(h);
 }
-const TABS=[['eclipse','Eclipse',renderEclipse],['panchang','Panchang',renderPanchang],['horoscope','Horoscope',renderHoroscope],
+function renderTransit(){var h=document.getElementById('transithost');if(h&&window.TransitUI)window.TransitUI.render(h);}
+const TABS=[['eclipse','Eclipse',renderEclipse],['transit','Transit',renderTransit],['panchang','Panchang',renderPanchang],['horoscope','Horoscope',renderHoroscope],
   ['muhurat','Muhurat',renderMuhurat],['kundli','Kundli',renderKundli],
   ['match','Kundali match',renderMatch],
   ['numerology','Numerology',renderNumerology],['palmistry','Palmistry',renderPalmistry],
