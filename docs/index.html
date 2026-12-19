@@ -173,6 +173,7 @@
 <main>
 <section id="eclipse" hidden><div id="eclipsehost"></div></section>
 <section id="transit" hidden><div id="transithost"></div></section>
+<section id="muhurat" hidden><div id="muhurathost"></div></section>
   <div class="disclaimer">
     <strong>A note before you read.</strong> Jyotisha is a classical Indian shastra &mdash; a body
     of knowledge with its own methods, texts and rules of interpretation, refined over many
@@ -760,8 +761,30 @@ function renderEclipse(){
   var h=document.getElementById('eclipsehost');
   if(h && window.EclipseUI) window.EclipseUI.render(h);
 }
+function renderMuhurat(){
+  var h=document.getElementById('muhurathost');
+  if(!h||!window.MuhuratSearch) return;
+  var tasks=window.MuhuratSearch.TASKS;
+  var opts=Object.keys(tasks).map(function(k){return '<option value="'+k+'">'+tasks[k].label+'</option>';}).join('');
+  h.innerHTML='<div class="card"><h3 style="margin-top:0">Find a muhurat</h3>'+
+    '<p class="muted" style="margin:0 0 10px;font-size:12.5px">Pick a task and a range. '+
+    'It returns the days that pass the tithi, nakshatra and weekday checks.</p>'+
+    '<select id="mhTask" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;'+
+    'font-size:14px;font-family:inherit;margin-bottom:8px">'+opts+'</select>'+
+    '<select id="mhDays" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;'+
+    'font-size:14px;font-family:inherit;margin-bottom:10px">'+
+    '<option value="30">Next 30 days</option><option value="60">Next 60 days</option>'+
+    '<option value="90">Next 90 days</option></select>'+
+    '<button type="button" id="mhGo" style="width:100%;padding:11px;border:0;border-radius:8px;'+
+    'background:#5b21b6;color:#fff;font-size:14px;cursor:pointer;font-family:inherit">Search</button>'+
+    '<div id="mhOut" style="margin-top:12px"></div></div>';
+  document.getElementById('mhGo').onclick=function(){
+    window.MuhuratSearch.search(document.getElementById('mhTask').value,
+      +document.getElementById('mhDays').value, document.getElementById('mhOut'));
+  };
+}
 function renderTransit(){var h=document.getElementById('transithost');if(h&&window.TransitUI)window.TransitUI.render(h);}
-const TABS=[['eclipse','Eclipse',renderEclipse],['transit','Transit',renderTransit],['panchang','Panchang',renderPanchang],['horoscope','Horoscope',renderHoroscope],
+const TABS=[['eclipse','Eclipse',renderEclipse],['transit','Transit',renderTransit],['muhurat','Muhurat',renderMuhurat],['panchang','Panchang',renderPanchang],['horoscope','Horoscope',renderHoroscope],
   ['muhurat','Muhurat',renderMuhurat],['kundli','Kundli',renderKundli],
   ['match','Kundali match',renderMatch],
   ['numerology','Numerology',renderNumerology],['palmistry','Palmistry',renderPalmistry],
