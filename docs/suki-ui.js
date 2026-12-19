@@ -72,6 +72,11 @@
           '<div style="font-size:17px;font-weight:700;line-height:1.2">Sukhi</div>' +
           '<div style="font-size:11.5px;opacity:.85;line-height:1.2">Gita &amp; Upanishads</div>' +
         '</div>' +
+        '<button id="sukiExport" type="button" aria-label="Export unanswered questions" ' +
+          'title="Export questions Sukhi could not answer" ' +
+          'style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);' +
+          'color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0;margin-right:6px">' +
+          '\u2913</button>' +
         '<button id="sukiClose" type="button" aria-label="Close" ' +
           'style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);' +
           'color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0">\u00d7</button>' +
@@ -97,6 +102,15 @@
     document.body.appendChild(wrap);
 
     el('sukiClose').onclick = close;
+    el('sukiExport').onclick = function () {
+      var csv = window.DBSukhi && window.DBSukhi.exportUnanswered
+        ? window.DBSukhi.exportUnanswered() : null;
+      if (!csv) { alert('Nothing to export yet - Sukhi has answered everything asked so far.'); return; }
+      var a = document.createElement('a');
+      a.download = 'sukhi-unanswered.csv';
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.click();
+    };
     el('sukiSend').onclick = ask;
     el('sukiIn').addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); }

@@ -752,6 +752,49 @@
     TURNS.push({ q: String(q).slice(0, 200), a: String(a).slice(0, 160) });
     if (TURNS.length > 4) TURNS.shift();
   }
+
+  /* ---------------------------------------------------------- feedback queue
+     Jab Sukhi ko jawab nahi milta, wo sawaal localStorage mein likh leta hai. Isse pata
+     chalta hai ki log kya pooch rahe hain jiska jawab humare paas nahi - aur wahi agla
+     content hona chahiye.
+
+     Ye "seekhna" nahi hai. Kuch bhi server par nahi jaata, koi model update nahi hota.
+     Ye sirf ek list hai jo aap khud dekh sakte hain aur usse content likh sakte hain.
+
+     Ise jaan-boojh kar local rakha hai: agar ye sawaal server par jaate, to wahi privacy
+     khatam ho jaati jo is site ko baaki sabse alag karti hai. */
+  var FB_KEY = 'dailybodh.unanswered';
+
+  function logUnanswered(q, why) {
+    try {
+      var list = JSON.parse(localStorage.getItem(FB_KEY) || '[]');
+      var k = String(q).toLowerCase().trim();
+      var hit = null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].q === k) { hit = list[i]; break; }
+      }
+      if (hit) { hit.n = (hit.n || 1) + 1; hit.at = Date.now(); }
+      else list.unshift({ q: k, n: 1, why: why || 'no match', at: Date.now() });
+      localStorage.setItem(FB_KEY, JSON.stringify(list.slice(0, 200)));
+    } catch (e) {}
+  }
+
+  function unansweredList() {
+    try { return JSON.parse(localStorage.getItem(FB_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  function exportUnanswered() {
+    var list = unansweredList();
+    if (!list.length) return null;
+    var lines = ['question,times,reason,when'];
+    list.forEach(function (r) {
+      var q = '"' + String(r.q).replace(/"/g, '""') + '"';
+      lines.push([q, r.n || 1, '"' + (r.why || '') + '"',
+                  new Date(r.at || Date.now()).toISOString()].join(','));
+    });
+    return lines.join('\n');
+  }
+
   var SAVED_KEY = 'dailybodh.saved';
 
   function savedList() {
@@ -845,9 +888,11 @@
     // Kuch bhi theek se match nahi hua. Theme pakadne ki koshish se pehle dekho ki
     // sawaal site ke vishay mein hai bhi ya nahi. Galat theme thopna sabse bura hai.
     var th = detectTheme(v);
+    if (!th || th.id === 'general') logUnanswered(v, 'no theme');
     var words = String(v).toLowerCase().match(/[a-z]{4,}/g) || [];
     var inScope = /(kundli|kundali|rashi|nakshatra|dasha|grah|planet|house|bhava|yog|dosha|mangal|shani|sade|lagna|ascendant|numerolog|mulank|bhagyank|vastu|palm|hast|gita|upanishad|mantra|puja|festival|panchang|tithi|muhurat|remedy|gemstone|jyotish|astrolog)/i.test(v);
     if (!inScope && words.length > 2) {
+      logUnanswered(v, 'out of scope');
       return '<div style="font-size:13.5px;line-height:1.75">Is sawaal ka jawab mere paas nahi hai. ' +
         'Main Jyotish, numerology, Vastu, palmistry aur Gita-Upanishad ke baare mein hi ' +
         'jaanti hoon - aur wahan bhi sirf wahi jo is site mein likha hai.</div>' +
@@ -881,6 +926,7 @@
   }
 
   window.DBSukhi = { mount: render, ask: ask, answerFor: answerFor,
+                     unanswered: unansweredList, exportUnanswered: exportUnanswered,
                      lang: function () { return LANG; },
                      setLang: function (l) { LANG = l; } };
 
