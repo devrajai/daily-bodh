@@ -675,7 +675,7 @@
   function boot() {
     wireSave();
     loadQA();
-    setTimeout(function () { loadScriptures(function () {}); }, 1500);
+    setTimeout(function () { loadScriptures(function () {}); loadLessons(function () {}); }, 1500);
     var tries = 0;
     var iv = setInterval(function () {
       if (el('shastra') || el('jyotish')) { attach(); clearInterval(iv); }
@@ -693,6 +693,56 @@
 
      Index 861 KB ka hai, isliye sirf pehli baar load hota hai. */
   var SC = null, scLoading = false;
+  var LESSONS = null, lsLoading = false;
+
+  function loadLessons(cb) {
+    if (LESSONS) { cb(); return; }
+    if (lsLoading) return;
+    lsLoading = true;
+    fetch('data/lesson-index.json').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { LESSONS = d; lsLoading = false; cb(); })
+      .catch(function () { lsLoading = false; });
+  }
+
+  /* Kis lesson mein is vishay par baat hui hai. Sukhi teacher ke shabd nahi bolta -
+     sirf lesson ka naam aur link deta hai, taaki reader khud sun sake. */
+  function findLessons(text, limit) {
+    if (!LESSONS || !LESSONS.keys) return [];
+    var words = String(text).toLowerCase().match(/[a-z]{4,}/g) || [];
+    var score = {};
+    words.forEach(function (w) {
+      // Title match counts for much more than a passing mention in the transcript.
+      var tids = LESSONS.titles && LESSONS.titles[w];
+      if (tids) {
+        var tw = 4 / Math.log(2 + tids.length);
+        tids.forEach(function (id) { score[id] = (score[id] || 0) + tw; });
+      }
+      var ids = LESSONS.keys[w];
+      if (!ids) return;
+      var weight = 1 / Math.log(2 + ids.length);
+      ids.forEach(function (id) { score[id] = (score[id] || 0) + weight; });
+    });
+    return Object.keys(score)
+      .map(function (id) { return { id: +id, s: score[id] }; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .slice(0, limit || 2)
+      .map(function (x) { return LESSONS.lessons[x.id]; });
+  }
+
+  function lessonBlock(hits) {
+    if (!hits.length) return '';
+    return '<div style="margin-top:10px;padding:10px 12px;background:#f6f3ff;border-radius:8px">' +
+      '<div style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6b46c1;' +
+      'margin-bottom:6px">Covered in a lesson</div>' +
+      hits.map(function (l) {
+        return '<div style="font-size:12.5px;line-height:1.5;margin-bottom:4px">' +
+          (l.u ? '<a href="' + esc(l.u) + '" target="_blank" rel="noopener" ' +
+                 'style="color:#5b21b6">' + esc(l.t) + '</a>' : esc(l.t)) +
+          ' <span style="color:#999">(' + esc(l.d) + ')</span></div>';
+      }).join('') +
+      '<div style="font-size:11px;color:#888;margin-top:6px">These are someone else’s ' +
+      'lessons. I point you to them; I do not speak for them.</div></div>';
+  }
 
   /* Session memory. Sirf is page ke andar, aur page band hone par gayab - localStorage
      mein nahi. Sukhi ko pichli 3 baatein yaad rehti hain taaki baat-cheet ban sake, par
@@ -807,6 +857,8 @@
     }
     var a = answer(th);
     remember(v, th ? th.id : '');
+    var lh = findLessons(v, 2);
+    if (lh.length) a += lessonBlock(lh);
     return a;
   }
 
